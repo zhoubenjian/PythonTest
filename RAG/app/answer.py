@@ -57,7 +57,7 @@ def call_llm(messages: list[dict], retries: int = 2) -> str:
 
         if resp.status_code in (401, 403):
             raise requests.HTTPError(
-                f'HTTP {resp.status_code}：鉴权失败，不重试',
+                f'HTTP {resp.status_code}：鉴权失败，不重试。响应：{resp.text[:300]}',
                 response=resp,
             )
 
