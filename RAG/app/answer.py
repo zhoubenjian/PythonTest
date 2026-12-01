@@ -24,17 +24,65 @@ CHAT_URL = f'{API_BASE}/chat/completions'
 
 def call_llm(messages: list[dict], retries: int = 2) -> str:
     """调用 chat/completions，返回回答正文。
-
-    TODO 1：构造 headers（Bearer 鉴权 + JSON 类型）
-    TODO 2：构造 payload（model / messages / stream=False），POST 到 CHAT_URL，
-            必须带 timeout=TIMEOUT，否则请求可能永久挂住
-    TODO 3：按状态码分流
-            - 429 限流、5xx 服务端错误：可重试，退避（如 1s、2s）后重试，
-              最多 retries 次；用尽仍失败则抛出
-            - 401 鉴权失败、400 参数错误：不可重试，直接抛错并把响应体带上
-    TODO 4：从 response['choices'][0]['message']['content'] 取正文并返回
     """
-    raise NotImplementedError('call_llm 未实现')
+    # 1. 拼 headers：Bearer 鉴权 + JSON 类型
+    headers = {
+        'Authorization': f'Bearer {API_KEY}',
+        'Content-Type': 'application/json',
+    }
+
+    # 2. 拼 payload：model / messages / stream=False
+    payload = {
+        'model': MODEL,
+        'messages': messages,
+        'stream': False,
+    }
+
+    # 3. POST 请求，CHAT_URL 是文件顶部定义好的常量
+    last_err = None
+    for i in range(retries + 1):
+        try:
+            resp = requests.post(
+                CHAT_URL,
+                headers=headers,
+                json=payload,
+                timeout=TIMEOUT,
+            )
+        except requests.Timeout as e:
+            last_err = e
+            if i < retries:
+                time.sleep(0.5 * 2 ** i)
+                continue
+            raise
+
+        if resp.status_code in (401, 403):
+            raise requests.HTTPError(
+                f'HTTP {resp.status_code}：鉴权失败，不重试',
+                response=resp,
+            )
+
+        if resp.status_code == 429 or resp.status_code >= 500:
+            last_err = requests.HTTPError(
+                f'HTTP {resp.status_code}：可重试错误',
+                response=resp,
+            )
+            if i < retries:
+                time.sleep(0.5 * 2 ** i)
+                continue
+            raise last_err
+
+        if not resp.ok:
+            raise requests.HTTPError(
+                f'HTTP {resp.status_code}: {resp.text[:500]}',
+                response=resp,
+            )
+
+        choices = resp.json().get('choices') or []
+        if not choices:
+            raise RuntimeError(f'空响应: {resp.text[:300]}')
+        return choices[0].get('message', {}).get('content', '')
+
+    raise last_err
 
 
 def extract_citations(answer: str, used_hits: list) -> tuple[list[dict], list[int]]:
