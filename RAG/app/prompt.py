@@ -32,9 +32,6 @@ def format_context(hits: list, max_chars: int = MAX_CONTEXT_CHARS) -> tuple[str,
         used_hits：实际进入上下文的 hits，顺序与编号一致
                    （答案里的 [2] 可以用 used_hits[1] 反查页码和原文）
 
-    TODO 1：给每个块生成编号行，编号从 1 开始，格式严格为 `[n]（第 X 页）`
-    TODO 2：累计字符数超过 max_chars 时停止追加，但**至少保留第一块**
-    TODO 3：返回 (context, used_hits)
     """
     # 存每段完整块文本
     context_parts = []
@@ -70,11 +67,6 @@ def build_messages(question: str, context: str) -> list[dict]:
             {'role': 'user', 'content': ...},
         ]
 
-    TODO 4：system 消息必须同时约束三件事
-            - 只依据给定资料回答，不要用模型自身知识补充
-            - 每个结论后标注引用编号，如 [1]
-            - 资料中找不到时，明确回答「资料中未找到」，不要猜测
-    TODO 5：user 消息里同时给出资料和问题，并说明资料是编号列表
     """
     system_content = '你是一个问答助手，只能依据给定资料回答，不能用模型自身知识补充。'\
                      '每个结论后标注引用编号如 [1]。'\

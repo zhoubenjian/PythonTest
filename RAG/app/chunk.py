@@ -131,9 +131,8 @@ def make_chunk_id(doc_id, page, order):
       代价 —— 如果某一页前面的块被合并，后面块的 order 会整体前移，ID 就变了。
     先用这个方案，等 W07 做重复导入时验证是否够用。
     """
-    # TODO 2: 用 hashlib.sha1 对 f'{doc_id}:{page}:{order}' 取摘要前 12 位
-    #   为什么不用 Python 内置 hash()：它带随机盐，进程重启后结果就变了
-    #   所以要自己实现一个确定性函数，确保每次结果都一样
+    # 不用 Python 内置 hash()：它带随机盐，进程重启后结果就变；
+    # 这里要确定性（同一三元组永远同一 ID），所以用 hashlib.sha1 取前 12 位
     return hashlib.sha1(f'{doc_id}:{page}:{order}'.encode()).hexdigest()[:12]
 
 

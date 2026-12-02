@@ -101,10 +101,7 @@ def extract_citations(answer: str, used_hits: list) -> tuple[list[dict], list[in
         citations：[{'index': 2, 'page': 12, 'id': '...', 'text': '...'}, ...]
                    index 是编号，page/id/text 来自 used_hits[index-1]
         invalid：  越界编号列表，例如只有 3 块却引用了 [5]
-
-    TODO 5：用正则找出答案里所有 [n]，按首次出现顺序去重
-    TODO 6：编号不在 1..len(used_hits) 范围内的放进 invalid，
-            不要抛异常——模型输出不可控，这里必须容错
+                   （不抛异常——模型输出不可控，这里必须容错）
     """
     citations = []
     invalid = []
