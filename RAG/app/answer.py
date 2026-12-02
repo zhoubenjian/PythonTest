@@ -21,9 +21,18 @@ from prompt import build_prompt
 
 CHAT_URL = f'{API_BASE}/chat/completions'
 
+# 检索 Top-1 分数低于该值时视为「资料中无相关内容」，直接拒答，不调模型。
+#
+# 依据（RAG/eval/baseline_tfidf.json，18 题）：
+#   无答案题 Top-1 最高 0.1216，可答题最低 0.0884 —— 两个区间重叠，无法完美分离。
+#   取 0.10 时：挡住 4/4 无答案题，代价是误拒 1 道可答题（q03=0.0884）。
+#   取向是「宁可错拒，不可错答」；题库扩到 50 题后必须重新校准。
+MIN_SCORE = 0.10
+
 
 def call_llm(messages: list[dict], retries: int = 2) -> str:
-    """调用 chat/completions，返回回答正文。
+    """
+    调用 chat/completions，返回回答正文。
     """
     # 1. 拼 headers：Bearer 鉴权 + JSON 类型
     headers = {
@@ -43,7 +52,7 @@ def call_llm(messages: list[dict], retries: int = 2) -> str:
     for i in range(retries + 1):
         try:
             resp = requests.post(
-                CHAT_URL,
+                url=CHAT_URL,
                 headers=headers,
                 json=payload,
                 timeout=TIMEOUT,
@@ -97,7 +106,32 @@ def extract_citations(answer: str, used_hits: list) -> tuple[list[dict], list[in
     TODO 6：编号不在 1..len(used_hits) 范围内的放进 invalid，
             不要抛异常——模型输出不可控，这里必须容错
     """
-    raise NotImplementedError('extract_citations 未实现')
+    citations = []
+    invalid = []
+
+    # 正则提取所有的 [n]
+    nums = [int(n) for n in re.findall(r'\[(\d+)\]', answer)]
+
+    # 保留首次出现顺序，去重
+    seen = []
+    for n in nums:
+        if n not in seen:
+            seen.append(n)
+
+    # 检查越界
+    for n in seen:
+        if n < 1 or n > len(used_hits):
+            invalid.append(n)
+            continue
+        hit = used_hits[n - 1]
+        citations.append({
+            'index': n,
+            'page': hit.page,
+            'id': hit.id,
+            'text': hit.text[:80],
+        })
+
+    return citations, invalid
 
 
 def answer_question(question: str, top_k: int = 3) -> dict:
@@ -108,10 +142,17 @@ def answer_question(question: str, top_k: int = 3) -> dict:
          'refused': bool, 'latency_ms': int}
     """
     hits = search(question, top_k=top_k)
+    top1 = hits[0].score if hits else 0.0
+
+    # 硬拒答：检索分数过低，说明资料里没有相关内容，不必消耗模型调用
+    if not hits or top1 < MIN_SCORE:
+        return {'answer': '资料中未找到相关内容。', 'citations': [], 'invalid': [],
+                'refused': True, 'latency_ms': 0, 'top1_score': top1}
+
     prompt = build_prompt(question, hits)
     if prompt['refuse']:
         return {'answer': '资料中未找到相关内容。', 'citations': [], 'invalid': [],
-                'refused': True, 'latency_ms': 0}
+                'refused': True, 'latency_ms': 0, 'top1_score': top1}
 
     started = time.perf_counter()
     answer = call_llm(prompt['messages'])
@@ -119,7 +160,7 @@ def answer_question(question: str, top_k: int = 3) -> dict:
 
     citations, invalid = extract_citations(answer, prompt['used_hits'])
     return {'answer': answer, 'citations': citations, 'invalid': invalid,
-            'refused': False, 'latency_ms': latency_ms}
+            'refused': False, 'latency_ms': latency_ms, 'top1_score': top1}
 
 
 if __name__ == '__main__':
@@ -143,4 +184,12 @@ if __name__ == '__main__':
     assert r2['refused'] or '未找到' in r2['answer'], '无答案题没有拒答'
     ok += 1
 
-    print(f'\n验收 PASS {ok}/2')
+    print('\n=== 阈值拒答（不调模型）===')
+    r3 = answer_question('Kafka 消费积压应该怎么处理')
+    print(f"answer: {r3['answer']}  refused: {r3['refused']}  "
+          f"top1: {r3['top1_score']:.4f}  latency: {r3['latency_ms']}ms")
+    assert r3['refused'], '低分查询未触发拒答'
+    assert r3['latency_ms'] == 0, '拒答路径不应调用模型'
+    ok += 1
+
+    print(f'\n验收 PASS {ok}/3')
