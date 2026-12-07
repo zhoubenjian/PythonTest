@@ -21,13 +21,31 @@ from prompt import build_prompt
 
 CHAT_URL = f'{API_BASE}/chat/completions'
 
-# 检索 Top-1 分数低于该值时视为「资料中无相关内容」，直接拒答，不调模型。
+# 检索分数只做「极端兜底」，不承担精确的「有无答案」判定。
 #
-# 依据（RAG/eval/baseline_tfidf.json，18 题）：
-#   无答案题 Top-1 最高 0.1216，可答题最低 0.0884 —— 两个区间重叠，无法完美分离。
-#   取 0.10 时：挡住 4/4 无答案题，代价是误拒 1 道可答题（q03=0.0884）。
-#   取向是「宁可错拒，不可错答」；题库扩到 50 题后必须重新校准。
-MIN_SCORE = 0.10
+# 依据（RAG/eval/baseline_tfidf.json，50 题）：
+#   可答题 Top-1 最低 0.058（q24），无答案题 Top-1 最高 0.1491（q44）
+#   —— 区间完全交织，任何阈值都会同时误拒可答题、漏放无答案题。
+#   因此阈值降到 0.05，只拦明显无关的查询；真正的拒答交给引用校验。
+MIN_SCORE = 0.05
+
+
+def _should_refuse(answer: str, citations: list[dict]) -> bool:
+    """判定答案是否应视为「无依据」，两种情况都算：
+
+    1. 没有任何可追溯的引用 —— 指不回任何块的回答不可信。
+    2. 答案开头就声明「资料中未找到」—— 模型常会一边说找不到、一边引用
+       若干块来解释「这些资料讲的是别的内容」，此时 citations 非空，
+       但实际没有任何依据，必须判拒答（实测 q44/q49 就是这个形态）。
+
+    为什么不用检索分数：50 题实测可答题最低 0.058、无答案题最高 0.1491，
+    区间完全交织，阈值只能做极端兜底（见 MIN_SCORE）。
+    为什么不看答案中间的「未找到」：模型会先说明「直接规定较少」再给出
+    部分有效回答（q19），中间匹配会误伤。
+    """
+    if not citations:
+        return True
+    return answer.lstrip().startswith(('资料中未找到', '资料中没有找到'))
 
 
 def call_llm(messages: list[dict], retries: int = 2) -> str:
@@ -157,7 +175,8 @@ def answer_question(question: str, top_k: int = 3) -> dict:
 
     citations, invalid = extract_citations(answer, prompt['used_hits'])
     return {'answer': answer, 'citations': citations, 'invalid': invalid,
-            'refused': False, 'latency_ms': latency_ms, 'top1_score': top1}
+            'refused': _should_refuse(answer, citations),
+            'latency_ms': latency_ms, 'top1_score': top1}
 
 
 if __name__ == '__main__':

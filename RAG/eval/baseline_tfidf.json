@@ -1,6 +1,6 @@
 {
   "meta": {
-    "created": "2026-11-27 09:51:12",
+    "created": "2026-12-07 17:34:36",
     "retriever": "tfidf(max_features=8000, analyzer=char_wb, ngram=(2,3)) + cosine",
     "doc_id": "ali_java_manual",
     "note": "命中判定为 page 级：Top-k 中任一块的 page 属于 source_pages 即算命中",
@@ -11,14 +11,14 @@
     }
   },
   "summary": {
-    "answerable_count": 14,
-    "unanswerable_count": 4,
+    "answerable_count": 39,
+    "unanswerable_count": 11,
     "top_k": 5,
-    "recall@1": 0.8571,
-    "recall@5": 0.9286,
-    "mrr": 0.8929,
-    "avg_top1_score_answerable": 0.307,
-    "max_top1_score_unanswerable": 0.1216
+    "recall@1": 0.8462,
+    "recall@5": 0.9487,
+    "mrr": 0.8889,
+    "avg_top1_score_answerable": 0.277,
+    "max_top1_score_unanswerable": 0.1491
   },
   "details": [
     {
@@ -43,7 +43,7 @@
         0.0523
       ],
       "first_hit_rank": 1,
-      "cost_ms": 90.1
+      "cost_ms": 137.4
     },
     {
       "id": "q02",
@@ -67,7 +67,7 @@
         0.1716
       ],
       "first_hit_rank": 1,
-      "cost_ms": 14.1
+      "cost_ms": 13.4
     },
     {
       "id": "q03",
@@ -91,7 +91,7 @@
         0.0392
       ],
       "first_hit_rank": 1,
-      "cost_ms": 13.1
+      "cost_ms": 11.7
     },
     {
       "id": "q04",
@@ -115,7 +115,7 @@
         0.1086
       ],
       "first_hit_rank": 1,
-      "cost_ms": 12.3
+      "cost_ms": 13.0
     },
     {
       "id": "q05",
@@ -139,7 +139,7 @@
         0.0443
       ],
       "first_hit_rank": 1,
-      "cost_ms": 12.2
+      "cost_ms": 12.1
     },
     {
       "id": "q06",
@@ -163,7 +163,7 @@
         0.097
       ],
       "first_hit_rank": 2,
-      "cost_ms": 12.1
+      "cost_ms": 17.3
     },
     {
       "id": "q07",
@@ -187,7 +187,7 @@
         0.0787
       ],
       "first_hit_rank": 1,
-      "cost_ms": 12.1
+      "cost_ms": 13.3
     },
     {
       "id": "q08",
@@ -211,7 +211,7 @@
         0.1447
       ],
       "first_hit_rank": null,
-      "cost_ms": 12.6
+      "cost_ms": 12.3
     },
     {
       "id": "q09",
@@ -235,7 +235,7 @@
         0.0528
       ],
       "first_hit_rank": 1,
-      "cost_ms": 11.9
+      "cost_ms": 14.7
     },
     {
       "id": "q10",
@@ -259,7 +259,7 @@
         0.0767
       ],
       "first_hit_rank": 1,
-      "cost_ms": 12.2
+      "cost_ms": 13.3
     },
     {
       "id": "q11",
@@ -283,7 +283,7 @@
         0.0836
       ],
       "first_hit_rank": 1,
-      "cost_ms": 13.9
+      "cost_ms": 13.3
     },
     {
       "id": "q12",
@@ -307,7 +307,7 @@
         0.1026
       ],
       "first_hit_rank": 1,
-      "cost_ms": 12.5
+      "cost_ms": 12.8
     },
     {
       "id": "q13",
@@ -331,7 +331,7 @@
         0.0679
       ],
       "first_hit_rank": 1,
-      "cost_ms": 11.5
+      "cost_ms": 12.8
     },
     {
       "id": "q14",
@@ -355,7 +355,609 @@
         0.1512
       ],
       "first_hit_rank": 1,
-      "cost_ms": 12.1
+      "cost_ms": 13.3
+    },
+    {
+      "id": "q19",
+      "type": "single",
+      "question": "类名的命名应该使用什么风格？有哪些例外？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        4,
+        5,
+        27,
+        27,
+        27
+      ],
+      "hit_scores": [
+        0.0982,
+        0.0807,
+        0.0751,
+        0.0536,
+        0.0491
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 13.0
+    },
+    {
+      "id": "q20",
+      "type": "single",
+      "question": "常量的命名规则是什么？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        6,
+        6,
+        4,
+        9,
+        5
+      ],
+      "hit_scores": [
+        0.1125,
+        0.1045,
+        0.0708,
+        0.0561,
+        0.0434
+      ],
+      "first_hit_rank": 3,
+      "cost_ms": 13.4
+    },
+    {
+      "id": "q21",
+      "type": "single",
+      "question": "POJO 类中布尔类型的变量，命名时要不要加 is 前缀？为什么？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        4,
+        10,
+        10,
+        20,
+        31
+      ],
+      "hit_scores": [
+        0.2086,
+        0.1524,
+        0.1349,
+        0.13,
+        0.1177
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 13.0
+    },
+    {
+      "id": "q22",
+      "type": "single",
+      "question": "long 或 Long 初始赋值时，应该用大写的 L 还是小写的 l？",
+      "expected_pages": [
+        6
+      ],
+      "hit_pages": [
+        6,
+        11,
+        22,
+        17,
+        23
+      ],
+      "hit_scores": [
+        0.1739,
+        0.1003,
+        0.0956,
+        0.0777,
+        0.0755
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 12.3
+    },
+    {
+      "id": "q23",
+      "type": "single",
+      "question": "代码缩进使用几个空格？可以使用 tab 吗？",
+      "expected_pages": [
+        7
+      ],
+      "hit_pages": [
+        7,
+        7,
+        8,
+        9,
+        15
+      ],
+      "hit_scores": [
+        0.3327,
+        0.1475,
+        0.1099,
+        0.0729,
+        0.0692
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 13.5
+    },
+    {
+      "id": "q24",
+      "type": "single",
+      "question": "单行代码的字符数上限是多少？",
+      "expected_pages": [
+        8
+      ],
+      "hit_pages": [
+        17,
+        20,
+        19,
+        21,
+        31
+      ],
+      "hit_scores": [
+        0.058,
+        0.0543,
+        0.0536,
+        0.0513,
+        0.0509
+      ],
+      "first_hit_rank": null,
+      "cost_ms": 12.6
+    },
+    {
+      "id": "q25",
+      "type": "single",
+      "question": "线程池可以用 Executors 创建吗？应该怎么创建？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        15,
+        15,
+        16,
+        16,
+        13
+      ],
+      "hit_scores": [
+        0.3258,
+        0.1965,
+        0.1287,
+        0.1047,
+        0.0893
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 13.0
+    },
+    {
+      "id": "q26",
+      "type": "single",
+      "question": "SimpleDateFormat 可以定义为 static 变量吗？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        15,
+        15,
+        11,
+        7,
+        7
+      ],
+      "hit_scores": [
+        0.5809,
+        0.1969,
+        0.1538,
+        0.1484,
+        0.1177
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 14.4
+    },
+    {
+      "id": "q27",
+      "type": "single",
+      "question": "对多个资源、数据库表或对象同时加锁时，需要注意什么？",
+      "expected_pages": [
+        16
+      ],
+      "hit_pages": [
+        16,
+        25,
+        28,
+        31,
+        34
+      ],
+      "hit_scores": [
+        0.2091,
+        0.0771,
+        0.0724,
+        0.0555,
+        0.0555
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 13.3
+    },
+    {
+      "id": "q28",
+      "type": "single",
+      "question": "if-else 嵌套的层数有什么限制？",
+      "expected_pages": [
+        17
+      ],
+      "hit_pages": [
+        17,
+        17,
+        8,
+        11,
+        4
+      ],
+      "hit_scores": [
+        0.2843,
+        0.2834,
+        0.1009,
+        0.0722,
+        0.0686
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 12.6
+    },
+    {
+      "id": "q29",
+      "type": "single",
+      "question": "类、类属性、类方法的注释必须使用什么格式？",
+      "expected_pages": [
+        19
+      ],
+      "hit_pages": [
+        19,
+        10,
+        19,
+        5,
+        31
+      ],
+      "hit_scores": [
+        0.23,
+        0.1144,
+        0.0936,
+        0.0613,
+        0.0485
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 12.5
+    },
+    {
+      "id": "q30",
+      "type": "single",
+      "question": "应用中可以依赖具体日志实现（如 Logback）的 API 吗？",
+      "expected_pages": [
+        22
+      ],
+      "hit_pages": [
+        22,
+        22,
+        23,
+        23,
+        34
+      ],
+      "hit_scores": [
+        0.3105,
+        0.1386,
+        0.1282,
+        0.1234,
+        0.1094
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 13.1
+    },
+    {
+      "id": "q31",
+      "type": "single",
+      "question": "日志文件至少要保存多少天？为什么？",
+      "expected_pages": [
+        22
+      ],
+      "hit_pages": [
+        22,
+        23,
+        33,
+        23,
+        22
+      ],
+      "hit_scores": [
+        0.1771,
+        0.1138,
+        0.108,
+        0.0758,
+        0.0531
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 11.9
+    },
+    {
+      "id": "q32",
+      "type": "single",
+      "question": "单元测试的 AIR 原则指什么？",
+      "expected_pages": [
+        24
+      ],
+      "hit_pages": [
+        24,
+        25,
+        24,
+        25,
+        4
+      ],
+      "hit_scores": [
+        0.3935,
+        0.3719,
+        0.3372,
+        0.2323,
+        0.0583
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 13.5
+    },
+    {
+      "id": "q33",
+      "type": "single",
+      "question": "单元测试代码必须写在哪个目录？",
+      "expected_pages": [
+        24
+      ],
+      "hit_pages": [
+        25,
+        24,
+        24,
+        25,
+        37
+      ],
+      "hit_scores": [
+        0.4833,
+        0.4134,
+        0.361,
+        0.2929,
+        0.0678
+      ],
+      "first_hit_rank": 2,
+      "cost_ms": 13.3
+    },
+    {
+      "id": "q34",
+      "type": "single",
+      "question": "用户手机号码在页面上可以直接展示吗？",
+      "expected_pages": [
+        26
+      ],
+      "hit_pages": [
+        26,
+        26,
+        23,
+        33,
+        10
+      ],
+      "hit_scores": [
+        0.1077,
+        0.0984,
+        0.0585,
+        0.0543,
+        0.0519
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 12.5
+    },
+    {
+      "id": "q35",
+      "type": "multi",
+      "question": "Service 和 DAO 层的方法命名，获取单个对象、获取多个对象、获取统计值分别用什么前缀？",
+      "expected_pages": [
+        6
+      ],
+      "hit_pages": [
+        33,
+        33,
+        6,
+        18,
+        34
+      ],
+      "hit_scores": [
+        0.2187,
+        0.1769,
+        0.176,
+        0.1528,
+        0.1508
+      ],
+      "first_hit_rank": 3,
+      "cost_ms": 12.9
+    },
+    {
+      "id": "q36",
+      "type": "multi",
+      "question": "非空代码块的大括号使用有哪些强制要求？",
+      "expected_pages": [
+        7
+      ],
+      "hit_pages": [
+        7,
+        8,
+        7,
+        16,
+        17
+      ],
+      "hit_scores": [
+        0.235,
+        0.1671,
+        0.1544,
+        0.0683,
+        0.0527
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 12.0
+    },
+    {
+      "id": "q37",
+      "type": "multi",
+      "question": "关于线程和线程池，手册有哪些强制要求？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        15,
+        15,
+        16,
+        17,
+        16
+      ],
+      "hit_scores": [
+        0.3168,
+        0.2148,
+        0.127,
+        0.0661,
+        0.0524
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 12.8
+    },
+    {
+      "id": "q38",
+      "type": "multi",
+      "question": "switch 块内的 case 和 default 有什么强制要求？",
+      "expected_pages": [
+        17
+      ],
+      "hit_pages": [
+        17,
+        21,
+        21,
+        5,
+        16
+      ],
+      "hit_scores": [
+        0.2882,
+        0.126,
+        0.0938,
+        0.0863,
+        0.0789
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 14.0
+    },
+    {
+      "id": "q39",
+      "type": "multi",
+      "question": "哪些内容必须使用 Javadoc 注释？",
+      "expected_pages": [
+        19
+      ],
+      "hit_pages": [
+        19,
+        20,
+        5,
+        19,
+        38
+      ],
+      "hit_scores": [
+        0.4166,
+        0.2194,
+        0.0951,
+        0.081,
+        0.0732
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 12.6
+    },
+    {
+      "id": "q40",
+      "type": "multi",
+      "question": "容易产生 NPE 的场景有哪些？",
+      "expected_pages": [
+        21,
+        22
+      ],
+      "hit_pages": [
+        21,
+        22,
+        10,
+        21,
+        30
+      ],
+      "hit_scores": [
+        0.2651,
+        0.116,
+        0.0762,
+        0.0742,
+        0.0616
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 13.9
+    },
+    {
+      "id": "q41",
+      "type": "multi",
+      "question": "生产环境的日志级别和输出方式有什么要求？",
+      "expected_pages": [
+        23
+      ],
+      "hit_pages": [
+        23,
+        23,
+        22,
+        22,
+        23
+      ],
+      "hit_scores": [
+        0.1493,
+        0.1045,
+        0.1004,
+        0.0869,
+        0.0791
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 13.2
+    },
+    {
+      "id": "q42",
+      "type": "multi",
+      "question": "单元测试的 BCDE 原则分别指什么？",
+      "expected_pages": [
+        25
+      ],
+      "hit_pages": [
+        25,
+        24,
+        24,
+        25,
+        37
+      ],
+      "hit_scores": [
+        0.3854,
+        0.3796,
+        0.348,
+        0.2556,
+        0.0744
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 13.4
+    },
+    {
+      "id": "q43",
+      "type": "multi",
+      "question": "MySQL 索引规约有哪些强制要求？",
+      "expected_pages": [
+        28,
+        29
+      ],
+      "hit_pages": [
+        29,
+        28,
+        26,
+        27,
+        2
+      ],
+      "hit_scores": [
+        0.1443,
+        0.118,
+        0.1164,
+        0.1095,
+        0.1015
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 13.7
     },
     {
       "id": "q15",
@@ -444,6 +1046,160 @@
       ],
       "first_hit_rank": null,
       "top1_score": 0.0788
+    },
+    {
+      "id": "q44",
+      "type": "unanswerable",
+      "question": "Docker 镜像分层（layer）的实现原理是什么？",
+      "expected_pages": [],
+      "hit_pages": [
+        16,
+        19,
+        5,
+        20,
+        5
+      ],
+      "hit_scores": [
+        0.1491,
+        0.1012,
+        0.0782,
+        0.0773,
+        0.0749
+      ],
+      "first_hit_rank": null,
+      "top1_score": 0.1491
+    },
+    {
+      "id": "q45",
+      "type": "unanswerable",
+      "question": "Kubernetes 的 Pod 调度策略应该如何配置？",
+      "expected_pages": [],
+      "hit_pages": [
+        20,
+        20,
+        17,
+        31,
+        11
+      ],
+      "hit_scores": [
+        0.1012,
+        0.0695,
+        0.0665,
+        0.0652,
+        0.063
+      ],
+      "first_hit_rank": null,
+      "top1_score": 0.1012
+    },
+    {
+      "id": "q46",
+      "type": "unanswerable",
+      "question": "Vue3 的响应式原理是如何实现的？",
+      "expected_pages": [],
+      "hit_pages": [
+        17,
+        26,
+        5,
+        5,
+        20
+      ],
+      "hit_scores": [
+        0.0546,
+        0.054,
+        0.053,
+        0.0502,
+        0.0421
+      ],
+      "first_hit_rank": null,
+      "top1_score": 0.0546
+    },
+    {
+      "id": "q47",
+      "type": "unanswerable",
+      "question": "机器学习模型过拟合应该怎么处理？",
+      "expected_pages": [],
+      "hit_pages": [
+        21,
+        34,
+        33,
+        35,
+        21
+      ],
+      "hit_scores": [
+        0.0814,
+        0.0646,
+        0.0595,
+        0.0404,
+        0.0387
+      ],
+      "first_hit_rank": null,
+      "top1_score": 0.0814
+    },
+    {
+      "id": "q48",
+      "type": "unanswerable",
+      "question": "MySQL 主从复制的延迟应该如何排查？",
+      "expected_pages": [],
+      "hit_pages": [
+        27,
+        29,
+        26,
+        2,
+        31
+      ],
+      "hit_scores": [
+        0.1216,
+        0.1147,
+        0.1146,
+        0.0864,
+        0.074
+      ],
+      "first_hit_rank": null,
+      "top1_score": 0.1216
+    },
+    {
+      "id": "q49",
+      "type": "unanswerable",
+      "question": "Redis 集群的分片方案应该怎么设计？",
+      "expected_pages": [],
+      "hit_pages": [
+        31,
+        38,
+        16,
+        11,
+        5
+      ],
+      "hit_scores": [
+        0.0652,
+        0.0565,
+        0.0564,
+        0.0488,
+        0.0484
+      ],
+      "first_hit_rank": null,
+      "top1_score": 0.0652
+    },
+    {
+      "id": "q50",
+      "type": "unanswerable",
+      "question": "HTTPS 的 TLS 握手过程是怎样的？",
+      "expected_pages": [],
+      "hit_pages": [
+        33,
+        17,
+        9,
+        12,
+        4
+      ],
+      "hit_scores": [
+        0.0759,
+        0.0726,
+        0.0688,
+        0.0609,
+        0.0566
+      ],
+      "first_hit_rank": null,
+      "top1_score": 0.0759
     }
   ]
 }
