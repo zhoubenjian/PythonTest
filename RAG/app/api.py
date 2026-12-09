@@ -14,13 +14,17 @@ async def 会占住事件循环，并发请求只能排队；用 def 让 FastAPI
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
 from answer import answer_question
+
+WEB_DIR = Path(__file__).resolve().parents[1] / 'web'
 
 logging.basicConfig(
     level=logging.INFO,
@@ -71,6 +75,15 @@ async def on_validation_error(request: Request, exc: RequestValidationError):
 @app.get('/health')
 def health():
     return {'status': 'ok', 'service': 'rag-qa'}
+
+
+# 前端与接口同源托管，省去 CORS 配置；直接访问 http://127.0.0.1:8000 即可
+app.mount('/static', StaticFiles(directory=WEB_DIR), name='static')
+
+
+@app.get('/')
+def index():
+    return FileResponse(WEB_DIR / 'index.html')
 
 
 @app.post('/ask', response_model=AskResponse)

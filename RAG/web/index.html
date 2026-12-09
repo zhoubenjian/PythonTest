@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java 开发手册 · 智能问答</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --text: #1f2329;
+    --muted: #646a73;
+    --line: #e5e6eb;
+    --brand: #3370ff;
+    --brand-soft: #eef3ff;
+    --warn: #8a6d1b;
+    --warn-bg: #fff9e6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Microsoft YaHei", sans-serif;
+  }
+  header {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--line);
+    background: var(--card);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header span { color: var(--muted); font-size: 13px; }
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 20px 140px;
+  }
+  .turn { margin-bottom: 22px; }
+  .q {
+    display: inline-block;
+    max-width: 100%;
+    background: var(--brand);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 12px 12px 4px 12px;
+    margin-left: auto;
+    float: right;
+    clear: both;
+  }
+  .a {
+    clear: both;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px 12px 12px 4px;
+    padding: 14px 16px;
+    margin-top: 10px;
+  }
+  .a.refused { background: var(--warn-bg); border-color: #f2e3ae; color: var(--warn); }
+  .a p { margin: 0 0 8px; white-space: pre-wrap; }
+  .cite {
+    display: inline-block;
+    min-width: 18px;
+    padding: 0 4px;
+    margin-left: 2px;
+    font-size: 12px;
+    line-height: 18px;
+    text-align: center;
+    color: var(--brand);
+    background: var(--brand-soft);
+    border-radius: 4px;
+    vertical-align: super;
+  }
+  .refs { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+  .refs h2 { font-size: 12px; color: var(--muted); margin: 0 0 8px; font-weight: 500; }
+  .ref {
+    display: flex;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--bg);
+    margin-bottom: 6px;
+  }
+  .page {
+    flex: none;
+    font-size: 12px;
+    color: var(--brand);
+    background: var(--brand-soft);
+    border-radius: 4px;
+    padding: 1px 7px;
+    height: 21px;
+  }
+  .ref p { margin: 0; color: var(--muted); font-size: 13px; }
+  .meta { margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .loading { color: var(--muted); font-size: 14px; }
+  form {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: rgba(247,248,250,.94);
+    backdrop-filter: blur(6px);
+    border-top: 1px solid var(--line);
+    padding: 14px 20px;
+  }
+  .bar {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+  }
+  input[type=text] {
+    flex: 1;
+    height: 44px;
+    padding: 0 14px;
+    font-size: 15px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    outline: none;
+  }
+  input[type=text]:focus { border-color: var(--brand); }
+  button {
+    height: 44px;
+    padding: 0 22px;
+    font-size: 15px;
+    color: #fff;
+    background: var(--brand);
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  button:disabled { opacity: .55; cursor: default; }
+  .hint {
+    max-width: 860px;
+    margin: 8px auto 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .hint b { color: var(--text); font-weight: 500; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Java 开发手册 · 智能问答</h1>
+  <span>基于《阿里巴巴 Java 开发手册》39 页 · 回答均带来源页码</span>
+</header>
+
+<main id="log">
+  <div class="turn">
+    <div class="a">
+      <p>你好。可以问我手册里的规约，例如「重写 equals 后必须重写什么」「表名的命名限制」。</p>
+      <div class="meta">手册以外的内容（如 Redis、Spring Boot）会明确告知未找到，不做推测。</div>
+    </div>
+  </div>
+</main>
+
+<form id="form">
+  <div class="bar">
+    <input id="q" type="text" placeholder="输入问题…" autocomplete="off" maxlength="500">
+    <button id="btn" type="submit">提问</button>
+  </div>
+  <div class="hint">
+    试试：<b>MySQL 表名可以使用复数吗</b> · <b>finally 块里能写 return 吗</b> · <b>日志要保存多少天</b>
+  </div>
+</form>
+
+<script>
+const log = document.getElementById('log');
+const form = document.getElementById('form');
+const input = document.getElementById('q');
+const btn = document.getElementById('btn');
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => (
+    {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]
+  ));
+}
+
+// 把答案里的 [1] [2] 渲染成上标徽章；先转义再替换，避免注入
+function withCite(text) {
+  return esc(text).replace(/\[(\d+)\]/g, '<sup class="cite">$1</sup>');
+}
+
+function scrollDown() {
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+function renderQuestion(text) {
+  const turn = document.createElement('div');
+  turn.className = 'turn';
+  turn.innerHTML = `<div class="q">${esc(text)}</div>`;
+  log.appendChild(turn);
+  return turn;
+}
+
+function renderLoading(turn) {
+  const box = document.createElement('div');
+  box.className = 'a';
+  box.innerHTML = '<div class="loading">检索资料并生成回答…</div>';
+  turn.appendChild(box);
+  scrollDown();
+  return box;
+}
+
+function renderAnswer(turn, box, data) {
+  const refs = (data.citations || []).map(c => `
+    <div class="ref">
+      <span class="page">第 ${c.page} 页</span>
+      <p>${esc(c.text)}…</p>
+    </div>`).join('');
+
+  box.className = 'a' + (data.refused ? ' refused' : '');
+  box.innerHTML = `
+    <p>${withCite(data.answer || '')}</p>
+    ${refs ? `<div class="refs"><h2>引用来源</h2>${refs}</div>` : ''}
+    <div class="meta">
+      ${data.refused ? '拒答：资料中没有足够依据' : '已生成回答'}
+      · 耗时 ${data.latency_ms}ms
+      · 相关度 ${(data.top1_score || 0).toFixed(3)}
+    </div>`;
+  scrollDown();
+}
+
+function renderError(turn, box, msg) {
+  box.className = 'a refused';
+  box.innerHTML = `<p>请求失败：${esc(msg)}</p>`;
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const question = input.value.trim();
+  if (!question) return;
+
+  input.value = '';
+  btn.disabled = true;
+
+  const turn = renderQuestion(question);
+  const box = renderLoading(turn);
+
+  try {
+    const resp = await fetch('/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question }),
+    });
+    const data = await resp.json().catch(() => ({}));
+
+    if (!resp.ok) {
+      renderError(turn, box, data.message || `HTTP ${resp.status}`);
+    } else {
+      renderAnswer(turn, box, data);
+    }
+  } catch (err) {
+    renderError(turn, box, err.message || '网络错误');
+  } finally {
+    btn.disabled = false;
+    input.focus();
+  }
+});
+
+document.querySelectorAll('.hint b').forEach(el => {
+  el.addEventListener('click', () => {
+    input.value = el.textContent;
+    input.focus();
+  });
+});
+</script>
+</body>
+</html>
