@@ -25,7 +25,7 @@ QUESTIONS = BASE / 'eval' / 'questions.json'
 OUT = BASE / 'eval' / 'baseline_answer.json'
 
 
-def main(top_k: int = 3) -> dict:
+def main(top_k: int = 3, out_path: Path | None = None) -> dict:
     data = json.loads(QUESTIONS.read_text(encoding='utf-8'))
     questions = data['questions']
 
@@ -86,6 +86,8 @@ def main(top_k: int = 3) -> dict:
         'summary': summary,
         'details': details,
     }
+    OUT = out_path or (BASE / 'eval' / (
+        'baseline_answer.json' if top_k == 3 else f'baseline_answer_top{top_k}.json'))
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
 
     print('-' * 70)
@@ -96,4 +98,9 @@ def main(top_k: int = 3) -> dict:
 
 
 if __name__ == '__main__':
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser(description='答案层端到端评测')
+    parser.add_argument('--top-k', type=int, default=3, help='检索返回的块数，默认 3')
+    args = parser.parse_args()
+    main(top_k=args.top_k)

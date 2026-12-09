@@ -1,0 +1,843 @@
+{
+  "meta": {
+    "created": "2026-12-09T11:30:54",
+    "env": {
+      "python": "3.11.17",
+      "answers_source": "answer.py (TF-IDF top_k 检索 + DeepSeek 生成)"
+    },
+    "note": "refusal_rate 越高越好，false_refusal_rate 越低越好；citation_gold_rate 表示答案引用里至少有一条指向 gold 页码的占比。"
+  },
+  "summary": {
+    "top_k": 10,
+    "answerable_count": 39,
+    "unanswerable_count": 11,
+    "refusal_rate": 1.0,
+    "false_refusal_rate": 0.0513,
+    "citation_gold_rate": 0.9487,
+    "avg_latency_ms": 982.4,
+    "max_latency_ms": 1844
+  },
+  "details": [
+    {
+      "id": "q01",
+      "type": "single",
+      "question": "重写了 equals 之后还必须重写哪个方法？",
+      "expected_pages": [
+        12
+      ],
+      "answer": "重写了 equals 之后还必须重写 hashCode [1]。",
+      "citations": [
+        12
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.392,
+      "latency_ms": 1105,
+      "cited_gold": true
+    },
+    {
+      "id": "q02",
+      "type": "single",
+      "question": "ArrayList 的 subList 结果可以强转成 ArrayList 吗？会怎样？",
+      "expected_pages": [
+        12
+      ],
+      "answer": "不可以强转成 ArrayList。subList 返回的是 ArrayList 的内部类 SubList，并不是 ArrayList，而是 ArrayList 的一个视图；强转会抛出 ClassCastException 异常，即 java.util.RandomAccessSubList cannot be cast to java.util.ArrayList。[1]",
+      "citations": [
+        12
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.7138,
+      "latency_ms": 650,
+      "cited_gold": true
+    },
+    {
+      "id": "q03",
+      "type": "single",
+      "question": "手册允许用异常来做流程控制或条件控制吗？",
+      "expected_pages": [
+        21
+      ],
+      "answer": "手册不允许用异常来做流程控制或条件控制。依据是「异常不要用来做流程控制，条件控制，因为异常的处理效率比条件分支低」，且该条为【强制】[1]。",
+      "citations": [
+        21
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.0884,
+      "latency_ms": 593,
+      "cited_gold": true
+    },
+    {
+      "id": "q04",
+      "type": "single",
+      "question": "可以在 finally 块里写 return 吗？为什么？",
+      "expected_pages": [
+        21
+      ],
+      "answer": "不可以，不能在finally块中使用return [1]。原因是：finally块中的return返回后方法会结束执行，不会再执行try块中的return语句 [1]。",
+      "citations": [
+        21
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.3436,
+      "latency_ms": 1079,
+      "cited_gold": true
+    },
+    {
+      "id": "q05",
+      "type": "single",
+      "question": "数据库表名可以使用复数名词吗？",
+      "expected_pages": [
+        27
+      ],
+      "answer": "不可以。表名不使用复数名词，表名应该仅仅表示表里面的实体内容，不应该表示实体数量 [1]。",
+      "citations": [
+        27
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.1467,
+      "latency_ms": 796,
+      "cited_gold": true
+    },
+    {
+      "id": "q06",
+      "type": "single",
+      "question": "表达「是否」概念的数据库字段应该怎么命名、用什么数据类型？",
+      "expected_pages": [
+        27
+      ],
+      "answer": "表达「是否」概念的数据库字段必须使用 is_xxx 的方式命名，数据类型是 unsigned tinyint（1 表示是，0 表示否）[2]。",
+      "citations": [
+        27
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.2178,
+      "latency_ms": 863,
+      "cited_gold": true
+    },
+    {
+      "id": "q07",
+      "type": "single",
+      "question": "存储小数应该用什么数据类型？为什么不能用 float 和 double？",
+      "expected_pages": [
+        27
+      ],
+      "answer": "存储小数应使用 decimal 类型，禁止使用 float 和 double [1]。原因是 float 和 double 在存储时存在精度损失问题，很可能在值的比较时得到不正确的结果 [1]。",
+      "citations": [
+        27
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.2281,
+      "latency_ms": 680,
+      "cited_gold": true
+    },
+    {
+      "id": "q08",
+      "type": "single",
+      "question": "主键索引、唯一索引、普通索引分别应该如何命名？",
+      "expected_pages": [
+        27
+      ],
+      "answer": "主键索引命名为 pk_字段名；唯一索引命名为 uk_字段名；普通索引命名为 idx_字段名。[6]",
+      "citations": [
+        27
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.2582,
+      "latency_ms": 869,
+      "cited_gold": true
+    },
+    {
+      "id": "q09",
+      "type": "single",
+      "question": "如果类成员方法只供类内部调用，访问修饰符应该是什么？",
+      "expected_pages": [
+        12
+      ],
+      "answer": "如果类成员方法只供类内部调用，必须是 private。[1]",
+      "citations": [
+        12
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.1806,
+      "latency_ms": 771,
+      "cited_gold": true
+    },
+    {
+      "id": "q10",
+      "type": "multi",
+      "question": "关于 try-catch 的写法，手册有哪些强制要求？",
+      "expected_pages": [
+        21
+      ],
+      "answer": "关于 try-catch 写法的强制要求，手册中有以下规定：\n\n1. 不应通过 catch 来处理可以通过预先检查规避的 RuntimeException（如 IndexOutOfBoundsException、NullPointerException 等），无法通过预检查的异常除外（如 catch NumberFormatException）[1]。\n2. 异常不要用来做流程控制、条件控制，因为异常处理效率比条件分支低 [1]。\n3. 对大段代码进行 try-catch 是不负责任的表现，catch 时请分清稳定代码和非稳定代码，对非稳定代码的 catch 尽可能区分异常类型再做对应处理 [1]。\n4. 捕获异常是为了处理它，不要捕获了却什么都不处理而抛弃；如果不想处理，请将该异常抛给它的调用者；最外层的业务使用者必须处理异常，将其转化为用户可以理解的内容 [1][3]。\n5. 有 try 块放到了事务代码中，catch 异常后，如果需要回滚事务，一定要注意手动回滚事务 [3]。\n6. finally 块必须对资源对象、流对象进行关闭，有异常也要做 try-catch（JDK7 及以上可使用 try-with-resources）[3]。\n7. 不能在 finally 块中使用 return，finally 块中的 return 返回后方法结束执行，不会再执行 try 块中的 return 语句 [3]。\n8. 捕获异常与抛异常，必须是完全匹配，或者捕获异常是抛异常的父类 [3]。",
+      "citations": [
+        21,
+        21
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.2788,
+      "latency_ms": 1844,
+      "cited_gold": true
+    },
+    {
+      "id": "q11",
+      "type": "multi",
+      "question": "MySQL 建表时对表名和字段名的命名有哪些强制要求？",
+      "expected_pages": [
+        27
+      ],
+      "answer": "MySQL 建表时对表名和字段名的命名强制要求如下：\n\n1. 表名、字段名必须使用小写字母或数字，禁止出现数字开头，禁止两个下划线中间只出现数字；数据库名、表名、字段名都不允许出现任何大写字母 [1]。\n2. 表名不使用复数名词 [1]。\n3. 禁用保留字，如 desc、range、match、delayed 等，请参考 MySQL 官方保留字 [2]。",
+      "citations": [
+        27,
+        27
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.2606,
+      "latency_ms": 1007,
+      "cited_gold": true
+    },
+    {
+      "id": "q12",
+      "type": "multi",
+      "question": "哪些情况下必须重写 hashCode 和 equals？",
+      "expected_pages": [
+        12
+      ],
+      "answer": "根据资料，必须重写 hashCode 和 equals 的情况包括：\n\n1. 只要重写 equals，就必须重写 hashCode [1]。\n2. Set 存储的对象必须重写这两个方法，因为 Set 存储的是不重复的对象，依据 hashCode 和 equals 进行判断 [1]。\n3. 如果自定义对象做为 Map 的键，那么必须重写 hashCode 和 equals [1]。",
+      "citations": [
+        12
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.5874,
+      "latency_ms": 727,
+      "cited_gold": true
+    },
+    {
+      "id": "q13",
+      "type": "multi",
+      "question": "应用分层中 Manager 层的主要职责是什么？",
+      "expected_pages": [
+        33
+      ],
+      "answer": "Manager 层是通用业务处理层，主要职责包括：1）对第三方平台封装的层，预处理返回结果及转化异常信息；2）对 Service 层通用能力的下沉，如缓存方案、中间件通用处理；3）与 DAO 层交互，对多个 DAO 的组合复用 [2]。",
+      "citations": [
+        33
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.1707,
+      "latency_ms": 1374,
+      "cited_gold": true
+    },
+    {
+      "id": "q14",
+      "type": "multi",
+      "question": "分层架构中，DAO 层和 Service 层的异常与日志处理有什么区别？",
+      "expected_pages": [
+        33
+      ],
+      "answer": "在分层异常处理规约中，DAO 层产生的异常类型有很多，无法用细粒度的异常进行catch，应使用catch(Exception e)方式并throw new DAOException(e)，且不需要打印日志，因为日志在Manager/Service层一定需要捕获并打到日志文件中去，如果同台服务器再打日志，会浪费性能和存储 [1]。而在Service层出现异常时，必须记录出错日志到磁盘，尽可能带上参数信息，相当于保护案发现场 [1]。此外，如果Manager层与Service同机部署，日志方式与DAO层处理一致；如果是单独部署，则采用与Service一致的处理方式 [1]。",
+      "citations": [
+        33
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.4315,
+      "latency_ms": 895,
+      "cited_gold": true
+    },
+    {
+      "id": "q15",
+      "type": "unanswerable",
+      "question": "手册推荐使用哪个版本的 Java？",
+      "expected_pages": [],
+      "answer": "资料中未找到。",
+      "citations": [],
+      "refused": true,
+      "invalid": [],
+      "top1_score": 0.0971,
+      "latency_ms": 696,
+      "cited_gold": null
+    },
+    {
+      "id": "q16",
+      "type": "unanswerable",
+      "question": "Redis 的缓存过期策略应该如何配置？",
+      "expected_pages": [],
+      "answer": "资料中未找到。",
+      "citations": [],
+      "refused": true,
+      "invalid": [],
+      "top1_score": 0.1033,
+      "latency_ms": 717,
+      "cited_gold": null
+    },
+    {
+      "id": "q17",
+      "type": "unanswerable",
+      "question": "Spring Boot 自动装配的实现原理是什么？",
+      "expected_pages": [],
+      "answer": "资料中未找到。",
+      "citations": [],
+      "refused": true,
+      "invalid": [],
+      "top1_score": 0.1216,
+      "latency_ms": 807,
+      "cited_gold": null
+    },
+    {
+      "id": "q18",
+      "type": "unanswerable",
+      "question": "Kafka 消费积压应该怎么处理？",
+      "expected_pages": [],
+      "answer": "资料中未找到。",
+      "citations": [],
+      "refused": true,
+      "invalid": [],
+      "top1_score": 0.0788,
+      "latency_ms": 662,
+      "cited_gold": null
+    },
+    {
+      "id": "q19",
+      "type": "single",
+      "question": "类名的命名应该使用什么风格？有哪些例外？",
+      "expected_pages": [
+        4
+      ],
+      "answer": "类名使用 UpperCamelCase 风格，必须遵从驼峰形式 [6]。例外情形为：DO / BO / DTO / VO / AO [6]。",
+      "citations": [
+        4
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.0982,
+      "latency_ms": 1113,
+      "cited_gold": true
+    },
+    {
+      "id": "q20",
+      "type": "single",
+      "question": "常量的命名规则是什么？",
+      "expected_pages": [
+        4
+      ],
+      "answer": "资料中未找到关于常量命名规则的内容。\n\n资料中与常量相关的规定包括：不允许魔法值直接出现在代码中 [1][2]；long 或 Long 初始赋值时使用大写的 L [2]；不要使用一个常量类维护所有常量，应按功能归类分开维护 [2]；常量复用层次分为五层 [2]。但这些均未涉及常量的命名规则。",
+      "citations": [
+        6,
+        6
+      ],
+      "refused": true,
+      "invalid": [],
+      "top1_score": 0.1125,
+      "latency_ms": 1272,
+      "cited_gold": false
+    },
+    {
+      "id": "q21",
+      "type": "single",
+      "question": "POJO 类中布尔类型的变量，命名时要不要加 is 前缀？为什么？",
+      "expected_pages": [
+        4
+      ],
+      "answer": "POJO 类中布尔类型的变量不要加 is 前缀 [1][5]。\n\n原因：否则部分框架解析会引起序列化错误 [1]。",
+      "citations": [
+        4,
+        31
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.2086,
+      "latency_ms": 1011,
+      "cited_gold": true
+    },
+    {
+      "id": "q22",
+      "type": "single",
+      "question": "long 或 Long 初始赋值时，应该用大写的 L 还是小写的 l？",
+      "expected_pages": [
+        6
+      ],
+      "answer": "应该用大写的 L，不能用小写的 l [1]。",
+      "citations": [
+        6
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.1739,
+      "latency_ms": 957,
+      "cited_gold": true
+    },
+    {
+      "id": "q23",
+      "type": "single",
+      "question": "代码缩进使用几个空格？可以使用 tab 吗？",
+      "expected_pages": [
+        7
+      ],
+      "answer": "代码缩进采用 4 个空格 [1]；禁止使用 tab 字符 [1]。如果使用 tab 缩进，必须设置 1 个 tab 为 4 个空格 [1]。",
+      "citations": [
+        7
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.3327,
+      "latency_ms": 677,
+      "cited_gold": true
+    },
+    {
+      "id": "q24",
+      "type": "single",
+      "question": "单行代码的字符数上限是多少？",
+      "expected_pages": [
+        8
+      ],
+      "answer": "资料中未找到。",
+      "citations": [],
+      "refused": true,
+      "invalid": [],
+      "top1_score": 0.058,
+      "latency_ms": 636,
+      "cited_gold": false
+    },
+    {
+      "id": "q25",
+      "type": "single",
+      "question": "线程池可以用 Executors 创建吗？应该怎么创建？",
+      "expected_pages": [
+        15
+      ],
+      "answer": "线程池不允许使用 Executors 去创建，而是通过 ThreadPoolExecutor 的方式创建[1]。这样处理能让写代码的同学更加明确线程池的运行规则，规避资源耗尽的风险[1]。\n\n资料中说明了 Executors 返回的线程池对象的弊端：FixedThreadPool 和 SingleThreadPool 允许的请求队列长度为 Integer.MAX_VALUE，可能会堆积大量请求从而导致 OOM；CachedThreadPool 和 ScheduledThreadPool 允许的创建线程数量为 Integer.MAX_VALUE，可能会创建大量线程从而导致 OOM[1]。",
+      "citations": [
+        15
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.3258,
+      "latency_ms": 1398,
+      "cited_gold": true
+    },
+    {
+      "id": "q26",
+      "type": "single",
+      "question": "SimpleDateFormat 可以定义为 static 变量吗？",
+      "expected_pages": [
+        15
+      ],
+      "answer": "根据资料，SimpleDateFormat 是线程不安全的类，一般不要定义为 static 变量；如果定义为 static，必须加锁，或者使用 DateUtils 工具类 [2]。另外，如果是 JDK8 的应用，可以使用 DateTimeFormatter 代替 SimpleDateFormat，其特性为 immutable、thread-safe [1]。",
+      "citations": [
+        15,
+        15
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.5809,
+      "latency_ms": 1093,
+      "cited_gold": true
+    },
+    {
+      "id": "q27",
+      "type": "single",
+      "question": "对多个资源、数据库表或对象同时加锁时，需要注意什么？",
+      "expected_pages": [
+        16
+      ],
+      "answer": "对多个资源、数据库表、对象同时加锁时，需要保持一致的加锁顺序，否则可能会造成死锁。[1]\n\n说明中举例：线程一需要对表A、B、C依次全部加锁后才可以进行更新操作，那么线程二的加锁顺序也必须是A、B、C，否则可能出现死锁。[1]",
+      "citations": [
+        16
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.2091,
+      "latency_ms": 1139,
+      "cited_gold": true
+    },
+    {
+      "id": "q28",
+      "type": "single",
+      "question": "if-else 嵌套的层数有什么限制？",
+      "expected_pages": [
+        17
+      ],
+      "answer": "根据资料，如果非得使用 if()...else if()...else... 方式表达逻辑，【强制】避免后续代码维护困难，请勿超过 3 层 [1][2]。",
+      "citations": [
+        17,
+        17
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.2843,
+      "latency_ms": 608,
+      "cited_gold": true
+    },
+    {
+      "id": "q29",
+      "type": "single",
+      "question": "类、类属性、类方法的注释必须使用什么格式？",
+      "expected_pages": [
+        19
+      ],
+      "answer": "类、类属性、类方法的注释必须使用 Javadoc 规范，使用 `/**内容*/` 格式，不得使用 `// xxx` 方式 [1]。",
+      "citations": [
+        19
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.23,
+      "latency_ms": 526,
+      "cited_gold": true
+    },
+    {
+      "id": "q30",
+      "type": "single",
+      "question": "应用中可以依赖具体日志实现（如 Logback）的 API 吗？",
+      "expected_pages": [
+        22
+      ],
+      "answer": "不可以。应用中不可直接使用日志系统（Log4j、Logback）中的 API，而应依赖使用日志框架 SLF4J 中的 API，使用门面模式的日志框架，有利于维护和统一各个类的日志处理方式 [1][2]。",
+      "citations": [
+        22,
+        22
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.3105,
+      "latency_ms": 1015,
+      "cited_gold": true
+    },
+    {
+      "id": "q31",
+      "type": "single",
+      "question": "日志文件至少要保存多少天？为什么？",
+      "expected_pages": [
+        22
+      ],
+      "answer": "日志文件推荐至少保存 15 天 [1]。原因是有些异常具备以“周”为频次发生的特点 [1]。",
+      "citations": [
+        22
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.1771,
+      "latency_ms": 1367,
+      "cited_gold": true
+    },
+    {
+      "id": "q32",
+      "type": "single",
+      "question": "单元测试的 AIR 原则指什么？",
+      "expected_pages": [
+        24
+      ],
+      "answer": "单元测试的 AIR 原则指：A 为 Automatic（自动化），I 为 Independent（独立性），R 为 Repeatable（可重复）[1]。",
+      "citations": [
+        24
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.3935,
+      "latency_ms": 968,
+      "cited_gold": true
+    },
+    {
+      "id": "q33",
+      "type": "single",
+      "question": "单元测试代码必须写在哪个目录？",
+      "expected_pages": [
+        24
+      ],
+      "answer": "单元测试代码必须写在 `src/test/java` 目录，不允许写在业务代码目录下 [2]。",
+      "citations": [
+        24
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.4833,
+      "latency_ms": 1234,
+      "cited_gold": true
+    },
+    {
+      "id": "q34",
+      "type": "single",
+      "question": "用户手机号码在页面上可以直接展示吗？",
+      "expected_pages": [
+        26
+      ],
+      "answer": "不可以。用户敏感数据禁止直接展示，必须对展示数据进行脱敏，例如手机号码应显示成 158****9119，隐藏中间 4 位，防止隐私泄露 [1]。",
+      "citations": [
+        26
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.1077,
+      "latency_ms": 1216,
+      "cited_gold": true
+    },
+    {
+      "id": "q35",
+      "type": "multi",
+      "question": "Service 和 DAO 层的方法命名，获取单个对象、获取多个对象、获取统计值分别用什么前缀？",
+      "expected_pages": [
+        6
+      ],
+      "answer": "Service 和 DAO 层的方法命名中：获取单个对象的方法用 get 做前缀 [3]；获取多个对象的方法用 list 做前缀 [3]；获取统计值的方法用 count 做前缀 [3]。",
+      "citations": [
+        6
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.2187,
+      "latency_ms": 1142,
+      "cited_gold": true
+    },
+    {
+      "id": "q36",
+      "type": "multi",
+      "question": "非空代码块的大括号使用有哪些强制要求？",
+      "expected_pages": [
+        7
+      ],
+      "answer": "非空代码块的大括号使用有以下强制要求：\n\n1. 左大括号前不换行。[1][3]\n2. 左大括号后换行。[1][3]\n3. 右大括号前换行。[1]\n4. 右大括号后还有 else 等代码则不换行；表示终止的右大括号后必须换行。[1]",
+      "citations": [
+        7,
+        7
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.235,
+      "latency_ms": 1197,
+      "cited_gold": true
+    },
+    {
+      "id": "q37",
+      "type": "multi",
+      "question": "关于线程和线程池，手册有哪些强制要求？",
+      "expected_pages": [
+        15
+      ],
+      "answer": "关于线程和线程池，手册的强制要求包括：\n\n1. 创建线程或线程池时请指定有意义的线程名称，方便出错时回溯。[1]\n2. 线程资源必须通过线程池提供，不允许在应用中自行显式创建线程。[1]\n3. 线程池不允许使用Executors 去创建，而是通过ThreadPoolExecutor 的方式，以明确线程池的运行规则，规避资源耗尽的风险。[2]\n4. 高并发时，同步调用应该去考量锁的性能损耗。能用无锁数据结构，就不要用锁；能锁区块，就不要锁整个方法体；能用对象锁，就不要用类锁。[5]\n5. 对多个资源、数据库表、对象同时加锁时，需要保持一致的加锁顺序，否则可能会造成死锁。[5]\n6. 并发修改同一记录时，避免更新丢失，需要加锁。要么在应用层加锁，要么在缓存加锁，要么在数据库层使用乐观锁，使用version 作为更新依据。[5]\n7. 多线程并行处理定时任务时，Timer 运行多个TimeTask 时，只要其中之一没有捕获抛出的异常，其它任务便会自动终止运行，使用ScheduledExecutorService 则没有这个问题。[5]",
+      "citations": [
+        15,
+        15,
+        16
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.3168,
+      "latency_ms": 1672,
+      "cited_gold": true
+    },
+    {
+      "id": "q38",
+      "type": "multi",
+      "question": "switch 块内的 case 和 default 有什么强制要求？",
+      "expected_pages": [
+        17
+      ],
+      "answer": "根据资料 [1]：\n\n- 在一个 switch 块内，每个 case 要么通过 break/return 等来终止，要么注释说明程序将继续执行到哪一个 case 为止 [1]。\n- 在一个 switch 块内，都必须包含一个 default 语句并且放在最后，即使它什么代码也没有 [1]。",
+      "citations": [
+        17
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.2882,
+      "latency_ms": 1341,
+      "cited_gold": true
+    },
+    {
+      "id": "q39",
+      "type": "multi",
+      "question": "哪些内容必须使用 Javadoc 注释？",
+      "expected_pages": [
+        19
+      ],
+      "answer": "根据资料，必须使用 Javadoc 注释的内容包括：\n\n1. 类、类属性、类方法必须使用 Javadoc 规范，使用 `/**内容*/` 格式，不得使用 `// xxx` 方式 [1]。\n2. 所有的抽象方法（包括接口中的方法）必须要用 Javadoc 注释，除了返回值、参数、异常说明外，还必须指出该方法做什么事情、实现什么功能 [1]。\n3. 所有的枚举类型字段必须要有注释，说明每个数据项的用途 [1]。\n\n另外，接口类中的方法和属性要加上有效的 Javadoc 注释 [3]。",
+      "citations": [
+        19,
+        5
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.4166,
+      "latency_ms": 1616,
+      "cited_gold": true
+    },
+    {
+      "id": "q40",
+      "type": "multi",
+      "question": "容易产生 NPE 的场景有哪些？",
+      "expected_pages": [
+        21,
+        22
+      ],
+      "answer": "容易产生 NPE 的场景包括：\n\n1. 返回类型为基本数据类型，return 包装数据类型的对象时，自动拆箱有可能产生 NPE（如 `public int f() { return Integer 对象}`，如果为 null，自动解箱抛 NPE）[1]。\n2. 数据库的查询结果可能为 null [2]。\n3. 集合里的元素即使 isNotEmpty，取出的数据元素也可能为 null [2]。\n4. 远程调用返回对象时，一律要求进行空指针判断，防止 NPE [2]。\n5. 对于 Session 中获取的数据，建议 NPE 检查，避免空指针 [2]。\n6. 级联调用 obj.getA().getB().getC()；一连串调用，易产生 NPE [2]。\n\n此外，使用 sum() 时也需注意 NPE 问题（当某一列的值全是 NULL 时，sum(col) 的返回结果为 NULL）[5]。",
+      "citations": [
+        21,
+        22,
+        30
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.2651,
+      "latency_ms": 1149,
+      "cited_gold": true
+    },
+    {
+      "id": "q41",
+      "type": "multi",
+      "question": "生产环境的日志级别和输出方式有什么要求？",
+      "expected_pages": [
+        23
+      ],
+      "answer": "生产环境禁止输出 debug 日志，有选择地输出 info 日志；如果使用 warn 来记录刚上线时的业务行为信息，一定要注意日志输出量的问题，避免把服务器磁盘撑爆，并记得及时删除这些观察日志 [2]。对 trace/debug/info 级别的日志输出，必须使用条件输出形式或者使用占位符的方式 [5]。error 级别只记录系统逻辑出错、异常等重要的错误信息，如非必要，请不要在用户输入参数错误等场景打出 error 级别 [1]。",
+      "citations": [
+        23,
+        23,
+        23
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.1493,
+      "latency_ms": 1368,
+      "cited_gold": true
+    },
+    {
+      "id": "q42",
+      "type": "multi",
+      "question": "单元测试的 BCDE 原则分别指什么？",
+      "expected_pages": [
+        25
+      ],
+      "answer": "单元测试的 BCDE 原则分别指：\n\n- B：Border，边界值测试，包括循环边界、特殊取值、特殊时间点、数据顺序等 [4]。\n- C：Correct，正确的输入，并得到预期的结果 [4]。\n- D：Design，与设计文档相结合，来编写单元测试 [4]。\n- E：Error，强制错误信息输入（如：非法数据、异常流程、非业务允许输入等），并得到预期的结果 [4]。",
+      "citations": [
+        25
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.3854,
+      "latency_ms": 1081,
+      "cited_gold": true
+    },
+    {
+      "id": "q43",
+      "type": "multi",
+      "question": "MySQL 索引规约有哪些强制要求？",
+      "expected_pages": [
+        28,
+        29
+      ],
+      "answer": "MySQL 索引规约中的强制要求包括：\n\n1. 业务上具有唯一特性的字段，即使是多个字段的组合，也必须建成唯一索引 [2]。\n2. 超过三个表禁止 join；需要 join 的字段，数据类型必须绝对一致；多表关联查询时，保证被关联的字段需要有索引 [2]。\n3. 在 varchar 字段上建立索引时，必须指定索引长度，没必要对全字段建立索引，根据实际文本区分度决定索引长度即可 [2]。",
+      "citations": [
+        28
+      ],
+      "refused": false,
+      "invalid": [],
+      "top1_score": 0.1443,
+      "latency_ms": 911,
+      "cited_gold": true
+    },
+    {
+      "id": "q44",
+      "type": "unanswerable",
+      "question": "Docker 镜像分层（layer）的实现原理是什么？",
+      "expected_pages": [],
+      "answer": "资料中未找到。",
+      "citations": [],
+      "refused": true,
+      "invalid": [],
+      "top1_score": 0.1491,
+      "latency_ms": 712,
+      "cited_gold": null
+    },
+    {
+      "id": "q45",
+      "type": "unanswerable",
+      "question": "Kubernetes 的 Pod 调度策略应该如何配置？",
+      "expected_pages": [],
+      "answer": "资料中未找到。",
+      "citations": [],
+      "refused": true,
+      "invalid": [],
+      "top1_score": 0.1012,
+      "latency_ms": 624,
+      "cited_gold": null
+    },
+    {
+      "id": "q46",
+      "type": "unanswerable",
+      "question": "Vue3 的响应式原理是如何实现的？",
+      "expected_pages": [],
+      "answer": "资料中未找到。",
+      "citations": [],
+      "refused": true,
+      "invalid": [],
+      "top1_score": 0.0546,
+      "latency_ms": 397,
+      "cited_gold": null
+    },
+    {
+      "id": "q47",
+      "type": "unanswerable",
+      "question": "机器学习模型过拟合应该怎么处理？",
+      "expected_pages": [],
+      "answer": "资料中未找到。",
+      "citations": [],
+      "refused": true,
+      "invalid": [],
+      "top1_score": 0.0814,
+      "latency_ms": 586,
+      "cited_gold": null
+    },
+    {
+      "id": "q48",
+      "type": "unanswerable",
+      "question": "MySQL 主从复制的延迟应该如何排查？",
+      "expected_pages": [],
+      "answer": "资料中未找到。",
+      "citations": [],
+      "refused": true,
+      "invalid": [],
+      "top1_score": 0.1216,
+      "latency_ms": 728,
+      "cited_gold": null
+    },
+    {
+      "id": "q49",
+      "type": "unanswerable",
+      "question": "Redis 集群的分片方案应该怎么设计？",
+      "expected_pages": [],
+      "answer": "资料中未找到。给定资料未涉及 Redis 集群分片方案的内容。",
+      "citations": [],
+      "refused": true,
+      "invalid": [],
+      "top1_score": 0.0652,
+      "latency_ms": 1036,
+      "cited_gold": null
+    },
+    {
+      "id": "q50",
+      "type": "unanswerable",
+      "question": "HTTPS 的 TLS 握手过程是怎样的？",
+      "expected_pages": [],
+      "answer": "资料中未找到。",
+      "citations": [],
+      "refused": true,
+      "invalid": [],
+      "top1_score": 0.0759,
+      "latency_ms": 1195,
+      "cited_gold": null
+    }
+  ]
+}

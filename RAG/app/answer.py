@@ -149,8 +149,16 @@ def extract_citations(answer: str, used_hits: list) -> tuple[list[dict], list[in
     return citations, invalid
 
 
-def answer_question(question: str, top_k: int = 3) -> dict:
+def answer_question(question: str, top_k: int = 5) -> dict:
     """完整链路：检索 -> 组装 -> 生成 -> 解析引用。
+
+    top_k 默认 5 的依据（RAG/eval/baseline_answer*.json，50 题）：
+        k=3  误拒率 12.8%，引用命中 89.7%，平均延迟 1127ms
+        k=5  误拒率 10.3%，引用命中 92.3%，平均延迟  870ms
+        k=10 误拒率  5.1%，引用命中 94.9%，平均延迟  982ms
+    k=3 -> 5 收益明显且成本几乎不变；k=10 再降 2 道误拒，但上下文翻倍。
+    典型失败模式：答案块被同页其他块挤到第 4 名，k=3 时被截掉，
+    模型只能拒答（实测 q42）。
 
     返回：
         {'answer': str, 'citations': [...], 'invalid': [...],
@@ -200,12 +208,15 @@ if __name__ == '__main__':
     assert r2['refused'] or '未找到' in r2['answer'], '无答案题没有拒答'
     ok += 1
 
-    print('\n=== 阈值拒答（不调模型）===')
+    print('\n=== 无答案题（阈值兜底或引用校验）===')
     r3 = answer_question('Kafka 消费积压应该怎么处理')
     print(f"answer: {r3['answer']}  refused: {r3['refused']}  "
           f"top1: {r3['top1_score']:.4f}  latency: {r3['latency_ms']}ms")
     assert r3['refused'], '低分查询未触发拒答'
-    assert r3['latency_ms'] == 0, '拒答路径不应调用模型'
+    # 阈值已降到 0.05 只拦极端无关查询，本题 top1≈0.09 会进入模型，
+    # 由引用校验兜底拒答；仅当分数低于阈值时 latency 才为 0。
+    if r3['top1_score'] < 0.05:
+        assert r3['latency_ms'] == 0, '低于阈值的查询不应调用模型'
     ok += 1
 
     print(f'\n验收 PASS {ok}/3')
