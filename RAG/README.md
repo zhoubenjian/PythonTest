@@ -107,6 +107,19 @@ docker run --rm -p 8000:8000 --env-file ../.env rag-qa:0.1
 docker build -t rag-qa:0.1 --build-arg BASE_IMAGE=python:3.11-slim .
 ```
 
+### 已验证
+
+本地实测通过：
+
+| 验证项 | 结果 |
+|---|---|
+| `docker build -t rag-qa:0.1 .` | 成功，镜像 `8013d78340af` |
+| `docker run --env-file ../.env` | 启动正常 |
+| `GET /health` | `{"status":"ok","service":"rag-qa"}` |
+| `POST /ask` | 200，引用第 15 页，约 1.5s |
+
+注意：`--env-file` 要求 `.env` 为 `KEY=值` 格式（等号两侧不要留空格、值不要加引号）。`python-dotenv` 能容忍这类写法，但 `docker run --env-file` 会直接报 `contains whitespaces` 拒绝启动。
+
 ## 评测
 
 ```bash
