@@ -1,0 +1,140 @@
+# Java 开发手册智能问答（RAG）
+
+把 39 页《阿里巴巴 Java 开发手册》做成可检索、可追问、**回答必带来源页码**的问答服务。
+不依赖向量数据库，用 TF-IDF 建立可解释的检索基线，全部指标可一条命令复现。
+
+```
+提问：重写 equals 后必须重写什么
+回答：重写 equals 必须重写 hashCode。[1]
+来源：第 12 页 ——「只要重写 equals，就必须重写 hashCode……」
+```
+
+## 效果指标
+
+50 道评测题（39 道可答 + 11 道不可答），全部由脚本自动跑出。
+
+| 层级 | 指标 | 数值 |
+|---|---|---|
+| 检索 | recall@1 / recall@5 / MRR | 0.846 / 0.949 / 0.889 |
+| 回答 | 引用指向正确页码 | 92.3% |
+| 拒答 | 不可答题正确拒答 | 100%（11/11） |
+| 拒答 | 可答题被误拒 | 10.3% |
+| 性能 | 平均 / 最大延迟 | 870ms / 1601ms |
+
+对比实验见 `eval/compare_chunk_size.json` 与 `eval/baseline_answer_top*.json`：
+块长 300/500/800 中 500 最优；top_k 3/5/10 中取 5。
+
+## 数据流
+
+```
+离线：PDF
+  → parse.py    抽取文本，去掉页眉、水印、页脚页码
+  → chunk.py    按句子边界切块，500 字 + 80 字重叠，稳定 chunk_id
+  → embed.py    TF-IDF 向量化（char 2-3 gram，8000 维）
+  → build_index.py  编排以上四步，落盘 data/index.pkl
+
+在线：问题
+  → index.search        余弦相似度取 Top-5，返回带页码的块
+  → prompt.build_prompt 拼成带编号的上下文 [1][2][3]
+  → answer.call_llm     调 DeepSeek，429/5xx 重试，401/400 不重试
+  → answer.extract_citations  解析 [n]，映射回页码，过滤越界
+  → answer._should_refuse     无引用或以「资料中未找到」开头 → 拒答
+  → api.ask             FastAPI 结构化返回，日志记录耗时与相关度
+```
+
+## 目录
+
+```
+RAG/
+├── app/                 正式实现
+│   ├── config.py        读取根目录 .env（API key、模型名、超时）
+│   ├── parse.py         解析与清洗
+│   ├── chunk.py         切块与稳定 ID
+│   ├── embed.py         向量化与索引存取
+│   ├── build_index.py   索引流水线
+│   ├── index.py         检索
+│   ├── prompt.py        上下文组装
+│   ├── answer.py        生成、引用解析、拒答
+│   ├── api.py           HTTP 端点 + 前端托管
+│   └── test_api.py      接口测试
+├── eval/                评测（50 题、基线、对比实验）
+├── web/index.html       前端（单文件、零依赖）
+├── pdf/                 语料
+├── 需求说明.md          功能边界与验收标准
+└── 架构与数据流研习.md   逐文件讲解与能力边界
+```
+
+根目录下的 `00LangChain.py`、`02LocalPDFRAG.py` 等是早期学习脚本，不属于正式实现。
+
+## 快速开始
+
+环境：Python 3.11+（在 3.11.17 上验证）。
+
+```bash
+pip install fastapi uvicorn scikit-learn pymupdf requests python-dotenv
+```
+
+在仓库根目录创建 `.env`：
+
+```
+DEEPSEEK_API_KEY=你的key
+```
+
+构建索引并启动：
+
+```bash
+python RAG/app/build_index.py
+cd RAG/app && python -m uvicorn api:app --port 8000
+```
+
+浏览器打开 http://127.0.0.1:8000 。
+
+## Docker
+
+```bash
+cd RAG
+docker build -t rag-qa:0.1 .
+docker run --rm -p 8000:8000 --env-file ../.env rag-qa:0.1
+```
+
+- 依赖版本已锁定（`requirements.txt`），镜像内会按同一环境重建索引，可由 `docker logs` 直接确认块数与维度
+- API Key 只在运行时注入，不写入镜像
+- 基础镜像默认走镜像加速源，可直连时覆盖：
+
+```bash
+docker build -t rag-qa:0.1 --build-arg BASE_IMAGE=python:3.11-slim .
+```
+
+## 评测
+
+```bash
+# 检索层（不调模型，秒级）
+python RAG/eval/run_eval.py
+
+# 答案层（调用模型，约 50 次请求）
+python RAG/eval/run_answer_eval.py --top-k 5
+
+# 切块长度对比（纯内存，不覆盖生产索引）
+python RAG/eval/compare_chunk_size.py
+```
+
+## 关键设计决策
+
+| 决策 | 理由 |
+|---|---|
+| TF-IDF 而非 dense embedding | DeepSeek 无 embedding 接口；词袋可解释、零依赖、可离线。代价是不懂语义，见「已知局限」 |
+| char 2-3 gram 而非分词 | 中文分词会把「HashCode」切碎，导致召回骤降。同一份切块与检索下，仅改分词方式，18 题基线的 recall@1 从 0.36 升到 0.93 |
+| 块长 500 + 重叠 80 | 对比实验显示 500 在 recall@1 与 MRR 上优于 300 和 800；重叠保证答案不被切在边界 |
+| 拒答用引用校验而非分数阈值 | 实测可答题最低 0.058、不可答题最高 0.149，分数区间完全交织，阈值无法分离 |
+| 路由用 `def` 不用 `async def` | 链路同步阻塞，`async def` 会占住事件循环；`def` 自动进线程池 |
+
+## 已知局限
+
+1. **不懂语义**：问「索引如何命名」会命中「索引规约」整章，而非那条命名规则；纯数字查询（如「单行 120 字符」）几乎检索不到。
+2. **对表述敏感**：同一问题加一个问号，检索结果可能完全不同；切块重叠差 3 个字符，recall@1 波动 2.5 个点。所有对比实验必须控制变量。
+3. **表格未结构化**：PDF 表格按文本流抽取，行列关系丢失。
+4. **单文档假设**：`Hit` 不含 `doc_id`，扩展多文档需要改数据结构。
+5. **页级命中判定偏宽**：同页多块时「命中页」不等于「命中内容」，recall 存在高估（案例：q42）。
+6. **拒答依赖模型**：引用校验能挡住 11/11 不可答题，但若模型编造带引用的错误答案，规则无法识别。
+
+更完整的边界说明见 [需求说明.md](需求说明.md)。

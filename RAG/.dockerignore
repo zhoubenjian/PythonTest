@@ -1,0 +1,15 @@
+# 不进入构建上下文的内容
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 索引在镜像内构建，避免带入本机产物
+data/
+
+# 早期学习脚本留下的向量库，体积大且与正式实现无关
+local_chroma_db/
+local_pdf_chroma_db_01/
+local_pdf_chroma_db_02/
+
+# 文档不参与运行
+*.md

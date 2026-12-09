@@ -1,0 +1,9 @@
+# RAG 服务依赖（锁定版本：TF-IDF 分数对 numpy/sklearn 版本敏感，
+# 换版本会让索引语义漂移，基线数字无法对照）
+fastapi==0.162.0
+uvicorn==0.54.0
+scikit-learn==1.9.1
+numpy==1.26.4
+pymupdf==2.1
+requests==2.34.2
+python-dotenv==1.2.4
