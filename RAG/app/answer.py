@@ -21,13 +21,12 @@ from prompt import build_prompt
 
 CHAT_URL = f'{API_BASE}/chat/completions'
 
-# 检索分数只做「极端兜底」，不承担精确的「有无答案」判定。
+# 不再用检索分数做硬拒答。
 #
-# 依据（RAG/eval/baseline_tfidf.json，50 题）：
-#   可答题 Top-1 最低 0.058（q24），无答案题 Top-1 最高 0.1491（q44）
-#   —— 区间完全交织，任何阈值都会同时误拒可答题、漏放无答案题。
-#   因此阈值降到 0.05，只拦明显无关的查询；真正的拒答交给引用校验。
-MIN_SCORE = 0.05
+# 检索已改为 TF-IDF + BM25 的 RRF 融合，Hit.score 是 1/(60+名次) 量级的
+# 排名分，与旧的余弦相似度不可比。且旧阈值本就不灵：50 题实测可答题
+# Top-1 最低 0.058、无答案题最低 0.097，原阈值 0.05 从未真正拦住任何一题。
+# 真正的拒答交给引用校验（见 _should_refuse）；检索无候选时才直接拒答。
 
 
 def _should_refuse(answer: str, citations: list[dict]) -> bool:
@@ -39,7 +38,7 @@ def _should_refuse(answer: str, citations: list[dict]) -> bool:
        但实际没有任何依据，必须判拒答（实测 q44/q49 就是这个形态）。
 
     为什么不用检索分数：50 题实测可答题最低 0.058、无答案题最高 0.1491，
-    区间完全交织，阈值只能做极端兜底（见 MIN_SCORE）。
+    区间完全交织；检索改融合排序后分数纲量更不可比，故一律以引用校验为准。
     为什么不看答案中间的「未找到」：模型会先说明「直接规定较少」再给出
     部分有效回答（q19），中间匹配会误伤。
     """
@@ -165,10 +164,11 @@ def answer_question(question: str, top_k: int = 5) -> dict:
          'refused': bool, 'latency_ms': int}
     """
     hits = search(question, top_k=top_k)
+    # top1 现在是 RRF 融合分，仅用于日志观察，不参与拒答判定
     top1 = hits[0].score if hits else 0.0
 
-    # 硬拒答：检索分数过低，说明资料里没有相关内容，不必消耗模型调用
-    if not hits or top1 < MIN_SCORE:
+    # 没有任何候选块才直接拒答；有候选就交给模型 + 引用校验
+    if not hits:
         return {'answer': '资料中未找到相关内容。', 'citations': [], 'invalid': [],
                 'refused': True, 'latency_ms': 0, 'top1_score': top1}
 
@@ -208,15 +208,11 @@ if __name__ == '__main__':
     assert r2['refused'] or '未找到' in r2['answer'], '无答案题没有拒答'
     ok += 1
 
-    print('\n=== 无答案题（阈值兜底或引用校验）===')
+    print('\n=== 无答案题（引用校验拒答）===')
     r3 = answer_question('Kafka 消费积压应该怎么处理')
     print(f"answer: {r3['answer']}  refused: {r3['refused']}  "
           f"top1: {r3['top1_score']:.4f}  latency: {r3['latency_ms']}ms")
-    assert r3['refused'], '低分查询未触发拒答'
-    # 阈值已降到 0.05 只拦极端无关查询，本题 top1≈0.09 会进入模型，
-    # 由引用校验兜底拒答；仅当分数低于阈值时 latency 才为 0。
-    if r3['top1_score'] < 0.05:
-        assert r3['latency_ms'] == 0, '低于阈值的查询不应调用模型'
+    assert r3['refused'], '无答案题未触发拒答'
     ok += 1
 
     print(f'\n验收 PASS {ok}/3')

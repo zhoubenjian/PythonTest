@@ -218,7 +218,7 @@ function renderAnswer(turn, box, data) {
     <div class="meta">
       ${data.refused ? '拒答：资料中没有足够依据' : '已生成回答'}
       · 耗时 ${data.latency_ms}ms
-      · 相关度 ${(data.top1_score || 0).toFixed(3)}
+      · 融合分 ${(data.top1_score || 0).toFixed(4)}
     </div>`;
   scrollDown();
 }

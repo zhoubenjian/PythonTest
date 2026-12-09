@@ -102,5 +102,6 @@ if __name__ == '__main__':
 
     parser = argparse.ArgumentParser(description='答案层端到端评测')
     parser.add_argument('--top-k', type=int, default=3, help='检索返回的块数，默认 3')
+    parser.add_argument('--out', type=str, default=None, help='报告输出路径，默认按 top-k 命名')
     args = parser.parse_args()
-    main(top_k=args.top_k)
+    main(top_k=args.top_k, out_path=Path(args.out) if args.out else None)
