@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "note": "只改 max_chars，overlap 固定为 max_chars/6；评测 top_k=5，命中判定为 page 级（与 run_eval.py 一致）",
+    "sizes": [
+      300,
+      500,
+      800
+    ]
+  },
+  "results": {
+    "300": {
+      "chunk_count": 158,
+      "avg_chunk_len": 278.5,
+      "max_chunk_len": 350,
+      "recall@1": 0.8205,
+      "recall@5": 0.9487,
+      "mrr": 0.8718,
+      "overlap": 50,
+      "dim": 8000,
+      "page_span": "2-38"
+    },
+    "500": {
+      "chunk_count": 101,
+      "avg_chunk_len": 426.5,
+      "max_chunk_len": 583,
+      "recall@1": 0.8718,
+      "recall@5": 0.9487,
+      "mrr": 0.9017,
+      "overlap": 83,
+      "dim": 8000,
+      "page_span": "2-38"
+    },
+    "800": {
+      "chunk_count": 70,
+      "avg_chunk_len": 605.8,
+      "max_chunk_len": 932,
+      "recall@1": 0.8462,
+      "recall@5": 0.9744,
+      "mrr": 0.8962,
+      "overlap": 133,
+      "dim": 8000,
+      "page_span": "2-38"
+    }
+  }
+}
