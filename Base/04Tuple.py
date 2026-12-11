@@ -26,3 +26,10 @@ print(fruits[0])        # apple
 print(fruits[-1])       # peach
 
 
+print()
+
+
+# 复杂元组
+complex_tuple = [1, 0, 0, 1, 1], {'name': 'Michael Scofield', 'gender': 'male', 'age': 30}, {2, 3, 5, 7, 11, 13, 17, 19}, ('C#', 'Java', 'Python', 'Swift')
+print(len(complex_tuple))       # 4
+
