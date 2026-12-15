@@ -57,6 +57,38 @@ def _split_by_punct(para, max_chars):
     return result
 
 
+RULE_RE = re.compile(r'\d+\s*[\.、]\s*【(?:强制|推荐|参考)】')
+CODE_MARKERS = ('//', '{', '}')
+
+
+def _is_code_heavy(block):
+    """用代码特征符号的密度判断这个块是否被示例代码主导。"""
+    return sum(block.count(m) for m in CODE_MARKERS) >= 3
+
+
+def _split_code_heavy(block):
+    """代码占比高的块，在最后一条规约处二次切开。
+
+    动机来自 badcase q24（「单行代码的字符数上限」）：规则句
+    「7.【强制】单行字符数限制不超过120个」位于块尾，前面 78% 是注释与
+    代码示例，整块向量被代码 token 摊薄，TF-IDF/BM25/RRF 三路都召不回。
+    这里只在病症出现的块上动刀，不改变其余块的切法。
+    """
+    if len(block) < 200 or not _is_code_heavy(block):
+        return [block]
+    mid = len(block) // 2
+    cut = None
+    for m in RULE_RE.finditer(block):
+        if m.start() >= mid:
+            cut = m.start()
+    if cut is None:
+        return [block]
+    head, tail = block[:cut].strip(), block[cut:].strip()
+    if len(head) < 80 or len(tail) < 60:
+        return [block]
+    return [head, tail]
+
+
 def split_text(text, max_chars=MAX_CHARS, overlap=OVERLAP):
     """把一页文本切成若干段。
 
@@ -105,9 +137,19 @@ def split_text(text, max_chars=MAX_CHARS, overlap=OVERLAP):
     if not blocks:
         return []
 
-    overlapped = [blocks[0]]
-    for i in range(1, len(blocks)):
-        prev = blocks[i - 1]
+    # 对代码主导的块做二次切分，让被夹在块尾的规约正文另起一块
+    split_blocks = []
+    for blk in blocks:
+        split_blocks.extend(_split_code_heavy(blk))
+    flags = [_is_code_heavy(b) for b in split_blocks]
+
+    overlapped = [split_blocks[0]]
+    for i in range(1, len(split_blocks)):
+        if flags[i] or flags[i - 1]:
+            # 代码块与正文块之间不加 overlap：否则等于把代码重新塞回规则句前面
+            overlapped.append(split_blocks[i])
+            continue
+        prev = split_blocks[i - 1]
         if len(prev) > overlap:
             tail = prev[-overlap:]
             m = re.search(r'[。！？；]', tail)
@@ -117,8 +159,10 @@ def split_text(text, max_chars=MAX_CHARS, overlap=OVERLAP):
             else:
                 prev_tail = tail
         else:
-            prev_tail = prev
-        overlapped.append((prev_tail + blocks[i]).strip())
+            # 上一块本身比 overlap 还短时，不再整块复制：否则同一段文本会在
+            # 相邻两个块里各出现一次，白占一个索引位（q24 二次切分后曾触发）
+            prev_tail = ''
+        overlapped.append((prev_tail + split_blocks[i]).strip())
 
     return overlapped
 

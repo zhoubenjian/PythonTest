@@ -1,0 +1,2531 @@
+{
+  "meta": {
+    "created": "2026-12-09 16:09:28",
+    "top_k": 5,
+    "candidate_n": 20,
+    "rrf_k": 60,
+    "bm25": "k1=1.5 b=0.75, tokenize=英文整词+中文单字",
+    "doc_id": "ali_java_manual",
+    "note": "命中判定为 page 级：Top-k 中任一块的 page 属于 source_pages 即算命中",
+    "env": {
+      "python": "3.11.17",
+      "numpy": "1.26.4",
+      "sklearn": "1.9.1"
+    }
+  },
+  "summary": {
+    "tfidf": {
+      "answerable_count": 39,
+      "recall@1": 0.8462,
+      "recall@5": 0.9487,
+      "mrr": 0.8889,
+      "avg_cost_ms": 11.3
+    },
+    "bm25": {
+      "answerable_count": 39,
+      "recall@1": 0.8718,
+      "recall@5": 0.9744,
+      "mrr": 0.9154,
+      "avg_cost_ms": 1.2
+    },
+    "hybrid_rrf": {
+      "answerable_count": 39,
+      "recall@1": 0.8974,
+      "recall@5": 0.9744,
+      "mrr": 0.9239,
+      "avg_cost_ms": 5.6
+    }
+  },
+  "details": [
+    {
+      "retriever": "tfidf",
+      "id": "q01",
+      "type": "single",
+      "question": "重写了 equals 之后还必须重写哪个方法？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        9,
+        9,
+        12,
+        32
+      ],
+      "cost_ms": 337.1
+    },
+    {
+      "retriever": "bm25",
+      "id": "q01",
+      "type": "single",
+      "question": "重写了 equals 之后还必须重写哪个方法？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        12,
+        11,
+        7,
+        5
+      ],
+      "cost_ms": 1.7
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q01",
+      "type": "single",
+      "question": "重写了 equals 之后还必须重写哪个方法？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        12,
+        11,
+        9,
+        9
+      ],
+      "cost_ms": 8.2
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q02",
+      "type": "single",
+      "question": "ArrayList 的 subList 结果可以强转成 ArrayList 吗？会怎样？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        12,
+        13,
+        13,
+        14
+      ],
+      "cost_ms": 4.1
+    },
+    {
+      "retriever": "bm25",
+      "id": "q02",
+      "type": "single",
+      "question": "ArrayList 的 subList 结果可以强转成 ArrayList 吗？会怎样？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        13,
+        14,
+        31,
+        14
+      ],
+      "cost_ms": 0.9
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q02",
+      "type": "single",
+      "question": "ArrayList 的 subList 结果可以强转成 ArrayList 吗？会怎样？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        13,
+        12,
+        14,
+        31
+      ],
+      "cost_ms": 6.9
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q03",
+      "type": "single",
+      "question": "手册允许用异常来做流程控制或条件控制吗？",
+      "expected_pages": [
+        21
+      ],
+      "hit_pages": [
+        21,
+        11,
+        13,
+        33,
+        18
+      ],
+      "cost_ms": 6.3
+    },
+    {
+      "retriever": "bm25",
+      "id": "q03",
+      "type": "single",
+      "question": "手册允许用异常来做流程控制或条件控制吗？",
+      "expected_pages": [
+        21
+      ],
+      "hit_pages": [
+        21,
+        2,
+        21,
+        25,
+        11
+      ],
+      "cost_ms": 1.1
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q03",
+      "type": "single",
+      "question": "手册允许用异常来做流程控制或条件控制吗？",
+      "expected_pages": [
+        21
+      ],
+      "hit_pages": [
+        21,
+        2,
+        21,
+        11,
+        11
+      ],
+      "cost_ms": 6.1
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q04",
+      "type": "single",
+      "question": "可以在 finally 块里写 return 吗？为什么？",
+      "expected_pages": [
+        21
+      ],
+      "hit_pages": [
+        21,
+        21,
+        18,
+        17,
+        11
+      ],
+      "cost_ms": 5.3
+    },
+    {
+      "retriever": "bm25",
+      "id": "q04",
+      "type": "single",
+      "question": "可以在 finally 块里写 return 吗？为什么？",
+      "expected_pages": [
+        21
+      ],
+      "hit_pages": [
+        21,
+        17,
+        12,
+        18,
+        23
+      ],
+      "cost_ms": 1.8
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q04",
+      "type": "single",
+      "question": "可以在 finally 块里写 return 吗？为什么？",
+      "expected_pages": [
+        21
+      ],
+      "hit_pages": [
+        21,
+        17,
+        18,
+        17,
+        29
+      ],
+      "cost_ms": 5.7
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q05",
+      "type": "single",
+      "question": "数据库表名可以使用复数名词吗？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        27,
+        5,
+        25,
+        23,
+        16
+      ],
+      "cost_ms": 3.9
+    },
+    {
+      "retriever": "bm25",
+      "id": "q05",
+      "type": "single",
+      "question": "数据库表名可以使用复数名词吗？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        27,
+        5,
+        28,
+        34,
+        4
+      ],
+      "cost_ms": 0.9
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q05",
+      "type": "single",
+      "question": "数据库表名可以使用复数名词吗？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        27,
+        5,
+        28,
+        6,
+        31
+      ],
+      "cost_ms": 5.6
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q06",
+      "type": "single",
+      "question": "表达「是否」概念的数据库字段应该怎么命名、用什么数据类型？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        10,
+        27,
+        31,
+        25,
+        21
+      ],
+      "cost_ms": 4.4
+    },
+    {
+      "retriever": "bm25",
+      "id": "q06",
+      "type": "single",
+      "question": "表达「是否」概念的数据库字段应该怎么命名、用什么数据类型？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        27,
+        27,
+        28,
+        16,
+        9
+      ],
+      "cost_ms": 2.2
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q06",
+      "type": "single",
+      "question": "表达「是否」概念的数据库字段应该怎么命名、用什么数据类型？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        27,
+        28,
+        27,
+        31,
+        4
+      ],
+      "cost_ms": 6.8
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q07",
+      "type": "single",
+      "question": "存储小数应该用什么数据类型？为什么不能用 float 和 double？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        27,
+        10,
+        21,
+        20,
+        16
+      ],
+      "cost_ms": 5.2
+    },
+    {
+      "retriever": "bm25",
+      "id": "q07",
+      "type": "single",
+      "question": "存储小数应该用什么数据类型？为什么不能用 float 和 double？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        27,
+        22,
+        9,
+        19,
+        16
+      ],
+      "cost_ms": 1.2
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q07",
+      "type": "single",
+      "question": "存储小数应该用什么数据类型？为什么不能用 float 和 double？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        27,
+        22,
+        20,
+        12,
+        10
+      ],
+      "cost_ms": 5.3
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q08",
+      "type": "single",
+      "question": "主键索引、唯一索引、普通索引分别应该如何命名？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        29,
+        28,
+        29,
+        28,
+        29
+      ],
+      "cost_ms": 3.5
+    },
+    {
+      "retriever": "bm25",
+      "id": "q08",
+      "type": "single",
+      "question": "主键索引、唯一索引、普通索引分别应该如何命名？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        29,
+        27,
+        29,
+        28,
+        29
+      ],
+      "cost_ms": 0.9
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q08",
+      "type": "single",
+      "question": "主键索引、唯一索引、普通索引分别应该如何命名？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        29,
+        28,
+        27,
+        29,
+        29
+      ],
+      "cost_ms": 6.2
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q09",
+      "type": "single",
+      "question": "如果类成员方法只供类内部调用，访问修饰符应该是什么？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        9,
+        11,
+        11,
+        10
+      ],
+      "cost_ms": 5.2
+    },
+    {
+      "retriever": "bm25",
+      "id": "q09",
+      "type": "single",
+      "question": "如果类成员方法只供类内部调用，访问修饰符应该是什么？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        9,
+        11,
+        19,
+        16
+      ],
+      "cost_ms": 1.8
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q09",
+      "type": "single",
+      "question": "如果类成员方法只供类内部调用，访问修饰符应该是什么？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        9,
+        11,
+        11,
+        19
+      ],
+      "cost_ms": 7.8
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q10",
+      "type": "multi",
+      "question": "关于 try-catch 的写法，手册有哪些强制要求？",
+      "expected_pages": [
+        21
+      ],
+      "hit_pages": [
+        21,
+        16,
+        21,
+        18,
+        33
+      ],
+      "cost_ms": 4.9
+    },
+    {
+      "retriever": "bm25",
+      "id": "q10",
+      "type": "multi",
+      "question": "关于 try-catch 的写法，手册有哪些强制要求？",
+      "expected_pages": [
+        21
+      ],
+      "hit_pages": [
+        21,
+        21,
+        18,
+        38,
+        25
+      ],
+      "cost_ms": 1.0
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q10",
+      "type": "multi",
+      "question": "关于 try-catch 的写法，手册有哪些强制要求？",
+      "expected_pages": [
+        21
+      ],
+      "hit_pages": [
+        21,
+        21,
+        18,
+        16,
+        38
+      ],
+      "cost_ms": 4.6
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q11",
+      "type": "multi",
+      "question": "MySQL 建表时对表名和字段名的命名有哪些强制要求？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        27,
+        27,
+        26,
+        31,
+        29
+      ],
+      "cost_ms": 6.1
+    },
+    {
+      "retriever": "bm25",
+      "id": "q11",
+      "type": "multi",
+      "question": "MySQL 建表时对表名和字段名的命名有哪些强制要求？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        27,
+        27,
+        27,
+        28,
+        4
+      ],
+      "cost_ms": 1.9
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q11",
+      "type": "multi",
+      "question": "MySQL 建表时对表名和字段名的命名有哪些强制要求？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        27,
+        27,
+        28,
+        27,
+        31
+      ],
+      "cost_ms": 5.5
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q12",
+      "type": "multi",
+      "question": "哪些情况下必须重写 hashCode 和 equals？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        9,
+        9,
+        31,
+        14
+      ],
+      "cost_ms": 3.5
+    },
+    {
+      "retriever": "bm25",
+      "id": "q12",
+      "type": "multi",
+      "question": "哪些情况下必须重写 hashCode 和 equals？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        12,
+        31,
+        11,
+        23
+      ],
+      "cost_ms": 0.7
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q12",
+      "type": "multi",
+      "question": "哪些情况下必须重写 hashCode 和 equals？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        12,
+        14,
+        26,
+        10
+      ],
+      "cost_ms": 6.9
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q13",
+      "type": "multi",
+      "question": "应用分层中 Manager 层的主要职责是什么？",
+      "expected_pages": [
+        33
+      ],
+      "hit_pages": [
+        33,
+        33,
+        34,
+        24,
+        22
+      ],
+      "cost_ms": 4.3
+    },
+    {
+      "retriever": "bm25",
+      "id": "q13",
+      "type": "multi",
+      "question": "应用分层中 Manager 层的主要职责是什么？",
+      "expected_pages": [
+        33
+      ],
+      "hit_pages": [
+        33,
+        33,
+        34,
+        24,
+        21
+      ],
+      "cost_ms": 1.0
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q13",
+      "type": "multi",
+      "question": "应用分层中 Manager 层的主要职责是什么？",
+      "expected_pages": [
+        33
+      ],
+      "hit_pages": [
+        33,
+        33,
+        34,
+        24,
+        22
+      ],
+      "cost_ms": 4.6
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q14",
+      "type": "multi",
+      "question": "分层架构中，DAO 层和 Service 层的异常与日志处理有什么区别？",
+      "expected_pages": [
+        33
+      ],
+      "hit_pages": [
+        33,
+        33,
+        18,
+        34,
+        5
+      ],
+      "cost_ms": 6.7
+    },
+    {
+      "retriever": "bm25",
+      "id": "q14",
+      "type": "multi",
+      "question": "分层架构中，DAO 层和 Service 层的异常与日志处理有什么区别？",
+      "expected_pages": [
+        33
+      ],
+      "hit_pages": [
+        33,
+        33,
+        34,
+        22,
+        38
+      ],
+      "cost_ms": 1.2
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q14",
+      "type": "multi",
+      "question": "分层架构中，DAO 层和 Service 层的异常与日志处理有什么区别？",
+      "expected_pages": [
+        33
+      ],
+      "hit_pages": [
+        33,
+        33,
+        34,
+        18,
+        5
+      ],
+      "cost_ms": 4.8
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q15",
+      "type": "unanswerable",
+      "question": "手册推荐使用哪个版本的 Java？",
+      "expected_pages": [],
+      "hit_pages": [
+        35,
+        2,
+        38,
+        19,
+        35
+      ],
+      "cost_ms": 3.4
+    },
+    {
+      "retriever": "bm25",
+      "id": "q15",
+      "type": "unanswerable",
+      "question": "手册推荐使用哪个版本的 Java？",
+      "expected_pages": [],
+      "hit_pages": [
+        2,
+        38,
+        3,
+        2,
+        4
+      ],
+      "cost_ms": 0.9
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q15",
+      "type": "unanswerable",
+      "question": "手册推荐使用哪个版本的 Java？",
+      "expected_pages": [],
+      "hit_pages": [
+        2,
+        38,
+        2,
+        35,
+        35
+      ],
+      "cost_ms": 6.5
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q16",
+      "type": "unanswerable",
+      "question": "Redis 的缓存过期策略应该如何配置？",
+      "expected_pages": [],
+      "hit_pages": [
+        31,
+        38,
+        16,
+        11,
+        27
+      ],
+      "cost_ms": 3.6
+    },
+    {
+      "retriever": "bm25",
+      "id": "q16",
+      "type": "unanswerable",
+      "question": "Redis 的缓存过期策略应该如何配置？",
+      "expected_pages": [],
+      "hit_pages": [
+        20,
+        6,
+        17,
+        26,
+        27
+      ],
+      "cost_ms": 0.7
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q16",
+      "type": "unanswerable",
+      "question": "Redis 的缓存过期策略应该如何配置？",
+      "expected_pages": [],
+      "hit_pages": [
+        31,
+        20,
+        26,
+        17,
+        35
+      ],
+      "cost_ms": 4.1
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q17",
+      "type": "unanswerable",
+      "question": "Spring Boot 自动装配的实现原理是什么？",
+      "expected_pages": [],
+      "hit_pages": [
+        10,
+        9,
+        18,
+        11,
+        7
+      ],
+      "cost_ms": 5.2
+    },
+    {
+      "retriever": "bm25",
+      "id": "q17",
+      "type": "unanswerable",
+      "question": "Spring Boot 自动装配的实现原理是什么？",
+      "expected_pages": [],
+      "hit_pages": [
+        35,
+        20,
+        21,
+        19,
+        17
+      ],
+      "cost_ms": 1.2
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q17",
+      "type": "unanswerable",
+      "question": "Spring Boot 自动装配的实现原理是什么？",
+      "expected_pages": [],
+      "hit_pages": [
+        9,
+        20,
+        5,
+        5,
+        10
+      ],
+      "cost_ms": 5.5
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q18",
+      "type": "unanswerable",
+      "question": "Kafka 消费积压应该怎么处理？",
+      "expected_pages": [],
+      "hit_pages": [
+        21,
+        27,
+        33,
+        29,
+        34
+      ],
+      "cost_ms": 3.7
+    },
+    {
+      "retriever": "bm25",
+      "id": "q18",
+      "type": "unanswerable",
+      "question": "Kafka 消费积压应该怎么处理？",
+      "expected_pages": [],
+      "hit_pages": [
+        15,
+        21,
+        33,
+        23,
+        34
+      ],
+      "cost_ms": 0.5
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q18",
+      "type": "unanswerable",
+      "question": "Kafka 消费积压应该怎么处理？",
+      "expected_pages": [],
+      "hit_pages": [
+        21,
+        33,
+        34,
+        21,
+        35
+      ],
+      "cost_ms": 7.7
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q19",
+      "type": "single",
+      "question": "类名的命名应该使用什么风格？有哪些例外？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        4,
+        5,
+        27,
+        27,
+        27
+      ],
+      "cost_ms": 4.0
+    },
+    {
+      "retriever": "bm25",
+      "id": "q19",
+      "type": "single",
+      "question": "类名的命名应该使用什么风格？有哪些例外？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        22,
+        4,
+        4,
+        3,
+        9
+      ],
+      "cost_ms": 1.1
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q19",
+      "type": "single",
+      "question": "类名的命名应该使用什么风格？有哪些例外？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        4,
+        22,
+        4,
+        27,
+        5
+      ],
+      "cost_ms": 5.3
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q20",
+      "type": "single",
+      "question": "常量的命名规则是什么？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        6,
+        6,
+        4,
+        9,
+        5
+      ],
+      "cost_ms": 5.8
+    },
+    {
+      "retriever": "bm25",
+      "id": "q20",
+      "type": "single",
+      "question": "常量的命名规则是什么？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        22,
+        5,
+        5,
+        6,
+        4
+      ],
+      "cost_ms": 1.1
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q20",
+      "type": "single",
+      "question": "常量的命名规则是什么？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        6,
+        5,
+        5,
+        22,
+        4
+      ],
+      "cost_ms": 5.9
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q21",
+      "type": "single",
+      "question": "POJO 类中布尔类型的变量，命名时要不要加 is 前缀？为什么？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        4,
+        10,
+        10,
+        20,
+        31
+      ],
+      "cost_ms": 10.2
+    },
+    {
+      "retriever": "bm25",
+      "id": "q21",
+      "type": "single",
+      "question": "POJO 类中布尔类型的变量，命名时要不要加 is 前缀？为什么？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        4,
+        20,
+        6,
+        31,
+        18
+      ],
+      "cost_ms": 2.1
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q21",
+      "type": "single",
+      "question": "POJO 类中布尔类型的变量，命名时要不要加 is 前缀？为什么？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        4,
+        20,
+        31,
+        6,
+        5
+      ],
+      "cost_ms": 7.4
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q22",
+      "type": "single",
+      "question": "long 或 Long 初始赋值时，应该用大写的 L 还是小写的 l？",
+      "expected_pages": [
+        6
+      ],
+      "hit_pages": [
+        6,
+        11,
+        22,
+        17,
+        23
+      ],
+      "cost_ms": 7.5
+    },
+    {
+      "retriever": "bm25",
+      "id": "q22",
+      "type": "single",
+      "question": "long 或 Long 初始赋值时，应该用大写的 L 还是小写的 l？",
+      "expected_pages": [
+        6
+      ],
+      "hit_pages": [
+        6,
+        14,
+        27,
+        7,
+        20
+      ],
+      "cost_ms": 1.7
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q22",
+      "type": "single",
+      "question": "long 或 Long 初始赋值时，应该用大写的 L 还是小写的 l？",
+      "expected_pages": [
+        6
+      ],
+      "hit_pages": [
+        6,
+        11,
+        9,
+        27,
+        10
+      ],
+      "cost_ms": 9.1
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q23",
+      "type": "single",
+      "question": "代码缩进使用几个空格？可以使用 tab 吗？",
+      "expected_pages": [
+        7
+      ],
+      "hit_pages": [
+        7,
+        7,
+        8,
+        9,
+        15
+      ],
+      "cost_ms": 7.8
+    },
+    {
+      "retriever": "bm25",
+      "id": "q23",
+      "type": "single",
+      "question": "代码缩进使用几个空格？可以使用 tab 吗？",
+      "expected_pages": [
+        7
+      ],
+      "hit_pages": [
+        7,
+        8,
+        7,
+        8,
+        5
+      ],
+      "cost_ms": 1.5
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q23",
+      "type": "single",
+      "question": "代码缩进使用几个空格？可以使用 tab 吗？",
+      "expected_pages": [
+        7
+      ],
+      "hit_pages": [
+        7,
+        7,
+        8,
+        8,
+        9
+      ],
+      "cost_ms": 6.0
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q24",
+      "type": "single",
+      "question": "单行代码的字符数上限是多少？",
+      "expected_pages": [
+        8
+      ],
+      "hit_pages": [
+        17,
+        20,
+        19,
+        21,
+        31
+      ],
+      "cost_ms": 6.0
+    },
+    {
+      "retriever": "bm25",
+      "id": "q24",
+      "type": "single",
+      "question": "单行代码的字符数上限是多少？",
+      "expected_pages": [
+        8
+      ],
+      "hit_pages": [
+        2,
+        25,
+        26,
+        31,
+        26
+      ],
+      "cost_ms": 0.9
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q24",
+      "type": "single",
+      "question": "单行代码的字符数上限是多少？",
+      "expected_pages": [
+        8
+      ],
+      "hit_pages": [
+        25,
+        31,
+        2,
+        19,
+        20
+      ],
+      "cost_ms": 4.8
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q25",
+      "type": "single",
+      "question": "线程池可以用 Executors 创建吗？应该怎么创建？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        15,
+        15,
+        16,
+        16,
+        13
+      ],
+      "cost_ms": 4.0
+    },
+    {
+      "retriever": "bm25",
+      "id": "q25",
+      "type": "single",
+      "question": "线程池可以用 Executors 创建吗？应该怎么创建？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        15,
+        15,
+        19,
+        11,
+        30
+      ],
+      "cost_ms": 0.9
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q25",
+      "type": "single",
+      "question": "线程池可以用 Executors 创建吗？应该怎么创建？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        15,
+        15,
+        16,
+        16,
+        10
+      ],
+      "cost_ms": 7.0
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q26",
+      "type": "single",
+      "question": "SimpleDateFormat 可以定义为 static 变量吗？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        15,
+        15,
+        11,
+        7,
+        7
+      ],
+      "cost_ms": 4.2
+    },
+    {
+      "retriever": "bm25",
+      "id": "q26",
+      "type": "single",
+      "question": "SimpleDateFormat 可以定义为 static 变量吗？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        15,
+        15,
+        12,
+        7,
+        17
+      ],
+      "cost_ms": 0.7
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q26",
+      "type": "single",
+      "question": "SimpleDateFormat 可以定义为 static 变量吗？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        15,
+        15,
+        7,
+        11,
+        17
+      ],
+      "cost_ms": 4.3
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q27",
+      "type": "single",
+      "question": "对多个资源、数据库表或对象同时加锁时，需要注意什么？",
+      "expected_pages": [
+        16
+      ],
+      "hit_pages": [
+        16,
+        25,
+        28,
+        31,
+        34
+      ],
+      "cost_ms": 3.6
+    },
+    {
+      "retriever": "bm25",
+      "id": "q27",
+      "type": "single",
+      "question": "对多个资源、数据库表或对象同时加锁时，需要注意什么？",
+      "expected_pages": [
+        16
+      ],
+      "hit_pages": [
+        16,
+        15,
+        9,
+        21,
+        17
+      ],
+      "cost_ms": 1.3
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q27",
+      "type": "single",
+      "question": "对多个资源、数据库表或对象同时加锁时，需要注意什么？",
+      "expected_pages": [
+        16
+      ],
+      "hit_pages": [
+        16,
+        15,
+        34,
+        21,
+        28
+      ],
+      "cost_ms": 5.0
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q28",
+      "type": "single",
+      "question": "if-else 嵌套的层数有什么限制？",
+      "expected_pages": [
+        17
+      ],
+      "hit_pages": [
+        17,
+        17,
+        8,
+        11,
+        4
+      ],
+      "cost_ms": 3.7
+    },
+    {
+      "retriever": "bm25",
+      "id": "q28",
+      "type": "single",
+      "question": "if-else 嵌套的层数有什么限制？",
+      "expected_pages": [
+        17
+      ],
+      "hit_pages": [
+        17,
+        17,
+        8,
+        18,
+        18
+      ],
+      "cost_ms": 0.7
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q28",
+      "type": "single",
+      "question": "if-else 嵌套的层数有什么限制？",
+      "expected_pages": [
+        17
+      ],
+      "hit_pages": [
+        17,
+        17,
+        8,
+        11,
+        7
+      ],
+      "cost_ms": 4.3
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q29",
+      "type": "single",
+      "question": "类、类属性、类方法的注释必须使用什么格式？",
+      "expected_pages": [
+        19
+      ],
+      "hit_pages": [
+        19,
+        10,
+        19,
+        5,
+        31
+      ],
+      "cost_ms": 4.4
+    },
+    {
+      "retriever": "bm25",
+      "id": "q29",
+      "type": "single",
+      "question": "类、类属性、类方法的注释必须使用什么格式？",
+      "expected_pages": [
+        19
+      ],
+      "hit_pages": [
+        19,
+        17,
+        20,
+        10,
+        22
+      ],
+      "cost_ms": 1.2
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q29",
+      "type": "single",
+      "question": "类、类属性、类方法的注释必须使用什么格式？",
+      "expected_pages": [
+        19
+      ],
+      "hit_pages": [
+        19,
+        31,
+        10,
+        5,
+        10
+      ],
+      "cost_ms": 5.6
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q30",
+      "type": "single",
+      "question": "应用中可以依赖具体日志实现（如 Logback）的 API 吗？",
+      "expected_pages": [
+        22
+      ],
+      "hit_pages": [
+        22,
+        22,
+        23,
+        23,
+        34
+      ],
+      "cost_ms": 3.5
+    },
+    {
+      "retriever": "bm25",
+      "id": "q30",
+      "type": "single",
+      "question": "应用中可以依赖具体日志实现（如 Logback）的 API 吗？",
+      "expected_pages": [
+        22
+      ],
+      "hit_pages": [
+        22,
+        35,
+        22,
+        23,
+        23
+      ],
+      "cost_ms": 1.0
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q30",
+      "type": "single",
+      "question": "应用中可以依赖具体日志实现（如 Logback）的 API 吗？",
+      "expected_pages": [
+        22
+      ],
+      "hit_pages": [
+        22,
+        22,
+        23,
+        35,
+        23
+      ],
+      "cost_ms": 5.3
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q31",
+      "type": "single",
+      "question": "日志文件至少要保存多少天？为什么？",
+      "expected_pages": [
+        22
+      ],
+      "hit_pages": [
+        22,
+        23,
+        33,
+        23,
+        22
+      ],
+      "cost_ms": 4.5
+    },
+    {
+      "retriever": "bm25",
+      "id": "q31",
+      "type": "single",
+      "question": "日志文件至少要保存多少天？为什么？",
+      "expected_pages": [
+        22
+      ],
+      "hit_pages": [
+        22,
+        33,
+        29,
+        31,
+        23
+      ],
+      "cost_ms": 0.7
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q31",
+      "type": "single",
+      "question": "日志文件至少要保存多少天？为什么？",
+      "expected_pages": [
+        22
+      ],
+      "hit_pages": [
+        22,
+        33,
+        23,
+        29,
+        22
+      ],
+      "cost_ms": 4.2
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q32",
+      "type": "single",
+      "question": "单元测试的 AIR 原则指什么？",
+      "expected_pages": [
+        24
+      ],
+      "hit_pages": [
+        24,
+        25,
+        24,
+        25,
+        4
+      ],
+      "cost_ms": 4.2
+    },
+    {
+      "retriever": "bm25",
+      "id": "q32",
+      "type": "single",
+      "question": "单元测试的 AIR 原则指什么？",
+      "expected_pages": [
+        24
+      ],
+      "hit_pages": [
+        24,
+        25,
+        24,
+        25,
+        37
+      ],
+      "cost_ms": 0.9
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q32",
+      "type": "single",
+      "question": "单元测试的 AIR 原则指什么？",
+      "expected_pages": [
+        24
+      ],
+      "hit_pages": [
+        24,
+        25,
+        25,
+        24,
+        37
+      ],
+      "cost_ms": 5.2
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q33",
+      "type": "single",
+      "question": "单元测试代码必须写在哪个目录？",
+      "expected_pages": [
+        24
+      ],
+      "hit_pages": [
+        25,
+        24,
+        24,
+        25,
+        37
+      ],
+      "cost_ms": 3.6
+    },
+    {
+      "retriever": "bm25",
+      "id": "q33",
+      "type": "single",
+      "question": "单元测试代码必须写在哪个目录？",
+      "expected_pages": [
+        24
+      ],
+      "hit_pages": [
+        24,
+        25,
+        25,
+        24,
+        17
+      ],
+      "cost_ms": 0.8
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q33",
+      "type": "single",
+      "question": "单元测试代码必须写在哪个目录？",
+      "expected_pages": [
+        24
+      ],
+      "hit_pages": [
+        25,
+        24,
+        24,
+        25,
+        37
+      ],
+      "cost_ms": 4.3
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q34",
+      "type": "single",
+      "question": "用户手机号码在页面上可以直接展示吗？",
+      "expected_pages": [
+        26
+      ],
+      "hit_pages": [
+        26,
+        26,
+        23,
+        33,
+        10
+      ],
+      "cost_ms": 4.7
+    },
+    {
+      "retriever": "bm25",
+      "id": "q34",
+      "type": "single",
+      "question": "用户手机号码在页面上可以直接展示吗？",
+      "expected_pages": [
+        26
+      ],
+      "hit_pages": [
+        26,
+        34,
+        20,
+        26,
+        30
+      ],
+      "cost_ms": 1.2
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q34",
+      "type": "single",
+      "question": "用户手机号码在页面上可以直接展示吗？",
+      "expected_pages": [
+        26
+      ],
+      "hit_pages": [
+        26,
+        26,
+        34,
+        33,
+        20
+      ],
+      "cost_ms": 4.7
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q35",
+      "type": "multi",
+      "question": "Service 和 DAO 层的方法命名，获取单个对象、获取多个对象、获取统计值分别用什么前缀？",
+      "expected_pages": [
+        6
+      ],
+      "hit_pages": [
+        33,
+        33,
+        6,
+        18,
+        34
+      ],
+      "cost_ms": 3.5
+    },
+    {
+      "retriever": "bm25",
+      "id": "q35",
+      "type": "multi",
+      "question": "Service 和 DAO 层的方法命名，获取单个对象、获取多个对象、获取统计值分别用什么前缀？",
+      "expected_pages": [
+        6
+      ],
+      "hit_pages": [
+        6,
+        20,
+        5,
+        29,
+        33
+      ],
+      "cost_ms": 1.6
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q35",
+      "type": "multi",
+      "question": "Service 和 DAO 层的方法命名，获取单个对象、获取多个对象、获取统计值分别用什么前缀？",
+      "expected_pages": [
+        6
+      ],
+      "hit_pages": [
+        6,
+        33,
+        20,
+        5,
+        33
+      ],
+      "cost_ms": 6.2
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q36",
+      "type": "multi",
+      "question": "非空代码块的大括号使用有哪些强制要求？",
+      "expected_pages": [
+        7
+      ],
+      "hit_pages": [
+        7,
+        8,
+        7,
+        16,
+        17
+      ],
+      "cost_ms": 3.8
+    },
+    {
+      "retriever": "bm25",
+      "id": "q36",
+      "type": "multi",
+      "question": "非空代码块的大括号使用有哪些强制要求？",
+      "expected_pages": [
+        7
+      ],
+      "hit_pages": [
+        7,
+        17,
+        7,
+        8,
+        21
+      ],
+      "cost_ms": 1.1
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q36",
+      "type": "multi",
+      "question": "非空代码块的大括号使用有哪些强制要求？",
+      "expected_pages": [
+        7
+      ],
+      "hit_pages": [
+        7,
+        8,
+        7,
+        17,
+        25
+      ],
+      "cost_ms": 4.5
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q37",
+      "type": "multi",
+      "question": "关于线程和线程池，手册有哪些强制要求？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        15,
+        15,
+        16,
+        17,
+        16
+      ],
+      "cost_ms": 5.1
+    },
+    {
+      "retriever": "bm25",
+      "id": "q37",
+      "type": "multi",
+      "question": "关于线程和线程池，手册有哪些强制要求？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        15,
+        15,
+        2,
+        38,
+        38
+      ],
+      "cost_ms": 1.4
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q37",
+      "type": "multi",
+      "question": "关于线程和线程池，手册有哪些强制要求？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        15,
+        15,
+        2,
+        16,
+        38
+      ],
+      "cost_ms": 5.0
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q38",
+      "type": "multi",
+      "question": "switch 块内的 case 和 default 有什么强制要求？",
+      "expected_pages": [
+        17
+      ],
+      "hit_pages": [
+        17,
+        21,
+        21,
+        5,
+        16
+      ],
+      "cost_ms": 3.4
+    },
+    {
+      "retriever": "bm25",
+      "id": "q38",
+      "type": "multi",
+      "question": "switch 块内的 case 和 default 有什么强制要求？",
+      "expected_pages": [
+        17
+      ],
+      "hit_pages": [
+        17,
+        21,
+        19,
+        5,
+        7
+      ],
+      "cost_ms": 0.9
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q38",
+      "type": "multi",
+      "question": "switch 块内的 case 和 default 有什么强制要求？",
+      "expected_pages": [
+        17
+      ],
+      "hit_pages": [
+        17,
+        21,
+        5,
+        7,
+        11
+      ],
+      "cost_ms": 6.1
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q39",
+      "type": "multi",
+      "question": "哪些内容必须使用 Javadoc 注释？",
+      "expected_pages": [
+        19
+      ],
+      "hit_pages": [
+        19,
+        20,
+        5,
+        19,
+        38
+      ],
+      "cost_ms": 3.9
+    },
+    {
+      "retriever": "bm25",
+      "id": "q39",
+      "type": "multi",
+      "question": "哪些内容必须使用 Javadoc 注释？",
+      "expected_pages": [
+        19
+      ],
+      "hit_pages": [
+        19,
+        20,
+        8,
+        31,
+        17
+      ],
+      "cost_ms": 0.7
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q39",
+      "type": "multi",
+      "question": "哪些内容必须使用 Javadoc 注释？",
+      "expected_pages": [
+        19
+      ],
+      "hit_pages": [
+        19,
+        20,
+        5,
+        19,
+        8
+      ],
+      "cost_ms": 4.1
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q40",
+      "type": "multi",
+      "question": "容易产生 NPE 的场景有哪些？",
+      "expected_pages": [
+        21,
+        22
+      ],
+      "hit_pages": [
+        21,
+        22,
+        10,
+        21,
+        30
+      ],
+      "cost_ms": 4.0
+    },
+    {
+      "retriever": "bm25",
+      "id": "q40",
+      "type": "multi",
+      "question": "容易产生 NPE 的场景有哪些？",
+      "expected_pages": [
+        21,
+        22
+      ],
+      "hit_pages": [
+        21,
+        36,
+        22,
+        21,
+        23
+      ],
+      "cost_ms": 3.2
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q40",
+      "type": "multi",
+      "question": "容易产生 NPE 的场景有哪些？",
+      "expected_pages": [
+        21,
+        22
+      ],
+      "hit_pages": [
+        21,
+        22,
+        21,
+        10,
+        36
+      ],
+      "cost_ms": 5.6
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q41",
+      "type": "multi",
+      "question": "生产环境的日志级别和输出方式有什么要求？",
+      "expected_pages": [
+        23
+      ],
+      "hit_pages": [
+        23,
+        23,
+        22,
+        22,
+        23
+      ],
+      "cost_ms": 3.5
+    },
+    {
+      "retriever": "bm25",
+      "id": "q41",
+      "type": "multi",
+      "question": "生产环境的日志级别和输出方式有什么要求？",
+      "expected_pages": [
+        23
+      ],
+      "hit_pages": [
+        23,
+        23,
+        23,
+        22,
+        22
+      ],
+      "cost_ms": 1.0
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q41",
+      "type": "multi",
+      "question": "生产环境的日志级别和输出方式有什么要求？",
+      "expected_pages": [
+        23
+      ],
+      "hit_pages": [
+        23,
+        23,
+        22,
+        23,
+        22
+      ],
+      "cost_ms": 6.3
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q42",
+      "type": "multi",
+      "question": "单元测试的 BCDE 原则分别指什么？",
+      "expected_pages": [
+        25
+      ],
+      "hit_pages": [
+        25,
+        24,
+        24,
+        25,
+        37
+      ],
+      "cost_ms": 3.8
+    },
+    {
+      "retriever": "bm25",
+      "id": "q42",
+      "type": "multi",
+      "question": "单元测试的 BCDE 原则分别指什么？",
+      "expected_pages": [
+        25
+      ],
+      "hit_pages": [
+        25,
+        24,
+        24,
+        25,
+        37
+      ],
+      "cost_ms": 0.7
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q42",
+      "type": "multi",
+      "question": "单元测试的 BCDE 原则分别指什么？",
+      "expected_pages": [
+        25
+      ],
+      "hit_pages": [
+        25,
+        25,
+        24,
+        24,
+        37
+      ],
+      "cost_ms": 4.0
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q43",
+      "type": "multi",
+      "question": "MySQL 索引规约有哪些强制要求？",
+      "expected_pages": [
+        28,
+        29
+      ],
+      "hit_pages": [
+        29,
+        28,
+        26,
+        27,
+        2
+      ],
+      "cost_ms": 3.6
+    },
+    {
+      "retriever": "bm25",
+      "id": "q43",
+      "type": "multi",
+      "question": "MySQL 索引规约有哪些强制要求？",
+      "expected_pages": [
+        28,
+        29
+      ],
+      "hit_pages": [
+        3,
+        28,
+        2,
+        29,
+        27
+      ],
+      "cost_ms": 0.7
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q43",
+      "type": "multi",
+      "question": "MySQL 索引规约有哪些强制要求？",
+      "expected_pages": [
+        28,
+        29
+      ],
+      "hit_pages": [
+        28,
+        29,
+        2,
+        29,
+        27
+      ],
+      "cost_ms": 5.5
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q44",
+      "type": "unanswerable",
+      "question": "Docker 镜像分层（layer）的实现原理是什么？",
+      "expected_pages": [],
+      "hit_pages": [
+        16,
+        19,
+        5,
+        20,
+        5
+      ],
+      "cost_ms": 4.2
+    },
+    {
+      "retriever": "bm25",
+      "id": "q44",
+      "type": "unanswerable",
+      "question": "Docker 镜像分层（layer）的实现原理是什么？",
+      "expected_pages": [],
+      "hit_pages": [
+        21,
+        21,
+        19,
+        20,
+        33
+      ],
+      "cost_ms": 0.7
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q44",
+      "type": "unanswerable",
+      "question": "Docker 镜像分层（layer）的实现原理是什么？",
+      "expected_pages": [],
+      "hit_pages": [
+        19,
+        20,
+        9,
+        5,
+        5
+      ],
+      "cost_ms": 4.9
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q45",
+      "type": "unanswerable",
+      "question": "Kubernetes 的 Pod 调度策略应该如何配置？",
+      "expected_pages": [],
+      "hit_pages": [
+        20,
+        20,
+        17,
+        31,
+        11
+      ],
+      "cost_ms": 6.5
+    },
+    {
+      "retriever": "bm25",
+      "id": "q45",
+      "type": "unanswerable",
+      "question": "Kubernetes 的 Pod 调度策略应该如何配置？",
+      "expected_pages": [],
+      "hit_pages": [
+        20,
+        35,
+        17,
+        18,
+        26
+      ],
+      "cost_ms": 0.7
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q45",
+      "type": "unanswerable",
+      "question": "Kubernetes 的 Pod 调度策略应该如何配置？",
+      "expected_pages": [],
+      "hit_pages": [
+        17,
+        31,
+        27,
+        9,
+        35
+      ],
+      "cost_ms": 4.2
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q46",
+      "type": "unanswerable",
+      "question": "Vue3 的响应式原理是如何实现的？",
+      "expected_pages": [],
+      "hit_pages": [
+        17,
+        26,
+        5,
+        5,
+        20
+      ],
+      "cost_ms": 4.4
+    },
+    {
+      "retriever": "bm25",
+      "id": "q46",
+      "type": "unanswerable",
+      "question": "Vue3 的响应式原理是如何实现的？",
+      "expected_pages": [],
+      "hit_pages": [
+        5,
+        21,
+        5,
+        27,
+        35
+      ],
+      "cost_ms": 0.8
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q46",
+      "type": "unanswerable",
+      "question": "Vue3 的响应式原理是如何实现的？",
+      "expected_pages": [],
+      "hit_pages": [
+        5,
+        5,
+        20,
+        30,
+        14
+      ],
+      "cost_ms": 5.1
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q47",
+      "type": "unanswerable",
+      "question": "机器学习模型过拟合应该怎么处理？",
+      "expected_pages": [],
+      "hit_pages": [
+        21,
+        34,
+        33,
+        35,
+        21
+      ],
+      "cost_ms": 3.9
+    },
+    {
+      "retriever": "bm25",
+      "id": "q47",
+      "type": "unanswerable",
+      "question": "机器学习模型过拟合应该怎么处理？",
+      "expected_pages": [],
+      "hit_pages": [
+        38,
+        33,
+        34,
+        21,
+        35
+      ],
+      "cost_ms": 0.7
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q47",
+      "type": "unanswerable",
+      "question": "机器学习模型过拟合应该怎么处理？",
+      "expected_pages": [],
+      "hit_pages": [
+        21,
+        34,
+        33,
+        35,
+        20
+      ],
+      "cost_ms": 5.0
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q48",
+      "type": "unanswerable",
+      "question": "MySQL 主从复制的延迟应该如何排查？",
+      "expected_pages": [],
+      "hit_pages": [
+        27,
+        29,
+        26,
+        2,
+        31
+      ],
+      "cost_ms": 4.4
+    },
+    {
+      "retriever": "bm25",
+      "id": "q48",
+      "type": "unanswerable",
+      "question": "MySQL 主从复制的延迟应该如何排查？",
+      "expected_pages": [],
+      "hit_pages": [
+        29,
+        27,
+        34,
+        34,
+        27
+      ],
+      "cost_ms": 2.9
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q48",
+      "type": "unanswerable",
+      "question": "MySQL 主从复制的延迟应该如何排查？",
+      "expected_pages": [],
+      "hit_pages": [
+        27,
+        29,
+        27,
+        33,
+        30
+      ],
+      "cost_ms": 6.6
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q49",
+      "type": "unanswerable",
+      "question": "Redis 集群的分片方案应该怎么设计？",
+      "expected_pages": [],
+      "hit_pages": [
+        31,
+        38,
+        16,
+        11,
+        5
+      ],
+      "cost_ms": 5.8
+    },
+    {
+      "retriever": "bm25",
+      "id": "q49",
+      "type": "unanswerable",
+      "question": "Redis 集群的分片方案应该怎么设计？",
+      "expected_pages": [],
+      "hit_pages": [
+        2,
+        5,
+        24,
+        30,
+        23
+      ],
+      "cost_ms": 0.8
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q49",
+      "type": "unanswerable",
+      "question": "Redis 集群的分片方案应该怎么设计？",
+      "expected_pages": [],
+      "hit_pages": [
+        5,
+        5,
+        30,
+        17,
+        32
+      ],
+      "cost_ms": 5.5
+    },
+    {
+      "retriever": "tfidf",
+      "id": "q50",
+      "type": "unanswerable",
+      "question": "HTTPS 的 TLS 握手过程是怎样的？",
+      "expected_pages": [],
+      "hit_pages": [
+        33,
+        17,
+        9,
+        12,
+        4
+      ],
+      "cost_ms": 4.2
+    },
+    {
+      "retriever": "bm25",
+      "id": "q50",
+      "type": "unanswerable",
+      "question": "HTTPS 的 TLS 握手过程是怎样的？",
+      "expected_pages": [],
+      "hit_pages": [
+        2,
+        15,
+        38,
+        38,
+        17
+      ],
+      "cost_ms": 1.4
+    },
+    {
+      "retriever": "hybrid_rrf",
+      "id": "q50",
+      "type": "unanswerable",
+      "question": "HTTPS 的 TLS 握手过程是怎样的？",
+      "expected_pages": [],
+      "hit_pages": [
+        15,
+        18,
+        12,
+        30,
+        15
+      ],
+      "cost_ms": 5.0
+    }
+  ]
+}
