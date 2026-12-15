@@ -182,8 +182,13 @@ def answer_question(question: str, top_k: int = 5) -> dict:
     latency_ms = int((time.perf_counter() - started) * 1000)
 
     citations, invalid = extract_citations(answer, prompt['used_hits'])
+    refused = _should_refuse(answer, citations)
+    if refused:
+        # 拒答就不该再挂引用：否则接口会返回「已拒答 + N 条引用」的自相矛盾结果
+        # （模型说「资料中未找到」却又引了若干块来解释这些块讲的是别的内容）
+        citations = []
     return {'answer': answer, 'citations': citations, 'invalid': invalid,
-            'refused': _should_refuse(answer, citations),
+            'refused': refused,
             'latency_ms': latency_ms, 'top1_score': top1}
 
 
@@ -214,5 +219,10 @@ if __name__ == '__main__':
           f"top1: {r3['top1_score']:.4f}  latency: {r3['latency_ms']}ms")
     assert r3['refused'], '无答案题未触发拒答'
     ok += 1
+
+    print('\n=== 拒答不变式 ===')
+    for r in (r2, r3):
+        assert not (r['refused'] and r['citations']), '拒答却带引用'
+    print('PASS：refused => citations 为空')
 
     print(f'\n验收 PASS {ok}/3')
