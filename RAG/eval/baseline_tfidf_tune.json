@@ -1,0 +1,889 @@
+{
+  "meta": {
+    "created": "2026-12-16 20:56:16",
+    "retriever": "tfidf(max_features=8000, analyzer=char_wb, ngram=(2,3)) + cosine",
+    "doc_id": "ali_java_manual",
+    "note": "TUNE 子集冻结基线（split v1）。holdout 已封存，选型阶段不查看其指标。",
+    "env": {
+      "python": "3.11.17",
+      "numpy": "1.26.4",
+      "sklearn": "1.5.2"
+    },
+    "split": "tune",
+    "split_version": "v1"
+  },
+  "summary": {
+    "answerable_count": 27,
+    "unanswerable_count": 8,
+    "recall@1": 0.8889,
+    "recall@5": 1.0,
+    "mrr": 0.9241
+  },
+  "details": [
+    {
+      "id": "q01",
+      "type": "single",
+      "question": "重写了 equals 之后还必须重写哪个方法？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        12,
+        11,
+        9,
+        9
+      ],
+      "hit_scores": [
+        0.0328,
+        0.0315,
+        0.0306,
+        0.03,
+        0.0294
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 55.4,
+      "split": "tune"
+    },
+    {
+      "id": "q02",
+      "type": "single",
+      "question": "ArrayList 的 subList 结果可以强转成 ArrayList 吗？会怎样？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        13,
+        12,
+        14,
+        31
+      ],
+      "hit_scores": [
+        0.0328,
+        0.0318,
+        0.0313,
+        0.031,
+        0.0301
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 17.8,
+      "split": "tune"
+    },
+    {
+      "id": "q03",
+      "type": "single",
+      "question": "手册允许用异常来做流程控制或条件控制吗？",
+      "expected_pages": [
+        21
+      ],
+      "hit_pages": [
+        21,
+        2,
+        21,
+        11,
+        11
+      ],
+      "hit_scores": [
+        0.0328,
+        0.0308,
+        0.0304,
+        0.0303,
+        0.0297
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 16.9,
+      "split": "tune"
+    },
+    {
+      "id": "q04",
+      "type": "single",
+      "question": "可以在 finally 块里写 return 吗？为什么？",
+      "expected_pages": [
+        21
+      ],
+      "hit_pages": [
+        21,
+        18,
+        17,
+        12,
+        22
+      ],
+      "hit_scores": [
+        0.0328,
+        0.0315,
+        0.0306,
+        0.0287,
+        0.0284
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 16.9,
+      "split": "tune"
+    },
+    {
+      "id": "q09",
+      "type": "single",
+      "question": "如果类成员方法只供类内部调用，访问修饰符应该是什么？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        9,
+        11,
+        11,
+        19
+      ],
+      "hit_scores": [
+        0.0328,
+        0.0323,
+        0.0315,
+        0.0315,
+        0.0301
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 9.4,
+      "split": "tune"
+    },
+    {
+      "id": "q10",
+      "type": "multi",
+      "question": "关于 try-catch 的写法，手册有哪些强制要求？",
+      "expected_pages": [
+        21
+      ],
+      "hit_pages": [
+        21,
+        21,
+        18,
+        16,
+        38
+      ],
+      "hit_scores": [
+        0.0325,
+        0.032,
+        0.0315,
+        0.0304,
+        0.0294
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 9.2,
+      "split": "tune"
+    },
+    {
+      "id": "q12",
+      "type": "multi",
+      "question": "哪些情况下必须重写 hashCode 和 equals？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        12,
+        14,
+        26,
+        9
+      ],
+      "hit_scores": [
+        0.0328,
+        0.0313,
+        0.0289,
+        0.0289,
+        0.0284
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 8.7,
+      "split": "tune"
+    },
+    {
+      "id": "q13",
+      "type": "multi",
+      "question": "应用分层中 Manager 层的主要职责是什么？",
+      "expected_pages": [
+        33
+      ],
+      "hit_pages": [
+        33,
+        33,
+        34,
+        24,
+        22
+      ],
+      "hit_scores": [
+        0.0325,
+        0.0325,
+        0.0317,
+        0.0312,
+        0.0293
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 9.1,
+      "split": "tune"
+    },
+    {
+      "id": "q14",
+      "type": "multi",
+      "question": "分层架构中，DAO 层和 Service 层的异常与日志处理有什么区别？",
+      "expected_pages": [
+        33
+      ],
+      "hit_pages": [
+        33,
+        33,
+        34,
+        18,
+        22
+      ],
+      "hit_scores": [
+        0.0328,
+        0.0323,
+        0.0315,
+        0.0306,
+        0.0301
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 9.2,
+      "split": "tune"
+    },
+    {
+      "id": "q19",
+      "type": "single",
+      "question": "类名的命名应该使用什么风格？有哪些例外？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        4,
+        22,
+        5,
+        4,
+        27
+      ],
+      "hit_scores": [
+        0.032,
+        0.0313,
+        0.0313,
+        0.0313,
+        0.0313
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 9.3,
+      "split": "tune"
+    },
+    {
+      "id": "q20",
+      "type": "single",
+      "question": "常量的命名规则是什么？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        6,
+        5,
+        5,
+        22,
+        4
+      ],
+      "hit_scores": [
+        0.032,
+        0.0315,
+        0.031,
+        0.0305,
+        0.0298
+      ],
+      "first_hit_rank": 5,
+      "cost_ms": 8.8,
+      "split": "tune"
+    },
+    {
+      "id": "q21",
+      "type": "single",
+      "question": "POJO 类中布尔类型的变量，命名时要不要加 is 前缀？为什么？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        4,
+        20,
+        31,
+        6,
+        5
+      ],
+      "hit_scores": [
+        0.0328,
+        0.032,
+        0.0312,
+        0.0306,
+        0.0303
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 9.0,
+      "split": "tune"
+    },
+    {
+      "id": "q22",
+      "type": "single",
+      "question": "long 或 Long 初始赋值时，应该用大写的 L 还是小写的 l？",
+      "expected_pages": [
+        6
+      ],
+      "hit_pages": [
+        6,
+        9,
+        11,
+        27,
+        34
+      ],
+      "hit_scores": [
+        0.0328,
+        0.029,
+        0.0289,
+        0.0287,
+        0.0256
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 9.1,
+      "split": "tune"
+    },
+    {
+      "id": "q23",
+      "type": "single",
+      "question": "代码缩进使用几个空格？可以使用 tab 吗？",
+      "expected_pages": [
+        7
+      ],
+      "hit_pages": [
+        7,
+        7,
+        8,
+        9,
+        5
+      ],
+      "hit_scores": [
+        0.0328,
+        0.0323,
+        0.0317,
+        0.0305,
+        0.0301
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 9.0,
+      "split": "tune"
+    },
+    {
+      "id": "q24",
+      "type": "single",
+      "question": "单行代码的字符数上限是多少？",
+      "expected_pages": [
+        8
+      ],
+      "hit_pages": [
+        25,
+        31,
+        2,
+        8,
+        19
+      ],
+      "hit_scores": [
+        0.0323,
+        0.0305,
+        0.0305,
+        0.0301,
+        0.0297
+      ],
+      "first_hit_rank": 4,
+      "cost_ms": 9.1,
+      "split": "tune"
+    },
+    {
+      "id": "q25",
+      "type": "single",
+      "question": "线程池可以用 Executors 创建吗？应该怎么创建？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        15,
+        15,
+        15,
+        16,
+        16
+      ],
+      "hit_scores": [
+        0.0328,
+        0.0323,
+        0.0313,
+        0.0306,
+        0.0294
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 8.8,
+      "split": "tune"
+    },
+    {
+      "id": "q26",
+      "type": "single",
+      "question": "SimpleDateFormat 可以定义为 static 变量吗？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        15,
+        15,
+        7,
+        11,
+        17
+      ],
+      "hit_scores": [
+        0.0325,
+        0.0323,
+        0.0315,
+        0.0305,
+        0.0295
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 9.2,
+      "split": "tune"
+    },
+    {
+      "id": "q27",
+      "type": "single",
+      "question": "对多个资源、数据库表或对象同时加锁时，需要注意什么？",
+      "expected_pages": [
+        16
+      ],
+      "hit_pages": [
+        16,
+        34,
+        21,
+        15,
+        37
+      ],
+      "hit_scores": [
+        0.0328,
+        0.031,
+        0.0299,
+        0.029,
+        0.0288
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 9.3,
+      "split": "tune"
+    },
+    {
+      "id": "q28",
+      "type": "single",
+      "question": "if-else 嵌套的层数有什么限制？",
+      "expected_pages": [
+        17
+      ],
+      "hit_pages": [
+        17,
+        17,
+        17,
+        8,
+        11
+      ],
+      "hit_scores": [
+        0.0328,
+        0.032,
+        0.0318,
+        0.0315,
+        0.0301
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 8.9,
+      "split": "tune"
+    },
+    {
+      "id": "q32",
+      "type": "single",
+      "question": "单元测试的 AIR 原则指什么？",
+      "expected_pages": [
+        24
+      ],
+      "hit_pages": [
+        24,
+        25,
+        25,
+        24,
+        37
+      ],
+      "hit_scores": [
+        0.0328,
+        0.032,
+        0.0318,
+        0.0315,
+        0.0305
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 8.7,
+      "split": "tune"
+    },
+    {
+      "id": "q33",
+      "type": "single",
+      "question": "单元测试代码必须写在哪个目录？",
+      "expected_pages": [
+        24
+      ],
+      "hit_pages": [
+        25,
+        24,
+        24,
+        25,
+        37
+      ],
+      "hit_scores": [
+        0.0325,
+        0.0325,
+        0.0315,
+        0.0315,
+        0.0308
+      ],
+      "first_hit_rank": 2,
+      "cost_ms": 8.9,
+      "split": "tune"
+    },
+    {
+      "id": "q36",
+      "type": "multi",
+      "question": "非空代码块的大括号使用有哪些强制要求？",
+      "expected_pages": [
+        7
+      ],
+      "hit_pages": [
+        7,
+        8,
+        7,
+        17,
+        25
+      ],
+      "hit_scores": [
+        0.0328,
+        0.0318,
+        0.0317,
+        0.0315,
+        0.0296
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 8.9,
+      "split": "tune"
+    },
+    {
+      "id": "q37",
+      "type": "multi",
+      "question": "关于线程和线程池，手册有哪些强制要求？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        15,
+        15,
+        15,
+        2,
+        16
+      ],
+      "hit_scores": [
+        0.0325,
+        0.0325,
+        0.0317,
+        0.0306,
+        0.0299
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 8.7,
+      "split": "tune"
+    },
+    {
+      "id": "q38",
+      "type": "multi",
+      "question": "switch 块内的 case 和 default 有什么强制要求？",
+      "expected_pages": [
+        17
+      ],
+      "hit_pages": [
+        17,
+        21,
+        5,
+        7,
+        11
+      ],
+      "hit_scores": [
+        0.0328,
+        0.0315,
+        0.0315,
+        0.0289,
+        0.0279
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 8.8,
+      "split": "tune"
+    },
+    {
+      "id": "q40",
+      "type": "multi",
+      "question": "容易产生 NPE 的场景有哪些？",
+      "expected_pages": [
+        21,
+        22
+      ],
+      "hit_pages": [
+        21,
+        22,
+        21,
+        10,
+        36
+      ],
+      "hit_scores": [
+        0.0328,
+        0.0318,
+        0.0317,
+        0.0306,
+        0.0304
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 9.2,
+      "split": "tune"
+    },
+    {
+      "id": "q42",
+      "type": "multi",
+      "question": "单元测试的 BCDE 原则分别指什么？",
+      "expected_pages": [
+        25
+      ],
+      "hit_pages": [
+        25,
+        25,
+        24,
+        24,
+        37
+      ],
+      "hit_scores": [
+        0.032,
+        0.032,
+        0.032,
+        0.032,
+        0.0308
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 9.2,
+      "split": "tune"
+    },
+    {
+      "id": "q43",
+      "type": "multi",
+      "question": "MySQL 索引规约有哪些强制要求？",
+      "expected_pages": [
+        28,
+        29
+      ],
+      "hit_pages": [
+        29,
+        28,
+        2,
+        29,
+        26
+      ],
+      "hit_scores": [
+        0.0323,
+        0.0315,
+        0.0312,
+        0.0303,
+        0.0302
+      ],
+      "first_hit_rank": 1,
+      "cost_ms": 8.5,
+      "split": "tune"
+    },
+    {
+      "id": "q16",
+      "type": "unanswerable",
+      "question": "Redis 的缓存过期策略应该如何配置？",
+      "expected_pages": [],
+      "hit_pages": [
+        31,
+        17,
+        20,
+        26,
+        27
+      ],
+      "hit_scores": [
+        0.0309,
+        0.0308,
+        0.0297,
+        0.0293,
+        0.0265
+      ],
+      "first_hit_rank": null,
+      "top1_score": 0.0309,
+      "split": "tune"
+    },
+    {
+      "id": "q17",
+      "type": "unanswerable",
+      "question": "Spring Boot 自动装配的实现原理是什么？",
+      "expected_pages": [],
+      "hit_pages": [
+        20,
+        9,
+        5,
+        10,
+        35
+      ],
+      "hit_scores": [
+        0.0308,
+        0.0296,
+        0.0267,
+        0.0164,
+        0.0164
+      ],
+      "first_hit_rank": null,
+      "top1_score": 0.0308,
+      "split": "tune"
+    },
+    {
+      "id": "q18",
+      "type": "unanswerable",
+      "question": "Kafka 消费积压应该怎么处理？",
+      "expected_pages": [],
+      "hit_pages": [
+        21,
+        33,
+        34,
+        23,
+        35
+      ],
+      "hit_scores": [
+        0.0325,
+        0.0317,
+        0.0308,
+        0.0307,
+        0.0296
+      ],
+      "first_hit_rank": null,
+      "top1_score": 0.0325,
+      "split": "tune"
+    },
+    {
+      "id": "q44",
+      "type": "unanswerable",
+      "question": "Docker 镜像分层（layer）的实现原理是什么？",
+      "expected_pages": [],
+      "hit_pages": [
+        19,
+        20,
+        5,
+        9,
+        33
+      ],
+      "hit_scores": [
+        0.0323,
+        0.0317,
+        0.0301,
+        0.0292,
+        0.0288
+      ],
+      "first_hit_rank": null,
+      "top1_score": 0.0323,
+      "split": "tune"
+    },
+    {
+      "id": "q45",
+      "type": "unanswerable",
+      "question": "Kubernetes 的 Pod 调度策略应该如何配置？",
+      "expected_pages": [],
+      "hit_pages": [
+        17,
+        31,
+        9,
+        27,
+        35
+      ],
+      "hit_scores": [
+        0.0323,
+        0.0299,
+        0.0291,
+        0.0291,
+        0.0288
+      ],
+      "first_hit_rank": null,
+      "top1_score": 0.0323,
+      "split": "tune"
+    },
+    {
+      "id": "q47",
+      "type": "unanswerable",
+      "question": "机器学习模型过拟合应该怎么处理？",
+      "expected_pages": [],
+      "hit_pages": [
+        21,
+        34,
+        33,
+        35,
+        20
+      ],
+      "hit_scores": [
+        0.032,
+        0.032,
+        0.032,
+        0.0301,
+        0.0299
+      ],
+      "first_hit_rank": null,
+      "top1_score": 0.032,
+      "split": "tune"
+    },
+    {
+      "id": "q48",
+      "type": "unanswerable",
+      "question": "MySQL 主从复制的延迟应该如何排查？",
+      "expected_pages": [],
+      "hit_pages": [
+        27,
+        29,
+        27,
+        33,
+        30
+      ],
+      "hit_scores": [
+        0.0325,
+        0.0325,
+        0.0305,
+        0.0296,
+        0.0274
+      ],
+      "first_hit_rank": null,
+      "top1_score": 0.0325,
+      "split": "tune"
+    },
+    {
+      "id": "q49",
+      "type": "unanswerable",
+      "question": "Redis 集群的分片方案应该怎么设计？",
+      "expected_pages": [],
+      "hit_pages": [
+        5,
+        5,
+        30,
+        32,
+        27
+      ],
+      "hit_scores": [
+        0.0306,
+        0.0305,
+        0.0284,
+        0.0282,
+        0.026
+      ],
+      "first_hit_rank": null,
+      "top1_score": 0.0306,
+      "split": "tune"
+    }
+  ],
+  "holdout_sealed": {
+    "count": 15,
+    "note": "holdout 指标已计算但不在选型报告中展示，W11 验收时拆封。"
+  }
+}

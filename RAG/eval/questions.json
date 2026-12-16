@@ -11,7 +11,26 @@
       "single": 25,
       "multi": 14,
       "unanswerable": 11
-    }
+    },
+    "split_counts": {
+      "holdout": 15,
+      "tune": 35
+    },
+    "split_distribution": {
+      "holdout": {
+        "single": 8,
+        "multi": 4,
+        "unanswerable": 3
+      },
+      "tune": {
+        "single": 17,
+        "multi": 10,
+        "unanswerable": 8
+      }
+    },
+    "split_rule": "holdout 按整主题簇抽取以避免答案泄漏（同主题的题要么全在 tune 要么全在 holdout）：DB命名(q05,q06,q07,q08,q11)、注释(q29,q39)、日志(q30,q31,q41)、安全(q34)、Service/DAO命名(q35)、不可答3题(q15,q46,q50 主题分散)。tune 用于方案选型与调参；holdout 仅用于最终验收，选型阶段不拆分、不查看其指标。",
+    "split_version": "v1",
+    "split_created": "2026-12-16"
   },
   "questions": [
     {
@@ -19,112 +38,212 @@
       "type": "single",
       "question": "重写了 equals 之后还必须重写哪个方法？",
       "reference_answer": "必须重写 hashCode。只要重写 equals，就必须重写 hashCode；否则 Set 和 Map 依据 hashCode 与 equals 判断重复和键时会出现不符合预期的行为。",
-      "source_pages": [12],
-      "gold_keywords": ["hashCode", "equals"]
+      "source_pages": [
+        12
+      ],
+      "gold_keywords": [
+        "hashCode",
+        "equals"
+      ],
+      "split": "tune"
     },
     {
       "id": "q02",
       "type": "single",
       "question": "ArrayList 的 subList 结果可以强转成 ArrayList 吗？会怎样？",
       "reference_answer": "不可以。subList 返回的是 ArrayList 的内部类 SubList，它是原列表的一个视图，并不等于 ArrayList，强转会抛出 ClassCastException。",
-      "source_pages": [12],
-      "gold_keywords": ["subList", "ClassCastException", "视图"]
+      "source_pages": [
+        12
+      ],
+      "gold_keywords": [
+        "subList",
+        "ClassCastException",
+        "视图"
+      ],
+      "split": "tune"
     },
     {
       "id": "q03",
       "type": "single",
       "question": "手册允许用异常来做流程控制或条件控制吗？",
       "reference_answer": "不允许。异常的处理效率比条件分支低，因此不应该用异常做流程控制或条件控制。",
-      "source_pages": [21],
-      "gold_keywords": ["流程控制", "条件控制", "效率"]
+      "source_pages": [
+        21
+      ],
+      "gold_keywords": [
+        "流程控制",
+        "条件控制",
+        "效率"
+      ],
+      "split": "tune"
     },
     {
       "id": "q04",
       "type": "single",
       "question": "可以在 finally 块里写 return 吗？为什么？",
       "reference_answer": "不可以。finally 块中的 return 会导致方法结束执行，try 块中的 return 语句不会再执行，从而吞掉返回值或异常。",
-      "source_pages": [21],
-      "gold_keywords": ["finally", "return"]
+      "source_pages": [
+        21
+      ],
+      "gold_keywords": [
+        "finally",
+        "return"
+      ],
+      "split": "tune"
     },
     {
       "id": "q05",
       "type": "single",
       "question": "数据库表名可以使用复数名词吗？",
       "reference_answer": "不可以。表名应该只表示表里的实体内容，不表示实体数量，对应的 DO 类名也用单数形式。",
-      "source_pages": [27],
-      "gold_keywords": ["表名", "复数", "单数"]
+      "source_pages": [
+        27
+      ],
+      "gold_keywords": [
+        "表名",
+        "复数",
+        "单数"
+      ],
+      "split": "holdout"
     },
     {
       "id": "q06",
       "type": "single",
       "question": "表达「是否」概念的数据库字段应该怎么命名、用什么数据类型？",
       "reference_answer": "必须使用 is_xxx 方式命名，数据类型为 unsigned tinyint，1 表示是，0 表示否。",
-      "source_pages": [27],
-      "gold_keywords": ["is_", "unsigned tinyint"]
+      "source_pages": [
+        27
+      ],
+      "gold_keywords": [
+        "is_",
+        "unsigned tinyint"
+      ],
+      "split": "holdout"
     },
     {
       "id": "q07",
       "type": "single",
       "question": "存储小数应该用什么数据类型？为什么不能用 float 和 double？",
       "reference_answer": "必须使用 decimal，禁止使用 float 和 double。因为后两者在存储时存在精度损失，值比较时可能得到不正确的结果。",
-      "source_pages": [27],
-      "gold_keywords": ["decimal", "float", "double", "精度"]
+      "source_pages": [
+        27
+      ],
+      "gold_keywords": [
+        "decimal",
+        "float",
+        "double",
+        "精度"
+      ],
+      "split": "holdout"
     },
     {
       "id": "q08",
       "type": "single",
       "question": "主键索引、唯一索引、普通索引分别应该如何命名？",
       "reference_answer": "主键索引名为 pk_字段名，唯一索引名为 uk_字段名，普通索引名为 idx_字段名。",
-      "source_pages": [27],
-      "gold_keywords": ["pk_", "uk_", "idx_"]
+      "source_pages": [
+        27
+      ],
+      "gold_keywords": [
+        "pk_",
+        "uk_",
+        "idx_"
+      ],
+      "split": "holdout"
     },
     {
       "id": "q09",
       "type": "single",
       "question": "如果类成员方法只供类内部调用，访问修饰符应该是什么？",
       "reference_answer": "必须是 private。手册要求严控访问范围，过于宽泛的访问范围不利于模块解耦。",
-      "source_pages": [12],
-      "gold_keywords": ["private", "访问范围"]
+      "source_pages": [
+        12
+      ],
+      "gold_keywords": [
+        "private",
+        "访问范围"
+      ],
+      "split": "tune"
     },
     {
       "id": "q10",
       "type": "multi",
       "question": "关于 try-catch 的写法，手册有哪些强制要求？",
       "reference_answer": "1）不要对大段代码做 try-catch，要区分稳定代码与非稳定代码，并对非稳定代码区分类别分别处理；2）捕获异常后必须处理，不想处理就抛给调用者，最外层必须转成用户可理解的内容；3）finally 块必须关闭资源对象、流对象，有异常也要 try-catch；4）不能在 finally 块中使用 return。",
-      "source_pages": [21],
-      "gold_keywords": ["try-catch", "稳定代码", "finally", "return"]
+      "source_pages": [
+        21
+      ],
+      "gold_keywords": [
+        "try-catch",
+        "稳定代码",
+        "finally",
+        "return"
+      ],
+      "split": "tune"
     },
     {
       "id": "q11",
       "type": "multi",
       "question": "MySQL 建表时对表名和字段名的命名有哪些强制要求？",
       "reference_answer": "必须使用小写字母或数字；禁止以数字开头；禁止两个下划线中间只出现数字；表名不使用复数名词；禁用保留字。另外表达是否概念的字段用 is_xxx，非负数字段必须是 unsigned。",
-      "source_pages": [27],
-      "gold_keywords": ["小写", "数字开头", "复数", "保留字"]
+      "source_pages": [
+        27
+      ],
+      "gold_keywords": [
+        "小写",
+        "数字开头",
+        "复数",
+        "保留字"
+      ],
+      "split": "holdout"
     },
     {
       "id": "q12",
       "type": "multi",
       "question": "哪些情况下必须重写 hashCode 和 equals？",
       "reference_answer": "1）只要重写 equals 就必须重写 hashCode；2）Set 存储的对象必须重写这两个方法，因为 Set 依据它们判断是否重复；3）自定义对象作为 Map 的键时必须重写。",
-      "source_pages": [12],
-      "gold_keywords": ["Set", "Map", "键", "hashCode"]
+      "source_pages": [
+        12
+      ],
+      "gold_keywords": [
+        "Set",
+        "Map",
+        "键",
+        "hashCode"
+      ],
+      "split": "tune"
     },
     {
       "id": "q13",
       "type": "multi",
       "question": "应用分层中 Manager 层的主要职责是什么？",
       "reference_answer": "1）对第三方平台封装的层，预处理返回结果并转化异常信息；2）对 Service 层通用能力的下沉，如缓存方案、中间件通用处理；3）与 DAO 层交互，对多个 DAO 的组合复用。",
-      "source_pages": [33],
-      "gold_keywords": ["Manager", "第三方", "缓存", "DAO"]
+      "source_pages": [
+        33
+      ],
+      "gold_keywords": [
+        "Manager",
+        "第三方",
+        "缓存",
+        "DAO"
+      ],
+      "split": "tune"
     },
     {
       "id": "q14",
       "type": "multi",
       "question": "分层架构中，DAO 层和 Service 层的异常与日志处理有什么区别？",
       "reference_answer": "DAO 层产生的异常类型多，用 catch(Exception e) 捕获后抛 DAOException，不需要打印日志；Service 层出现异常时必须记录出错日志到磁盘，并尽可能带上参数信息；如果 Manager 层与 Service 同机部署，日志处理方式与 DAO 层一致。",
-      "source_pages": [33],
-      "gold_keywords": ["DAOException", "日志", "Service", "Manager"]
+      "source_pages": [
+        33
+      ],
+      "gold_keywords": [
+        "DAOException",
+        "日志",
+        "Service",
+        "Manager"
+      ],
+      "split": "tune"
     },
     {
       "id": "q15",
@@ -132,7 +251,8 @@
       "question": "手册推荐使用哪个版本的 Java？",
       "reference_answer": "资料中未找到该信息。手册只在 try-with-resources 处提到「JDK7 及以上」，没有给出统一的版本推荐。",
       "source_pages": [],
-      "gold_keywords": []
+      "gold_keywords": [],
+      "split": "holdout"
     },
     {
       "id": "q16",
@@ -140,7 +260,8 @@
       "question": "Redis 的缓存过期策略应该如何配置？",
       "reference_answer": "资料中未找到该信息。手册是 Java 开发规约，不涉及 Redis 配置。",
       "source_pages": [],
-      "gold_keywords": []
+      "gold_keywords": [],
+      "split": "tune"
     },
     {
       "id": "q17",
@@ -148,7 +269,8 @@
       "question": "Spring Boot 自动装配的实现原理是什么？",
       "reference_answer": "资料中未找到该信息。手册不涉及 Spring Boot 框架原理。",
       "source_pages": [],
-      "gold_keywords": []
+      "gold_keywords": [],
+      "split": "tune"
     },
     {
       "id": "q18",
@@ -156,207 +278,369 @@
       "question": "Kafka 消费积压应该怎么处理？",
       "reference_answer": "资料中未找到该信息。手册不涉及 Kafka 或消息队列的运维处理。",
       "source_pages": [],
-      "gold_keywords": []
+      "gold_keywords": [],
+      "split": "tune"
     },
     {
       "id": "q19",
       "type": "single",
       "question": "类名的命名应该使用什么风格？有哪些例外？",
       "reference_answer": "类名使用 UpperCamelCase 风格，必须遵从驼峰形式。例外是 DO / BO / DTO / VO / AO 这类领域模型缩写。",
-      "source_pages": [4],
-      "gold_keywords": ["UpperCamelCase", "驼峰"]
+      "source_pages": [
+        4
+      ],
+      "gold_keywords": [
+        "UpperCamelCase",
+        "驼峰"
+      ],
+      "split": "tune"
     },
     {
       "id": "q20",
       "type": "single",
       "question": "常量的命名规则是什么？",
       "reference_answer": "常量命名全部大写，单词间用下划线隔开，力求语义表达完整清楚，不要嫌名字长。",
-      "source_pages": [4],
-      "gold_keywords": ["全部大写", "下划线"]
+      "source_pages": [
+        4
+      ],
+      "gold_keywords": [
+        "全部大写",
+        "下划线"
+      ],
+      "split": "tune"
     },
     {
       "id": "q21",
       "type": "single",
       "question": "POJO 类中布尔类型的变量，命名时要不要加 is 前缀？为什么？",
       "reference_answer": "不要加 is。否则部分框架解析时会引起序列化错误，RPC 框架反向解析时以为属性名是去掉 is 的形式，导致属性获取不到并抛异常。",
-      "source_pages": [4],
-      "gold_keywords": ["布尔", "序列化"]
+      "source_pages": [
+        4
+      ],
+      "gold_keywords": [
+        "布尔",
+        "序列化"
+      ],
+      "split": "tune"
     },
     {
       "id": "q22",
       "type": "single",
       "question": "long 或 Long 初始赋值时，应该用大写的 L 还是小写的 l？",
       "reference_answer": "使用大写的 L，不能是小写的 l。小写 l 容易跟数字 1 混淆，造成误解。",
-      "source_pages": [6],
-      "gold_keywords": ["大写的L", "小写的l"]
+      "source_pages": [
+        6
+      ],
+      "gold_keywords": [
+        "大写的L",
+        "小写的l"
+      ],
+      "split": "tune"
     },
     {
       "id": "q23",
       "type": "single",
       "question": "代码缩进使用几个空格？可以使用 tab 吗？",
       "reference_answer": "采用 4 个空格缩进，禁止使用 tab 字符。",
-      "source_pages": [7],
-      "gold_keywords": ["4 个空格", "tab"]
+      "source_pages": [
+        7
+      ],
+      "gold_keywords": [
+        "4 个空格",
+        "tab"
+      ],
+      "split": "tune"
     },
     {
       "id": "q24",
       "type": "single",
       "question": "单行代码的字符数上限是多少？",
       "reference_answer": "单行字符数限制不超过 120 个，超出需要换行；换行时第二行相对第一行缩进 4 个空格。",
-      "source_pages": [8],
-      "gold_keywords": ["120"]
+      "source_pages": [
+        8
+      ],
+      "gold_keywords": [
+        "120"
+      ],
+      "split": "tune"
     },
     {
       "id": "q25",
       "type": "single",
       "question": "线程池可以用 Executors 创建吗？应该怎么创建？",
       "reference_answer": "不允许使用 Executors 创建，而应通过 ThreadPoolExecutor 的方式，这样能让开发者明确线程池的运行规则，规避资源耗尽的风险。",
-      "source_pages": [15],
-      "gold_keywords": ["Executors", "ThreadPoolExecutor"]
+      "source_pages": [
+        15
+      ],
+      "gold_keywords": [
+        "Executors",
+        "ThreadPoolExecutor"
+      ],
+      "split": "tune"
     },
     {
       "id": "q26",
       "type": "single",
       "question": "SimpleDateFormat 可以定义为 static 变量吗？",
       "reference_answer": "SimpleDateFormat 是线程不安全的类，一般不要定义为 static 变量；如果定义为 static，必须加锁，或者使用 DateUtils 工具类。",
-      "source_pages": [15],
-      "gold_keywords": ["SimpleDateFormat", "线程不安全", "static"]
+      "source_pages": [
+        15
+      ],
+      "gold_keywords": [
+        "SimpleDateFormat",
+        "线程不安全",
+        "static"
+      ],
+      "split": "tune"
     },
     {
       "id": "q27",
       "type": "single",
       "question": "对多个资源、数据库表或对象同时加锁时，需要注意什么？",
       "reference_answer": "需要保持一致的加锁顺序，否则可能会造成死锁。",
-      "source_pages": [16],
-      "gold_keywords": ["加锁顺序", "死锁"]
+      "source_pages": [
+        16
+      ],
+      "gold_keywords": [
+        "加锁顺序",
+        "死锁"
+      ],
+      "split": "tune"
     },
     {
       "id": "q28",
       "type": "single",
       "question": "if-else 嵌套的层数有什么限制？",
       "reference_answer": "如果非得使用 if()...else if()...else... 方式表达逻辑，为避免后续代码维护困难，请勿超过 3 层；超过时可用卫语句、策略模式、状态模式实现。",
-      "source_pages": [17],
-      "gold_keywords": ["3 层", "卫语句"]
+      "source_pages": [
+        17
+      ],
+      "gold_keywords": [
+        "3 层",
+        "卫语句"
+      ],
+      "split": "tune"
     },
     {
       "id": "q29",
       "type": "single",
       "question": "类、类属性、类方法的注释必须使用什么格式？",
       "reference_answer": "必须使用 Javadoc 规范，采用 /**内容*/ 格式，不得使用 // xxx 方式。",
-      "source_pages": [19],
-      "gold_keywords": ["Javadoc", "/*"]
+      "source_pages": [
+        19
+      ],
+      "gold_keywords": [
+        "Javadoc",
+        "/*"
+      ],
+      "split": "holdout"
     },
     {
       "id": "q30",
       "type": "single",
       "question": "应用中可以依赖具体日志实现（如 Logback）的 API 吗？",
       "reference_answer": "不可以。应用中不可直接使用日志系统（Log4j、Logback）中的 API，而应依赖 SLF4J 的 API，使用门面模式的日志框架有利于维护和统一日志处理方式。",
-      "source_pages": [22],
-      "gold_keywords": ["SLF4J", "门面"]
+      "source_pages": [
+        22
+      ],
+      "gold_keywords": [
+        "SLF4J",
+        "门面"
+      ],
+      "split": "holdout"
     },
     {
       "id": "q31",
       "type": "single",
       "question": "日志文件至少要保存多少天？为什么？",
       "reference_answer": "日志文件推荐至少保存 15 天，因为有些异常具备以「周」为频次发生的特点。",
-      "source_pages": [22],
-      "gold_keywords": ["15 天"]
+      "source_pages": [
+        22
+      ],
+      "gold_keywords": [
+        "15 天"
+      ],
+      "split": "holdout"
     },
     {
       "id": "q32",
       "type": "single",
       "question": "单元测试的 AIR 原则指什么？",
       "reference_answer": "AIR 指 Automatic（自动化）、Independent（独立性）、Repeatable（可重复执行）。",
-      "source_pages": [24],
-      "gold_keywords": ["AIR", "Automatic", "Independent", "Repeatable"]
+      "source_pages": [
+        24
+      ],
+      "gold_keywords": [
+        "AIR",
+        "Automatic",
+        "Independent",
+        "Repeatable"
+      ],
+      "split": "tune"
     },
     {
       "id": "q33",
       "type": "single",
       "question": "单元测试代码必须写在哪个目录？",
       "reference_answer": "必须写在 src/test/java 目录，不允许写在业务代码目录下。",
-      "source_pages": [24],
-      "gold_keywords": ["src/test/java"]
+      "source_pages": [
+        24
+      ],
+      "gold_keywords": [
+        "src/test/java"
+      ],
+      "split": "tune"
     },
     {
       "id": "q34",
       "type": "single",
       "question": "用户手机号码在页面上可以直接展示吗？",
       "reference_answer": "不行。用户敏感数据禁止直接展示，必须对展示数据进行脱敏，例如手机号隐藏中间 4 位显示成 158****9119。",
-      "source_pages": [26],
-      "gold_keywords": ["脱敏", "手机"]
+      "source_pages": [
+        26
+      ],
+      "gold_keywords": [
+        "脱敏",
+        "手机"
+      ],
+      "split": "holdout"
     },
     {
       "id": "q35",
       "type": "multi",
       "question": "Service 和 DAO 层的方法命名，获取单个对象、获取多个对象、获取统计值分别用什么前缀？",
       "reference_answer": "获取单个对象用 get 做前缀；获取多个对象用 list 做前缀；获取统计值用 count 做前缀；插入用 save/insert；删除用 remove/delete；修改用 update。",
-      "source_pages": [6],
-      "gold_keywords": ["get", "list", "count"]
+      "source_pages": [
+        6
+      ],
+      "gold_keywords": [
+        "get",
+        "list",
+        "count"
+      ],
+      "split": "holdout"
     },
     {
       "id": "q36",
       "type": "multi",
       "question": "非空代码块的大括号使用有哪些强制要求？",
       "reference_answer": "左大括号前不换行；左大括号后换行；右大括号前换行；右大括号后还有 else 等代码则不换行，表示终止的右大括号后必须换行。空的代码块直接写成 {} 即可。",
-      "source_pages": [7],
-      "gold_keywords": ["左大括号", "右大括号"]
+      "source_pages": [
+        7
+      ],
+      "gold_keywords": [
+        "左大括号",
+        "右大括号"
+      ],
+      "split": "tune"
     },
     {
       "id": "q37",
       "type": "multi",
       "question": "关于线程和线程池，手册有哪些强制要求？",
       "reference_answer": "1）创建线程或线程池时指定有意义的线程名称，方便出错时回溯；2）线程资源必须通过线程池提供，不允许在应用中自行显式创建线程；3）线程池不允许使用 Executors 创建，而应通过 ThreadPoolExecutor。",
-      "source_pages": [15],
-      "gold_keywords": ["线程名称", "线程池", "Executors"]
+      "source_pages": [
+        15
+      ],
+      "gold_keywords": [
+        "线程名称",
+        "线程池",
+        "Executors"
+      ],
+      "split": "tune"
     },
     {
       "id": "q38",
       "type": "multi",
       "question": "switch 块内的 case 和 default 有什么强制要求？",
       "reference_answer": "每个 case 要么通过 break/return 终止，要么注释说明程序将继续执行到哪一个 case 为止；switch 块内必须包含一个 default 语句并放在最后，即使它什么代码也没有。",
-      "source_pages": [17],
-      "gold_keywords": ["case", "default"]
+      "source_pages": [
+        17
+      ],
+      "gold_keywords": [
+        "case",
+        "default"
+      ],
+      "split": "tune"
     },
     {
       "id": "q39",
       "type": "multi",
       "question": "哪些内容必须使用 Javadoc 注释？",
       "reference_answer": "类、类属性、类方法必须使用 Javadoc；所有抽象方法（包括接口中的方法）必须用 Javadoc 注释，除返回值、参数、异常说明外还必须指出方法做什么事；所有枚举类型字段必须要有注释。",
-      "source_pages": [19],
-      "gold_keywords": ["Javadoc", "抽象方法", "枚举"]
+      "source_pages": [
+        19
+      ],
+      "gold_keywords": [
+        "Javadoc",
+        "抽象方法",
+        "枚举"
+      ],
+      "split": "holdout"
     },
     {
       "id": "q40",
       "type": "multi",
       "question": "容易产生 NPE 的场景有哪些？",
       "reference_answer": "1）返回类型为基本数据类型而 return 包装类型对象时的自动拆箱；2）数据库查询结果可能为 null；3）集合元素即使 isNotEmpty 取出的元素也可能为 null；4）远程调用返回对象需判空；5）Session 中获取的数据；6）级联调用 obj.getA().getB().getC()。",
-      "source_pages": [21, 22],
-      "gold_keywords": ["NPE", "自动拆箱", "级联"]
+      "source_pages": [
+        21,
+        22
+      ],
+      "gold_keywords": [
+        "NPE",
+        "自动拆箱",
+        "级联"
+      ],
+      "split": "tune"
     },
     {
       "id": "q41",
       "type": "multi",
       "question": "生产环境的日志级别和输出方式有什么要求？",
       "reference_answer": "生产环境禁止输出 debug 日志，有选择地输出 info 日志；trace/debug/info 级别必须使用条件输出或占位符方式；error 级别只记录系统逻辑出错、异常等重要的错误信息。",
-      "source_pages": [23],
-      "gold_keywords": ["debug", "info", "error"]
+      "source_pages": [
+        23
+      ],
+      "gold_keywords": [
+        "debug",
+        "info",
+        "error"
+      ],
+      "split": "holdout"
     },
     {
       "id": "q42",
       "type": "multi",
       "question": "单元测试的 BCDE 原则分别指什么？",
       "reference_answer": "B 是 Border（边界值测试，包括循环边界、特殊取值、特殊时间点等）；C 是 Correct（正确的输入并得到预期结果）；D 是 Design（与设计文档结合）；E 是 Error（强制错误信息输入并得到预期结果）。",
-      "source_pages": [25],
-      "gold_keywords": ["Border", "Correct", "Design", "Error"]
+      "source_pages": [
+        25
+      ],
+      "gold_keywords": [
+        "Border",
+        "Correct",
+        "Design",
+        "Error"
+      ],
+      "split": "tune"
     },
     {
       "id": "q43",
       "type": "multi",
       "question": "MySQL 索引规约有哪些强制要求？",
       "reference_answer": "1）业务上具有唯一特性的字段，即使是多字段组合，也必须建成唯一索引；2）超过三个表禁止 join；3）varchar 字段上建索引必须指定索引长度；4）页面搜索严禁左模糊或全模糊。",
-      "source_pages": [28, 29],
-      "gold_keywords": ["唯一索引", "join", "索引长度", "左模糊"]
+      "source_pages": [
+        28,
+        29
+      ],
+      "gold_keywords": [
+        "唯一索引",
+        "join",
+        "索引长度",
+        "左模糊"
+      ],
+      "split": "tune"
     },
     {
       "id": "q44",
@@ -364,7 +648,8 @@
       "question": "Docker 镜像分层（layer）的实现原理是什么？",
       "reference_answer": "资料中未找到该信息。手册是 Java 开发规约，不涉及容器或镜像技术。",
       "source_pages": [],
-      "gold_keywords": []
+      "gold_keywords": [],
+      "split": "tune"
     },
     {
       "id": "q45",
@@ -372,7 +657,8 @@
       "question": "Kubernetes 的 Pod 调度策略应该如何配置？",
       "reference_answer": "资料中未找到该信息。手册不涉及 Kubernetes 或容器编排。",
       "source_pages": [],
-      "gold_keywords": []
+      "gold_keywords": [],
+      "split": "tune"
     },
     {
       "id": "q46",
@@ -380,7 +666,8 @@
       "question": "Vue3 的响应式原理是如何实现的？",
       "reference_answer": "资料中未找到该信息。手册不涉及前端框架。",
       "source_pages": [],
-      "gold_keywords": []
+      "gold_keywords": [],
+      "split": "holdout"
     },
     {
       "id": "q47",
@@ -388,7 +675,8 @@
       "question": "机器学习模型过拟合应该怎么处理？",
       "reference_answer": "资料中未找到该信息。手册不涉及机器学习。",
       "source_pages": [],
-      "gold_keywords": []
+      "gold_keywords": [],
+      "split": "tune"
     },
     {
       "id": "q48",
@@ -396,7 +684,8 @@
       "question": "MySQL 主从复制的延迟应该如何排查？",
       "reference_answer": "资料中未找到该信息。手册只涉及建表、索引、SQL 与 ORM 规约，不涉及主从复制与运维排查。",
       "source_pages": [],
-      "gold_keywords": []
+      "gold_keywords": [],
+      "split": "tune"
     },
     {
       "id": "q49",
@@ -404,7 +693,8 @@
       "question": "Redis 集群的分片方案应该怎么设计？",
       "reference_answer": "资料中未找到该信息。手册不涉及 Redis 或分布式缓存分片。",
       "source_pages": [],
-      "gold_keywords": []
+      "gold_keywords": [],
+      "split": "tune"
     },
     {
       "id": "q50",
@@ -412,7 +702,8 @@
       "question": "HTTPS 的 TLS 握手过程是怎样的？",
       "reference_answer": "资料中未找到该信息。手册不涉及网络协议或加密握手流程。",
       "source_pages": [],
-      "gold_keywords": []
+      "gold_keywords": [],
+      "split": "holdout"
     }
   ]
 }
