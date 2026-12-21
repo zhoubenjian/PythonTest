@@ -1,6 +1,6 @@
 {
   "meta": {
-    "created": "2026-12-09T16:54:46",
+    "created": "2026-12-21T17:15:14",
     "env": {
       "python": "3.11.17",
       "answers_source": "answer.py (TF-IDF top_k 检索 + DeepSeek 生成)"
@@ -12,10 +12,10 @@
     "answerable_count": 39,
     "unanswerable_count": 11,
     "refusal_rate": 1.0,
-    "false_refusal_rate": 0.0256,
-    "citation_gold_rate": 0.9487,
-    "avg_latency_ms": 807.0,
-    "max_latency_ms": 1670
+    "false_refusal_rate": 0.0,
+    "citation_gold_rate": 0.9744,
+    "avg_latency_ms": 653.4,
+    "max_latency_ms": 1571
   },
   "details": [
     {
@@ -25,14 +25,14 @@
       "expected_pages": [
         12
       ],
-      "answer": "重写了 equals 之后还必须重写 hashCode。[1]\n\n依据：资料中规定“只要重写equals，就必须重写hashCode。”[1]",
+      "answer": "重写了 equals 之后，必须重写 hashCode [1]。",
       "citations": [
         12
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 988,
+      "latency_ms": 426,
       "cited_gold": true
     },
     {
@@ -42,14 +42,14 @@
       "expected_pages": [
         12
       ],
-      "answer": "不可以。ArrayList 的 subList 结果不可强转成 ArrayList，否则会抛出 ClassCastException 异常，即 java.util.RandomAccessSubList cannot be cast to java.util.ArrayList [1]。这是因为 subList 返回的是 ArrayList 的内部类 SubList，并不是 ArrayList，而是 ArrayList 的一个视图，对于 SubList 子列表的所有操作最终会反映到原列表上 [1]。",
+      "answer": "不能。ArrayList 的 subList 结果不可强转成 ArrayList，否则会抛出 ClassCastException 异常，即 java.util.RandomAccessSubList cannot be cast to java.util.ArrayList [1]。原因是 subList 返回的是 ArrayList 的内部类 SubList，并不是 ArrayList，而是 ArrayList 的一个视图，对 SubList 子列表的所有操作最终会反映到原列表上 [1]。",
       "citations": [
         12
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 931,
+      "latency_ms": 461,
       "cited_gold": true
     },
     {
@@ -59,14 +59,14 @@
       "expected_pages": [
         21
       ],
-      "answer": "不允许。手册明确规定【强制】异常不要用来做流程控制、条件控制，因为异常的处理效率比条件分支低 [1]。",
+      "answer": "不允许。手册规定「异常不要用来做流程控制，条件控制，因为异常的处理效率比条件分支低」，该条目为【强制】[1]。",
       "citations": [
         21
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 555,
+      "latency_ms": 401,
       "cited_gold": true
     },
     {
@@ -76,14 +76,14 @@
       "expected_pages": [
         21
       ],
-      "answer": "不可以。不能在 finally 块中使用 return，因为 finally 块中的 return 返回后方法会结束执行，不会再执行 try 块中的 return 语句 [1]。",
+      "answer": "不可以。不能在 finally 块中使用 return，因为 finally 块中的 return 返回后方法结束执行，不会再执行 try 块中的 return 语句 [1]。",
       "citations": [
         21
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 569,
+      "latency_ms": 370,
       "cited_gold": true
     },
     {
@@ -93,14 +93,14 @@
       "expected_pages": [
         27
       ],
-      "answer": "不可以。表名不使用复数名词。表名应该仅仅表示表里面的实体内容，不应该表示实体数量，对应于DO类名也是单数形式，符合表达习惯。[1]",
+      "answer": "不可以。表名不使用复数名词[1]。",
       "citations": [
         27
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 986,
+      "latency_ms": 328,
       "cited_gold": true
     },
     {
@@ -110,14 +110,14 @@
       "expected_pages": [
         27
       ],
-      "answer": "表达「是否」概念的数据库字段必须使用 is_xxx 的方式命名，数据类型是 unsigned tinyint（1 表示是，0 表示否）[1]。例如表达逻辑删除的字段名应命名为 is_deleted，1 表示删除，0 表示未删除[1]。",
+      "answer": "表达「是否」概念的字段必须使用 `is_xxx` 的方式命名，数据类型是 `unsigned tinyint`（1 表示是，0 表示否）[1]。例如，表达逻辑删除的字段名是 `is_deleted`，1 表示删除，0 表示未删除 [1]。",
       "citations": [
         27
       ],
       "refused": false,
       "invalid": [],
-      "top1_score": 0.0325,
-      "latency_ms": 730,
+      "top1_score": 0.0328,
+      "latency_ms": 528,
       "cited_gold": true
     },
     {
@@ -127,14 +127,14 @@
       "expected_pages": [
         27
       ],
-      "answer": "存储小数应该使用 decimal 类型，禁止使用 float 和 double [1]。不能使用 float 和 double 的原因是：它们在存储时存在精度损失的问题，很可能在值的比较时得到不正确的结果 [1]。",
+      "answer": "存储小数应使用 decimal 类型，禁止使用 float 和 double [1]。原因是 float 和 double 在存储时存在精度损失的问题，很可能在值的比较时得到不正确的结果 [1]。",
       "citations": [
         27
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 862,
+      "latency_ms": 535,
       "cited_gold": true
     },
     {
@@ -144,14 +144,14 @@
       "expected_pages": [
         27
       ],
-      "answer": "主键索引名为 pk_字段名 [3]；唯一索引名为 uk_字段名 [3]；普通索引名为 idx_字段名 [3]。",
+      "answer": "主键索引名为 pk_字段名；唯一索引名为 uk_字段名；普通索引名则为 idx_字段名 [3]。其中 pk_ 即 primary key；uk_ 即 unique key；idx_ 即 index 的简称 [3]。",
       "citations": [
         27
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 962,
+      "latency_ms": 577,
       "cited_gold": true
     },
     {
@@ -161,14 +161,14 @@
       "expected_pages": [
         12
       ],
-      "answer": "如果类成员方法只供类内部调用，访问修饰符必须是 private。[1]",
+      "answer": "类成员方法只供类内部调用，必须是 private [1]。",
       "citations": [
         12
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 422,
+      "latency_ms": 372,
       "cited_gold": true
     },
     {
@@ -178,7 +178,7 @@
       "expected_pages": [
         21
       ],
-      "answer": "关于 try-catch 的写法，手册中的强制要求包括：\n\n1. **RuntimeException 应通过预先检查规避，不应通过 catch 处理**，如 IndexOutOfBoundsException、NullPointerException 等（无法通过预检查的异常除外）[1]。\n\n2. **异常不要用来做流程控制、条件控制**，因为异常处理效率比条件分支低 [1]。\n\n3. **不要对大段代码进行 try-catch**，catch 时请分清稳定代码和非稳定代码；对非稳定代码的 catch 尽可能区分异常类型，再做对应处理 [1]。\n\n4. **捕获异常是为了处理它，不要捕获了却什么都不处理而抛弃**；如果不想处理，请将该异常抛给调用者；最外层的业务使用者必须处理异常，将其转化为用户可以理解的内容 [1][2]。\n\n5. **try 块放在事务代码中时，catch 异常后如需回滚事务，一定要注意手动回滚事务** [2]。\n\n6. **finally 块必须对资源对象、流对象进行关闭，有异常也要做 try-catch**（JDK7 及以上可使用 try-with-resources）[2]。\n\n7. **不能在 finally 块中使用 return**，finally 块中的 return 返回后方法结束执行，不会再执行 try 块中的 return 语句 [2]。\n\n8. **捕获异常与抛异常必须完全匹配，或者捕获异常是抛异常的父类** [2]。",
+      "answer": "关于 try-catch 写法，手册中的强制要求如下：\n\n1. 可通过预先检查规避的 RuntimeException（如 IndexOutOfBoundsException、NullPointerException）不应通过 catch 来处理 [1]。\n\n2. 异常不要用来做流程控制、条件控制，因为异常处理效率比条件分支低 [1]。\n\n3. 不应对大段代码进行 try-catch，catch 时请分清稳定代码和非稳定代码，对非稳定代码的 catch 尽可能区分异常类型再做对应处理 [1]。\n\n4. 捕获异常是为了处理它，不要捕获后什么都不处理而抛弃；如果不想处理，请将该异常抛给调用者 [1]。\n\n5. 若 try 块位于事务代码中，catch 异常后如需回滚事务，必须注意手动回滚事务 [2]。\n\n6. finally 块必须对资源对象、流对象进行关闭，有异常也要做 try-catch（JDK7 及以上可用 try-with-resources）[2]。\n\n7. 不能在 finally 块中使用 return，因为 finally 中的 return 返回后方法结束执行，不会再执行 try 块中的 return 语句 [2]。\n\n8. 捕获异常与抛异常必须完全匹配，或者捕获异常是抛异常的父类 [2]。\n\n资料中未找到针对 try-catch 写法的其他强制要求。",
       "citations": [
         21,
         21
@@ -186,7 +186,7 @@
       "refused": false,
       "invalid": [],
       "top1_score": 0.0325,
-      "latency_ms": 1520,
+      "latency_ms": 1229,
       "cited_gold": true
     },
     {
@@ -196,16 +196,17 @@
       "expected_pages": [
         27
       ],
-      "answer": "MySQL 建表时对表名和字段名的强制命名要求包括：\n\n1. 表达是与否概念的字段，必须使用 is_xxx 的方式命名，数据类型是 unsigned tinyint（1 表示是，0 表示否）[1]。\n2. 表名、字段名必须使用小写字母或数字，禁止出现数字开头，禁止两个下划线中间只出现数字；数据库名、表名、字段名都不允许出现任何大写字母 [1]。\n3. 表名不使用复数名词 [1]。\n4. 禁用保留字，如 desc、range、match、delayed 等，请参考 MySQL 官方保留字 [2]。\n5. 索引命名强制要求：主键索引名为 pk_字段名；唯一索引名为 uk_字段名；普通索引名则为 idx_字段名 [2]。\n6. 表必备三字段：id, gmt_create, gmt_modified；其中 id 必为主键，类型为 unsigned bigint、单表时自增、步长为1；gmt_create, gmt_modified 的类型均为 date_time 类型 [4]。",
+      "answer": "根据资料，MySQL 建表时对表名和字段名的强制要求如下：\n\n1. **表达是与否概念的字段**必须使用 `is_xxx` 的方式命名，数据类型是 `unsigned tinyint`（1 表示是，0 表示否）[1]。\n2. **表名、字段名必须使用小写字母或数字**，禁止出现数字开头，禁止两个下划线中间只出现数字 [1]。说明中指出，数据库名、表名、字段名都不允许出现任何大写字母 [1]。\n3. **表名不使用复数名词**，表名应仅表示表里面的实体内容，不表示实体数量，对应于 DO 类名也是单数形式 [1][2]。\n4. **禁用保留字**，如 `desc`、`range`、`match`、`delayed` 等，请参考 MySQL 官方保留字 [2]。\n5. **主键索引名为 `pk_字段名`；唯一索引名为 `uk_字段名`；普通索引名则为 `idx_字段名`** [2]。\n\n此外，资料中列为【推荐】而非强制的是：表的命名最好加上“业务名称_表的作用”（如 `alipay_task`、`force_project`、`trade_config`）[5]，库名与应用名称尽量一致 [3]。",
       "citations": [
         27,
         27,
-        27
+        27,
+        28
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 1581,
+      "latency_ms": 1164,
       "cited_gold": true
     },
     {
@@ -215,14 +216,14 @@
       "expected_pages": [
         12
       ],
-      "answer": "资料中列出了以下必须重写 hashCode 和 equals 的情况：\n\n1. 只要重写 equals，就必须重写 hashCode。[1]\n2. 因为 Set 存储的是不重复的对象，依据 hashCode 和 equals 进行判断，所以 Set 存储的对象必须重写这两个方法。[1]\n3. 如果自定义对象作为 Map 的键，那么必须重写 hashCode 和 equals。[1]",
+      "answer": "根据资料，必须重写 hashCode 和 equals 的情况有：\n\n1. 只要重写 equals，就必须重写 hashCode [1]。\n2. Set 存储的对象必须重写 hashCode 和 equals，因为 Set 依据 hashCode 和 equals 判断对象是否不重复 [1]。\n3. 自定义对象作为 Map 的键时，必须重写 hashCode 和 equals [1]。",
       "citations": [
         12
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 535,
+      "latency_ms": 539,
       "cited_gold": true
     },
     {
@@ -232,14 +233,14 @@
       "expected_pages": [
         33
       ],
-      "answer": "Manager 层是通用业务处理层，主要职责包括：1）对第三方平台封装的层，预处理返回结果及转化异常信息；2）对 Service 层通用能力的下沉，如缓存方案、中间件通用处理；3）与 DAO 层交互，对多个 DAO 的组合复用。[2]",
+      "answer": "根据资料，Manager 层是通用业务处理层，主要职责有三项 [2]：\n\n1. 对第三方平台封装的层，预处理返回结果及转化异常信息 [2]；\n2. 对 Service 层通用能力的下沉，如缓存方案、中间件通用处理 [2]；\n3. 与 DAO 层交互，对多个 DAO 的组合复用 [2]。",
       "citations": [
         33
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0325,
-      "latency_ms": 1149,
+      "latency_ms": 664,
       "cited_gold": true
     },
     {
@@ -249,14 +250,14 @@
       "expected_pages": [
         33
       ],
-      "answer": "根据资料，DAO 层产生的异常无法用细粒度异常catch，应使用catch(Exception e)方式并throw new DAOException(e)，不需要打印日志，因为日志在Manager/Service层一定需要捕获并打到日志文件中去，如果同台服务器再打日志，会浪费性能和存储[1]。Service层出现异常时，必须记录出错日志到磁盘，尽可能带上参数信息，相当于保护案发现场[1]。",
+      "answer": "依据资料，DAO 层和 Service 层的异常与日志处理区别如下：\n\n1. **DAO 层**：产生的异常类型很多，无法用细粒度的异常进行 catch，使用 `catch(Exception e)` 方式并 `throw new DAOException(e)`；**不需要打印日志**，因为日志在 Manager/Service 层一定会被捕获并打到日志文件中去，如果同台服务器再打日志，会浪费性能和存储 [1]。\n\n2. **Service 层**：出现异常时，**必须记录出错日志到磁盘**，尽可能带上参数信息，相当于保护案发现场 [1]。\n\n3. **Manager 层的补充**：如果 Manager 层与 Service 同机部署，日志方式与 DAO 层处理一致（即不打印日志）；如果是单独部署，则采用与 Service 一致的处理方式（即记录日志到磁盘）[1]。",
       "citations": [
         33
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 808,
+      "latency_ms": 1571,
       "cited_gold": true
     },
     {
@@ -268,8 +269,8 @@
       "citations": [],
       "refused": true,
       "invalid": [],
-      "top1_score": 0.0325,
-      "latency_ms": 622,
+      "top1_score": 0.0323,
+      "latency_ms": 638,
       "cited_gold": null
     },
     {
@@ -281,8 +282,8 @@
       "citations": [],
       "refused": true,
       "invalid": [],
-      "top1_score": 0.0313,
-      "latency_ms": 511,
+      "top1_score": 0.0309,
+      "latency_ms": 722,
       "cited_gold": null
     },
     {
@@ -294,8 +295,8 @@
       "citations": [],
       "refused": true,
       "invalid": [],
-      "top1_score": 0.0296,
-      "latency_ms": 676,
+      "top1_score": 0.0308,
+      "latency_ms": 1019,
       "cited_gold": null
     },
     {
@@ -303,12 +304,12 @@
       "type": "unanswerable",
       "question": "Kafka 消费积压应该怎么处理？",
       "expected_pages": [],
-      "answer": "资料中未找到。给定的资料内容涉及异常日志处理规约、分层异常处理规约、分层领域模型规约以及服务器 TCP time_wait 超时时间设置等，未包含 Kafka 消费积压的处理方法。",
+      "answer": "资料中未找到关于 Kafka 消费积压处理的内容。",
       "citations": [],
       "refused": true,
       "invalid": [],
       "top1_score": 0.0325,
-      "latency_ms": 509,
+      "latency_ms": 423,
       "cited_gold": null
     },
     {
@@ -318,14 +319,14 @@
       "expected_pages": [
         4
       ],
-      "answer": "根据资料，类名应使用 UpperCamelCase 风格，必须遵从驼峰形式 [3]。例外情形包括：DO / BO / DTO / VO / AO [3]。",
+      "answer": "类名使用 UpperCamelCase 风格，必须遵从驼峰形式 [4]。例外情形：DO / BO / DTO / VO / AO [4]。",
       "citations": [
         4
       ],
       "refused": false,
       "invalid": [],
-      "top1_score": 0.0323,
-      "latency_ms": 479,
+      "top1_score": 0.032,
+      "latency_ms": 493,
       "cited_gold": true
     },
     {
@@ -335,14 +336,14 @@
       "expected_pages": [
         4
       ],
-      "answer": "资料中仅提到“不允许任何魔法值（即未经定义的常量）直接出现在代码中”[1]，未找到关于常量命名规则的具体说明。",
+      "answer": "资料中只提到常量定义的一条规则：“不允许任何魔法值（即未经定义的常量）直接出现在代码中”[1]。关于常量命名规则本身，资料中未找到。",
       "citations": [
         6
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.032,
-      "latency_ms": 901,
+      "latency_ms": 464,
       "cited_gold": false
     },
     {
@@ -352,14 +353,15 @@
       "expected_pages": [
         4
       ],
-      "answer": "POJO 类中布尔类型的变量都不要加 is 前缀 [1]。原因是否则部分框架解析会引起序列化错误 [1]。",
+      "answer": "POJO 类中布尔类型的变量不要加 is 前缀 [1]。原因是部分框架解析会引起序列化错误 [1]；另外 POJO 类的布尔属性不能加 is，而数据库字段必须加 is_，需要在 resultMap 中进行字段与属性之间的映射 [3]。",
       "citations": [
-        4
+        4,
+        31
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 406,
+      "latency_ms": 512,
       "cited_gold": true
     },
     {
@@ -369,14 +371,14 @@
       "expected_pages": [
         6
       ],
-      "answer": "long 或 Long 初始赋值时，应该用大写的 L，不能是小写的 l。小写容易跟数字 1 混淆，造成误解 [1]。",
+      "answer": "根据资料，long 或 Long 初始赋值时应使用大写的 L，不能使用小写的 l，因为小写容易跟数字 1 混淆、造成误解 [1]。",
       "citations": [
         6
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 744,
+      "latency_ms": 604,
       "cited_gold": true
     },
     {
@@ -386,14 +388,14 @@
       "expected_pages": [
         7
       ],
-      "answer": "代码缩进采用 4 个空格，禁止使用 tab 字符 [1]。",
+      "answer": "代码缩进采用 4 个空格 [1]，禁止使用 tab 字符 [1]。",
       "citations": [
         7
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 935,
+      "latency_ms": 493,
       "cited_gold": true
     },
     {
@@ -403,13 +405,15 @@
       "expected_pages": [
         8
       ],
-      "answer": "资料中未找到。",
-      "citations": [],
-      "refused": true,
+      "answer": "单行字符数限制不超过 120 个，超出需要换行 [4]。",
+      "citations": [
+        8
+      ],
+      "refused": false,
       "invalid": [],
-      "top1_score": 0.0311,
-      "latency_ms": 461,
-      "cited_gold": false
+      "top1_score": 0.0323,
+      "latency_ms": 450,
+      "cited_gold": true
     },
     {
       "id": "q25",
@@ -418,14 +422,14 @@
       "expected_pages": [
         15
       ],
-      "answer": "线程池不允许使用 Executors 创建，而应通过 ThreadPoolExecutor 的方式创建，这样能让编写者更明确线程池的运行规则，规避资源耗尽的风险 [1]。\n\nExecutors 返回的线程池对象存在以下弊端：FixedThreadPool 和 SingleThreadPool 允许的请求队列长度为 Integer.MAX_VALUE，可能会堆积大量请求从而导致 OOM；CachedThreadPool 和 ScheduledThreadPool 允许的创建线程数量为 Integer.MAX_VALUE，可能会创建大量线程从而导致 OOM [1]。",
+      "answer": "线程池不允许使用 Executors 去创建 [1]。\n\n应该通过 ThreadPoolExecutor 的方式创建，这样的处理方式让写的同学更加明确线程池的运行规则，规避资源耗尽的风险 [1]。\n\n说明：Executors 返回的线程池对象的弊端如下：1）FixedThreadPool 和 SingleThreadPool 允许的请求队列长度为 Integer.MAX_VALUE，可能会堆积大量的请求，从而导致 OOM；2）CachedThreadPool 和 ScheduledThreadPool 允许的创建线程数量为 Integer.MAX_VALUE，可能会创建大量的线程，从而导致 OOM [1]。",
       "citations": [
         15
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 1358,
+      "latency_ms": 723,
       "cited_gold": true
     },
     {
@@ -435,15 +439,15 @@
       "expected_pages": [
         15
       ],
-      "answer": "SimpleDateFormat 是线程不安全的类，一般不要定义为 static 变量；如果定义为 static，必须加锁，或者使用 DateUtils 工具类 [1][2]。",
+      "answer": "SimpleDateFormat 是线程不安全的类，一般不要定义为 static 变量 [1]。如果定义为 static，必须加锁，或者使用 DateUtils 工具类 [1]。资料中还推荐了 ThreadLocal 的写法，以及 JDK8 应用中使用 DateTimeFormatter 代替 SimpleDateFormat [2]。",
       "citations": [
         15,
         15
       ],
       "refused": false,
       "invalid": [],
-      "top1_score": 0.0328,
-      "latency_ms": 623,
+      "top1_score": 0.0325,
+      "latency_ms": 615,
       "cited_gold": true
     },
     {
@@ -453,14 +457,14 @@
       "expected_pages": [
         16
       ],
-      "answer": "对多个资源、数据库表或对象同时加锁时，需要保持一致的加锁顺序，否则可能会造成死锁。例如线程一需要按 A、B、C 依次全部加锁后才能更新，那么线程二的加锁顺序也必须是 A、B、C，否则可能出现死锁。[1]",
+      "answer": "对多个资源、数据库表或对象同时加锁时，需要保持一致的加锁顺序，否则可能会造成死锁 [1]。例如，线程一需要对表A、B、C依次全部加锁后才可以进行更新操作，那么线程二的加锁顺序也必须是A、B、C，否则可能出现死锁 [1]。",
       "citations": [
         16
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 789,
+      "latency_ms": 588,
       "cited_gold": true
     },
     {
@@ -470,15 +474,15 @@
       "expected_pages": [
         17
       ],
-      "answer": "根据资料，如果非得使用 if()...else if()...else... 方式表达逻辑，为避免后续代码维护困难，请勿超过 3 层 [1][2]。",
+      "answer": "如果非得使用 if()...else if()...else... 方式表达逻辑，【强制】避免后续代码维护困难，请勿超过 3 层 [1]。超过 3 层的 if-else 逻辑判断代码可以使用卫语句、策略模式、状态模式等来实现 [2]。",
       "citations": [
         17,
         17
       ],
       "refused": false,
       "invalid": [],
-      "top1_score": 0.0325,
-      "latency_ms": 793,
+      "top1_score": 0.0328,
+      "latency_ms": 553,
       "cited_gold": true
     },
     {
@@ -488,14 +492,14 @@
       "expected_pages": [
         19
       ],
-      "answer": "类、类属性、类方法的注释必须使用Javadoc规范，使用/**内容*/格式，不得使用// xxx方式 [1]。",
+      "answer": "类、类属性、类方法的注释必须使用 Javadoc 规范，即 `/**内容*/` 格式，不得使用 `// xxx` 方式 [1]。",
       "citations": [
         19
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 730,
+      "latency_ms": 475,
       "cited_gold": true
     },
     {
@@ -505,7 +509,7 @@
       "expected_pages": [
         22
       ],
-      "answer": "不可以。应用中不可直接使用日志系统（Log4j、Logback）中的 API，而应依赖使用日志框架 SLF4J 中的 API，使用门面模式的日志框架 [1][2]。",
+      "answer": "不可以。资料明确规定：应用中不可直接使用日志系统（Log4j、Logback）中的API，而应依赖使用日志框架SLF4J中的API，使用门面模式的日志框架，有利于维护和各个类的日志处理方式统一 [1][2]。",
       "citations": [
         22,
         22
@@ -513,7 +517,7 @@
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 652,
+      "latency_ms": 425,
       "cited_gold": true
     },
     {
@@ -523,14 +527,14 @@
       "expected_pages": [
         22
       ],
-      "answer": "日志文件推荐至少保存15天，因为有些异常具备以“周”为频次发生的特点。[1]",
+      "answer": "日志文件推荐至少保存 15 天，因为有些异常具备以“周”为频次发生的特点。[1]",
       "citations": [
         22
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 577,
+      "latency_ms": 416,
       "cited_gold": true
     },
     {
@@ -540,14 +544,14 @@
       "expected_pages": [
         24
       ],
-      "answer": "单元测试的 AIR 原则指：A：Automatic（自动化）；I：Independent（独立性）；R：Repeatable（可重复）[1]。好的单元测试宏观上具有自动化、独立性、可重复执行的特点[1]。",
+      "answer": "单元测试的 AIR 原则指：A：Automatic（自动化）、I：Independent（独立性）、R：Repeatable（可重复），好的单元测试从宏观上具有自动化、独立性、可重复执行的特点 [1]。",
       "citations": [
         24
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 1148,
+      "latency_ms": 892,
       "cited_gold": true
     },
     {
@@ -557,14 +561,14 @@
       "expected_pages": [
         24
       ],
-      "answer": "单元测试代码必须写在 src/test/java 目录，不允许写在业务代码目录下 [2]。",
+      "answer": "单元测试代码必须写在 `src/test/java` 目录，不允许写在业务代码目录下 [2]。",
       "citations": [
         24
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0325,
-      "latency_ms": 487,
+      "latency_ms": 544,
       "cited_gold": true
     },
     {
@@ -574,14 +578,14 @@
       "expected_pages": [
         26
       ],
-      "answer": "不可以。用户敏感数据禁止直接展示，必须对展示数据进行脱敏；例如查看个人手机号码会显示成 158****9119，隐藏中间 4 位，防止隐私泄露。[1]",
+      "answer": "不可以直接展示。用户敏感数据禁止直接展示，必须对展示数据进行脱敏，例如查看个人手机号码会显示成 158****9119，隐藏中间 4 位，防止隐私泄露 [1]。",
       "citations": [
         26
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 629,
+      "latency_ms": 503,
       "cited_gold": true
     },
     {
@@ -591,14 +595,14 @@
       "expected_pages": [
         6
       ],
-      "answer": "Service 和 DAO 层的方法命名规约如下：\n\n- 获取单个对象的方法用 get 做前缀 [1]。\n- 获取多个对象的方法用 list 做前缀 [1]。\n- 获取统计值的方法用 count 做前缀 [1]。",
+      "answer": "根据资料，Service/DAO 层方法命名规约如下：\n\n- 获取单个对象的方法用 get 做前缀 [1]\n- 获取多个对象的方法用 list 做前缀 [1]\n- 获取统计值的方法用 count 做前缀 [1]",
       "citations": [
         6
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0323,
-      "latency_ms": 686,
+      "latency_ms": 502,
       "cited_gold": true
     },
     {
@@ -608,7 +612,7 @@
       "expected_pages": [
         7
       ],
-      "answer": "非空代码块的大括号使用有以下强制要求：\n\n1. 左大括号前不换行。[1][3]\n2. 左大括号后换行。[1][3]\n3. 右大括号前换行。[1]\n4. 右大括号后还有 else 等代码则不换行；表示终止的右大括号后必须换行。[1]",
+      "answer": "非空代码块的大括号使用强制要求如下：\n\n1. 左大括号前不换行 [1]\n2. 左大括号后换行 [1]\n3. 右大括号前换行 [3]\n4. 右大括号后还有 else 等代码则不换行；表示终止的右大括号后必须换行 [3]",
       "citations": [
         7,
         7
@@ -616,7 +620,7 @@
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 626,
+      "latency_ms": 500,
       "cited_gold": true
     },
     {
@@ -626,15 +630,16 @@
       "expected_pages": [
         15
       ],
-      "answer": "关于线程和线程池，手册中的强制要求包括：\n\n1. **获取单例对象需要保证线程安全，其中的方法也要保证线程安全**；资源驱动类、工具类、单例工厂类都需要注意。[1]\n\n2. **创建线程或线程池时请指定有意义的线程名称**，方便出错时回溯。[1]\n\n3. **线程资源必须通过线程池提供，不允许在应用中自行显式创建线程**。说明：使用线程池可减少创建和销毁线程的时间及系统资源开销；不使用线程池可能造成创建大量同类线程而消耗完内存或“过度切换”。[1]\n\n4. **线程池不允许使用Executors去创建，而是通过ThreadPoolExecutor的方式**，以明确线程池运行规则，规避资源耗尽风险。说明：FixedThreadPool和SingleThreadPool允许的请求队列长度为Integer.MAX_VALUE，可能堆积大量请求导致OOM；CachedThreadPool和ScheduledThreadPool允许的创建线程数量为Integer.MAX_VALUE，可能创建大量线程导致OOM。[2]\n\n5. **SimpleDateFormat是线程不安全的类，一般不要定义为static变量；如果定义为static，必须加锁，或者使用DateUtils工具类**。[2]",
+      "answer": "关于线程和线程池，手册的强制要求如下：\n\n1. 线程资源必须通过线程池提供，不允许在应用中自行显式创建线程。原因是使用线程池可以减少创建和销毁线程所花的时间及系统资源开销；不使用线程池可能造成系统创建大量同类线程，导致消耗完内存或“过度切换”的问题。[1]\n\n2. 线程池不允许使用 Executors 去创建，而是通过 ThreadPoolExecutor 的方式创建，以明确线程池的运行规则，规避资源耗尽的风险。Executors 的弊端包括：FixedThreadPool 和 SingleThreadPool 允许的请求队列长度为 Integer.MAX_VALUE，可能堆积大量请求导致 OOM；CachedThreadPool 和 ScheduledThreadPool 允许的创建线程数量为 Integer.MAX_VALUE，可能创建大量线程导致 OOM。[2]\n\n3. SimpleDateFormat 是线程不安全的类，一般不要定义为 static 变量；如果定义为 static，必须加锁，或者使用 DateUtils 工具类。[2]（该条涉及线程安全）\n\n4. 获取单例对象需要保证线程安全，其中的方法也要保证线程安全；资源驱动类、工具类、单例工厂类都需要注意。[3]\n\n5. 创建线程或线程池时请指定有意义的线程名称，方便出错时回溯。[3]",
       "citations": [
+        15,
         15,
         15
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0325,
-      "latency_ms": 1670,
+      "latency_ms": 1180,
       "cited_gold": true
     },
     {
@@ -644,14 +649,14 @@
       "expected_pages": [
         17
       ],
-      "answer": "根据资料 [1]（第 17 页）的强制规定：在一个 switch 块内，每个 case 要么通过 break/return 等来终止，要么注释说明程序将继续执行到哪一个 case 为止；同时，一个 switch 块内都必须包含一个 default 语句并且放在最后，即使它什么代码也没有 [1]。",
+      "answer": "资料中关于 switch 块的强制要求如下[1]：\n\n- switch 块内每个 case 必须通过 break/return 等来终止，或者注释说明程序将继续执行到哪一个 case 为止[1]。\n- switch 块内必须包含一个 default 语句，并放在最后，即使它什么代码也没有[1]。",
       "citations": [
         17
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 689,
+      "latency_ms": 663,
       "cited_gold": true
     },
     {
@@ -661,14 +666,14 @@
       "expected_pages": [
         19
       ],
-      "answer": "根据资料，必须使用 Javadoc 注释的内容包括：\n\n1. 类、类属性、类方法：必须使用 Javadoc 规范，使用 `/**内容*/` 格式，不得使用 `// xxx` 方式 [1]。\n2. 所有的抽象方法（包括接口中的方法）：必须要用 Javadoc 注释；除返回值、参数、异常说明外，还必须指出该方法做什么事情、实现什么功能 [1]。\n\n资料中未找到其他必须使用 Javadoc 注释的内容。",
+      "answer": "根据资料，必须使用 Javadoc 注释的内容有：\n\n1. 类、类属性和类方法的注释必须使用 Javadoc 规范，采用 /**内容*/ 格式 [1]。\n2. 所有的抽象方法（包括接口中的方法）必须使用 Javadoc 注释 [1]。",
       "citations": [
         19
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 1138,
+      "latency_ms": 538,
       "cited_gold": true
     },
     {
@@ -679,17 +684,16 @@
         21,
         22
       ],
-      "answer": "容易产生 NPE 的场景包括：\n\n1. 返回类型为基本数据类型，return 包装数据类型的对象时，自动拆箱有可能产生 NPE（如 `public int f() { return Integer 对象}`，如果为 null，自动解箱抛 NPE）[1]。\n2. 数据库的查询结果可能为 null [2]。\n3. 集合里的元素即使 isNotEmpty，取出的数据元素也可能为 null [2]。\n4. 远程调用返回对象时，一律要求进行空指针判断，防止 NPE [2]。\n5. 对于 Session 中获取的数据，建议进行 NPE 检查，避免空指针 [2]。\n6. 级联调用 `obj.getA().getB().getC()` 一连串调用，易产生 NPE [2]。\n7. 调用方需要对可能返回 null 的方法返回值进行 null 判断防止 NPE；即使被调用方法返回空集合或者空对象，也必须考虑到远程调用失败、序列化失败、运行时异常等场景返回 null 的情况 [3]。\n8. 数据库的查询结果可能是 null，因为自动拆箱，用基本数据类型接收有 NPE 风险 [4]。",
+      "answer": "容易产生 NPE 的场景包括：\n\n1）返回类型为基本数据类型，return 包装数据类型的对象时，自动拆箱有可能产生 NPE [1]。\n\n2）数据库的查询结果可能为 null [2]。\n\n3）集合里的元素即使 isNotEmpty，取出的数据元素也可能为 null [2]。\n\n4）远程调用返回对象时，一律要求进行空指针判断，防止 NPE [2]。\n\n5）对于 Session 中获取的数据，建议进行 NPE 检查，避免空指针 [2]。\n\n6）级联调用 obj.getA().getB().getC() 一连串调用，易产生 NPE [2]。\n\n此外，即使被调用方法返回空集合或者空对象，调用者也必须考虑到远程调用失败、序列化失败、运行时异常等场景返回 null 的情况 [1][3]。",
       "citations": [
         21,
         22,
-        21,
-        10
+        21
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 1500,
+      "latency_ms": 918,
       "cited_gold": true
     },
     {
@@ -699,8 +703,9 @@
       "expected_pages": [
         23
       ],
-      "answer": "根据资料，生产环境日志级别和输出方式的要求如下：\n\n- 生产环境禁止输出 debug 日志；有选择地输出 info 日志。[2]\n- 如果使用 warn 来记录刚上线时的业务行为信息，一定要注意日志输出量的问题，避免把服务器磁盘撑爆，并记得及时删除这些观察日志。[2]\n- 对 trace/debug/info 级别的日志输出，必须使用条件输出形式或者使用占位符的方式。[4]\n- 应用中不可直接使用日志系统（Log4j、Logback）中的API，而应依赖使用日志框架SLF4J 中的API。[3][5]\n- 避免重复打印日志，浪费磁盘空间，务必在log4j.xml 中设置additivity=false。[2]",
+      "answer": "生产环境的日志级别和输出方式要求如下：\n\n1. **日志级别要求**：生产环境禁止输出 debug 日志；有选择地输出 info 日志；使用 warn 记录刚上线时的业务行为信息时，要注意日志输出量，避免把服务器磁盘撑爆，并及时删除这些观察日志 [1]。error 级别只记录系统逻辑出错、异常等重要的错误信息，如非必要，不要在此场景打出 error 级别 [2]。\n\n2. **输出方式要求**：对 trace/debug/info 级别的日志输出，必须使用条件输出形式或者使用占位符的方式；否则即使日志级别是 warn、上述日志不会打印，也会执行字符串拼接操作（如 symbol 是对象还会执行 toString() 方法），浪费系统资源 [3]。\n\n3. **日志框架使用**：应用中不可直接使用日志系统（Log4j、Logback）中的 API，而应依赖使用日志框架 SLF4J 中的 API，使用门面模式的日志框架，有利于维护和各个类的日志处理方式统一 [4][5]。",
       "citations": [
+        23,
         23,
         23,
         22,
@@ -709,7 +714,7 @@
       "refused": false,
       "invalid": [],
       "top1_score": 0.0328,
-      "latency_ms": 874,
+      "latency_ms": 1084,
       "cited_gold": true
     },
     {
@@ -719,14 +724,14 @@
       "expected_pages": [
         25
       ],
-      "answer": "单元测试的 BCDE 原则分别指：\n\n- B：Border，边界值测试，包括循环边界、特殊取值、特殊时间点、数据顺序等。[2]\n- C：Correct，正确的输入，并得到预期的结果。[2]\n- D：Design，与设计文档相结合，来编写单元测试。[2]\n- E：Error，强制错误信息输入（如：非法数据、异常流程、非业务允许输入等），并得到预期的结果。[2]",
+      "answer": "单元测试的 BCDE 原则分别指[2]：\n\n- **B：Border**，边界值测试，包括循环边界、特殊取值、特殊时间点、数据顺序等[2]。\n- **C：Correct**，正确的输入，并得到预期的结果[2]。\n- **D：Design**，与设计文档相结合，来编写单元测试[2]。\n- **E：Error**，强制错误信息输入（如：非法数据、异常流程、非业务允许输入等），并得到预期的结果[2]。\n\n编写单元测试代码应遵守 BCDE 原则，以保证被测试模块的交付质量[2]。",
       "citations": [
         25
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.032,
-      "latency_ms": 727,
+      "latency_ms": 795,
       "cited_gold": true
     },
     {
@@ -737,16 +742,15 @@
         28,
         29
       ],
-      "answer": "以下为资料中与 MySQL 索引相关的**强制**要求（索引规约部分）：\n\n1. **业务上具有唯一特性的字段，即使是多个字段的组合，也必须建成唯一索引。** 资料说明：不要以为唯一索引影响了 insert 速度，这个速度损耗可以忽略，但提高查找速度是明显的；另外，即使在应用层做了非常完善的校验控制，只要没有唯一索引，根据墨菲定律，必然有脏数据产生。[1]\n\n2. **超过三个表禁止 join。** 需要 join 的字段，数据类型必须绝对一致；多表关联查询时，保证被关联的字段需要有索引。资料说明：即使双表 join 也要注意表索引、SQL 性能。[1]\n\n3. **在 varchar 字段上建立索引时，必须指定索引长度**，没必要对全字段建立索引，根据实际文本区分度决定索引长度即可。[1]\n\n4. **页面搜索严禁左模糊或者全模糊**，如果需要请走搜索引擎来解决。资料说明：索引文件具有 B-Tree 的最左前缀匹配特性，如果左边的值未确定，那么无法使用此索引。[4]\n\n另外，资料中还有与索引命名相关的强制要求（属于索引规约前后内容）：**主键索引名为 pk_字段名；唯一索引名为 uk_字段名；普通索引名则为 idx_字段名。** [5]",
+      "answer": "根据给定资料，MySQL 索引规约中的强制要求有：\n\n1. 业务上具有唯一特性的字段，即使是多个字段的组合，也必须建成唯一索引。[2]\n2. 超过三个表禁止 join；需要 join 的字段，数据类型必须绝对一致；多表关联查询时，保证被关联的字段需要有索引。[2]\n3. 在 varchar 字段上建立索引时，必须指定索引长度，没必要对全字段建立索引，根据实际文本区分度决定索引长度即可。[2]\n4. 页面搜索严禁左模糊或者全模糊，如果需要请走搜索引擎来解决。[4]",
       "citations": [
         28,
-        29,
-        27
+        29
       ],
       "refused": false,
       "invalid": [],
       "top1_score": 0.0323,
-      "latency_ms": 1312,
+      "latency_ms": 1207,
       "cited_gold": true
     },
     {
@@ -758,8 +762,8 @@
       "citations": [],
       "refused": true,
       "invalid": [],
-      "top1_score": 0.032,
-      "latency_ms": 893,
+      "top1_score": 0.0323,
+      "latency_ms": 658,
       "cited_gold": null
     },
     {
@@ -771,8 +775,8 @@
       "citations": [],
       "refused": true,
       "invalid": [],
-      "top1_score": 0.0317,
-      "latency_ms": 696,
+      "top1_score": 0.0323,
+      "latency_ms": 1157,
       "cited_gold": null
     },
     {
@@ -780,12 +784,12 @@
       "type": "unanswerable",
       "question": "Vue3 的响应式原理是如何实现的？",
       "expected_pages": [],
-      "answer": "资料中未找到关于 Vue3 响应式原理的内容。",
+      "answer": "资料中未找到。",
       "citations": [],
       "refused": true,
       "invalid": [],
-      "top1_score": 0.032,
-      "latency_ms": 558,
+      "top1_score": 0.0323,
+      "latency_ms": 685,
       "cited_gold": null
     },
     {
@@ -793,12 +797,12 @@
       "type": "unanswerable",
       "question": "机器学习模型过拟合应该怎么处理？",
       "expected_pages": [],
-      "answer": "资料中未找到关于机器学习模型过拟合处理的相关内容。",
+      "answer": "资料中未找到。",
       "citations": [],
       "refused": true,
       "invalid": [],
       "top1_score": 0.032,
-      "latency_ms": 798,
+      "latency_ms": 412,
       "cited_gold": null
     },
     {
@@ -811,7 +815,7 @@
       "refused": true,
       "invalid": [],
       "top1_score": 0.0325,
-      "latency_ms": 463,
+      "latency_ms": 500,
       "cited_gold": null
     },
     {
@@ -823,8 +827,8 @@
       "citations": [],
       "refused": true,
       "invalid": [],
-      "top1_score": 0.0311,
-      "latency_ms": 445,
+      "top1_score": 0.0306,
+      "latency_ms": 392,
       "cited_gold": null
     },
     {
@@ -832,12 +836,12 @@
       "type": "unanswerable",
       "question": "HTTPS 的 TLS 握手过程是怎样的？",
       "expected_pages": [],
-      "answer": "资料中未找到。给定资料未涉及 HTTPS 的 TLS 握手过程。",
+      "answer": "资料中未找到。",
       "citations": [],
       "refused": true,
       "invalid": [],
-      "top1_score": 0.0298,
-      "latency_ms": 647,
+      "top1_score": 0.0295,
+      "latency_ms": 764,
       "cited_gold": null
     }
   ]

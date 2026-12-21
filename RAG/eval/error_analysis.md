@@ -2,6 +2,9 @@
 
 > 数据来源：`baseline_answer_hybrid_top5.json`（答案层，50 题）与 `compare_hybrid.json`（检索层，三路对照）。
 > 评测口径：命中判定为 **page 级**（Top-5 中任一块的 page 属于 `source_pages` 即算命中）。
+>
+> **时效说明**：本报告的 badcase 复盘基于旧版题集。2026-12 版题集（tune 35 / holdout 15）复跑结果为
+> 误拒 0%（0/39）、引用命中 97.4%、拒答 100%（11/11）、平均 653ms；对外数字以 README 为准。
 
 ## 一、结论先行
 
