@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 730" width="1200" height="730" role="img" aria-label="RAG 智能问答架构与数据流">
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L7 4 L1 7 Z" fill="#8C97A3"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif; }
+      .title { font-size: 26px; font-weight: 700; fill: #1F2933; }
+      .subtitle { font-size: 13px; fill: #6B7280; }
+      .band-label { font-size: 14px; font-weight: 700; fill: #2C4257; }
+      .node-title { font-size: 14px; font-weight: 600; fill: #1F2933; }
+      .node-sub { font-size: 11.5px; fill: #6B7280; }
+      .note { font-size: 11.5px; fill: #6B7280; }
+      .metric { font-size: 14px; fill: #1F2933; }
+      .metric-key { font-weight: 700; fill: #2C4257; }
+      .tag { font-size: 12px; fill: #2C4257; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="730" fill="#FFFFFF"/>
+
+  <text class="title" x="48" y="52">RAG 智能问答 · 架构与数据流</text>
+  <text class="subtitle" x="48" y="78">《阿里巴巴 Java 开发手册》39 页 · 50 题评测 · 检索/生成/拒答全链路可复现</text>
+  <text class="tag" x="1152" y="52" text-anchor="end">v1.0 · tag rag-v1.0</text>
+
+  <!-- ========== ① 离线索引 ========== -->
+  <rect x="48" y="100" width="1104" height="150" rx="12" fill="#F6F7F9" stroke="#E2E6EA"/>
+  <text class="band-label" x="68" y="130">① 离线索引 · 构建一次</text>
+
+  <g>
+    <rect x="72" y="150" width="180" height="68" rx="8" fill="#FFFFFF" stroke="#D6DBE0"/>
+    <text class="node-title" x="162" y="176" text-anchor="middle">PDF 解析</text>
+    <text class="node-sub" x="162" y="197" text-anchor="middle">39 页 · pymupdf</text>
+  </g>
+  <path d="M252 184 H288" stroke="#8C97A3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="290" y="150" width="180" height="68" rx="8" fill="#FFFFFF" stroke="#D6DBE0"/>
+    <text class="node-title" x="380" y="176" text-anchor="middle">清洗去噪</text>
+    <text class="node-sub" x="380" y="197" text-anchor="middle">页眉 / 水印 / 页码</text>
+  </g>
+  <path d="M470 184 H506" stroke="#8C97A3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="508" y="150" width="180" height="68" rx="8" fill="#FFFFFF" stroke="#D6DBE0"/>
+    <text class="node-title" x="598" y="176" text-anchor="middle">切块</text>
+    <text class="node-sub" x="598" y="197" text-anchor="middle">500 字 + 80 重叠</text>
+  </g>
+  <path d="M688 184 H724" stroke="#8C97A3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="726" y="150" width="180" height="68" rx="8" fill="#FFFFFF" stroke="#D6DBE0"/>
+    <text class="node-title" x="816" y="176" text-anchor="middle">向量化</text>
+    <text class="node-sub" x="816" y="197" text-anchor="middle">TF-IDF + BM25</text>
+  </g>
+  <path d="M906 184 H942" stroke="#8C97A3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="944" y="150" width="180" height="68" rx="8" fill="#FFFFFF" stroke="#D6DBE0"/>
+    <text class="node-title" x="1034" y="176" text-anchor="middle">索引落盘</text>
+    <text class="node-sub" x="1034" y="197" text-anchor="middle">113 块 · index.pkl</text>
+  </g>
+
+  <text class="note" x="72" y="238">代码主导块在最后一条规约处二次切分，避免规则句被代码示例稀释</text>
+
+  <!-- ========== ② 在线问答 ========== -->
+  <rect x="48" y="270" width="1104" height="170" rx="12" fill="#F6F7F9" stroke="#E2E6EA"/>
+  <text class="band-label" x="68" y="300">② 在线问答 · 每次请求</text>
+
+  <g>
+    <rect x="72" y="320" width="180" height="72" rx="8" fill="#FFFFFF" stroke="#D6DBE0"/>
+    <text class="node-title" x="162" y="346" text-anchor="middle">用户提问</text>
+    <text class="node-sub" x="162" y="367" text-anchor="middle">中文自然语言</text>
+  </g>
+  <path d="M252 356 H288" stroke="#8C97A3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="290" y="320" width="180" height="72" rx="8" fill="#FFFFFF" stroke="#2C4257" stroke-width="2"/>
+    <text class="node-title" x="380" y="346" text-anchor="middle">混合检索</text>
+    <text class="node-sub" x="380" y="367" text-anchor="middle">双路 RRF · Top-5</text>
+  </g>
+  <path d="M470 356 H506" stroke="#8C97A3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="508" y="320" width="180" height="72" rx="8" fill="#FFFFFF" stroke="#D6DBE0"/>
+    <text class="node-title" x="598" y="346" text-anchor="middle">组装 Prompt</text>
+    <text class="node-sub" x="598" y="367" text-anchor="middle">[n] + 第 X 页</text>
+  </g>
+  <path d="M688 356 H724" stroke="#8C97A3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="726" y="320" width="180" height="72" rx="8" fill="#FFFFFF" stroke="#D6DBE0"/>
+    <text class="node-title" x="816" y="346" text-anchor="middle">大模型生成</text>
+    <text class="node-sub" x="816" y="367" text-anchor="middle">DeepSeek API</text>
+  </g>
+  <path d="M906 356 H942" stroke="#8C97A3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="944" y="320" width="180" height="72" rx="8" fill="#FFFFFF" stroke="#D6DBE0"/>
+    <text class="node-title" x="1034" y="346" text-anchor="middle">引用校验</text>
+    <text class="node-sub" x="1034" y="367" text-anchor="middle">无引用 → 拒答</text>
+  </g>
+
+  <text class="note" x="72" y="428">可答 / 不可答的检索分数区间 0.058~0.149 完全重叠 → 弃用阈值，改引用校验兜底</text>
+
+  <!-- ========== ③ 评测闭环 ========== -->
+  <rect x="48" y="470" width="1104" height="150" rx="12" fill="#F6F7F9" stroke="#E2E6EA"/>
+  <text class="band-label" x="68" y="500">③ 评测闭环 · 可复现</text>
+
+  <g>
+    <rect x="72" y="520" width="240" height="64" rx="8" fill="#FFFFFF" stroke="#D6DBE0"/>
+    <text class="node-title" x="192" y="546" text-anchor="middle">50 题评测集</text>
+    <text class="node-sub" x="192" y="567" text-anchor="middle">tune 35 / holdout 15</text>
+  </g>
+  <path d="M312 552 H342" stroke="#8C97A3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="344" y="520" width="240" height="64" rx="8" fill="#FFFFFF" stroke="#D6DBE0"/>
+    <text class="node-title" x="464" y="546" text-anchor="middle">检索层指标</text>
+    <text class="node-sub" x="464" y="567" text-anchor="middle">recall@1 / @5 · MRR</text>
+  </g>
+  <path d="M584 552 H614" stroke="#8C97A3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="616" y="520" width="240" height="64" rx="8" fill="#FFFFFF" stroke="#D6DBE0"/>
+    <text class="node-title" x="736" y="546" text-anchor="middle">答案层指标</text>
+    <text class="node-sub" x="736" y="567" text-anchor="middle">拒答率 · 误拒 · 引用</text>
+  </g>
+  <path d="M856 552 H886" stroke="#8C97A3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="888" y="520" width="240" height="64" rx="8" fill="#FFFFFF" stroke="#D6DBE0"/>
+    <text class="node-title" x="1008" y="546" text-anchor="middle">对照实验 / 回归</text>
+    <text class="node-sub" x="1008" y="567" text-anchor="middle">单变量 · 前后对比</text>
+  </g>
+
+  <text class="note" x="72" y="608">holdout 在选型阶段不看，仅用于验收：12 道可答题引用命中 100%</text>
+
+  <!-- ========== 关键指标 ========== -->
+  <line x1="48" y1="646" x2="1152" y2="646" stroke="#E2E6EA" stroke-width="1"/>
+  <text class="metric" x="48" y="676">
+    <tspan class="metric-key">关键指标　</tspan>recall@1 0.897 · recall@5 1.0 · MRR 0.930 · 引用命中 97.4% · 无答案拒答 11/11 · 平均 653ms
+  </text>
+  <text class="note" x="48" y="702">已知失败：q20「常量命名规则」引用第 6 页（gold 第 4 页）　·　错误分析：eval/error_analysis.md　·　复现：run_hybrid_eval.py / run_answer_eval.py</text>
+</svg>

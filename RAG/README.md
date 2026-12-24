@@ -9,6 +9,12 @@
 来源：第 12 页 ——「只要重写 equals，就必须重写 hashCode……」
 ```
 
+## 架构与数据流
+
+![架构与数据流](docs/architecture.svg)
+
+## 问答界面
+
 ![问答界面](web/screenshot.png)
 
 ## 验收状态
