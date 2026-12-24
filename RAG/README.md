@@ -11,6 +11,18 @@
 
 ![问答界面](web/screenshot.png)
 
+## 验收状态
+
+**v1.0 已冻结**（tag `rag-v1.0`）
+
+| 项 | 状态 |
+|---|---|
+| 评测集 | 50 题：tune 35（选型）/ holdout 15（验收，选型阶段不看） |
+| holdout 验收 | 12 道可答题：引用命中 **100%**、误拒 **0%** |
+| 全量指标 | recall@1 0.897 / @5 1.0 / MRR 0.930；拒答 11/11；引用 97.4%；653ms |
+| 已知失败 | q20「常量命名规则」引用第 6 页（gold 第 4 页），见 `eval/error_analysis.md` |
+| 复现 | `python RAG/eval/run_hybrid_eval.py`、`run_answer_eval.py --top-k 5` |
+
 ## 效果指标
 
 50 道评测题（39 道可答 + 11 道不可答），全部由脚本自动跑出。
