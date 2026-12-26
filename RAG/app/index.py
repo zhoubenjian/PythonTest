@@ -34,6 +34,8 @@ class Hit:
     text: str
     page: int
     order: int
+    doc_id: str = ''
+    doc_name: str = ''
 
 
 def _cosine(a: np.ndarray, b: np.ndarray) -> float:
@@ -89,6 +91,8 @@ def search(query: str, top_k: int = 5) -> list[Hit]:
             text=chunks[i]['text'],
             page=chunks[i]['page'],
             order=chunks[i]['order'],
+            doc_id=chunks[i].get('doc_id', ''),
+            doc_name=chunks[i].get('doc_name', chunks[i].get('doc_id', '')),
         )
         for i in order
     ]
@@ -110,5 +114,5 @@ if __name__ == '__main__':
         print(f"\nQ: {q}")
         print(f"  期望 page {want}  Top1 page {top_page}  {'PASS' if ok else 'FAIL'}")
         for h in hits:
-            print(f'  [{h.score:.4f}] page={h.page} id={h.id[:10]}... {h.text[:50]}...')
+            print(f'  [{h.score:.4f}] {h.doc_name} page={h.page} id={h.id[:10]}... {h.text[:50]}...')
     print(f'\n冒烟测试 {passed}/{len(cases)} PASS')

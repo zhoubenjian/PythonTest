@@ -40,8 +40,10 @@ def format_context(hits: list, max_chars: int = MAX_CONTEXT_CHARS) -> tuple[str,
 
     total = 0
     for n, hit in enumerate(hits, start=1):
-        # 1. 拼单个文本（编号 + 换行 + 正文）
-        block = f'[{n}]（第 {hit.page} 页）\n{hit.text}'
+        # 1. 拼单个文本（编号 + 文档/页码 + 换行 + 正文）
+        doc_name = getattr(hit, 'doc_name', '') or ''
+        source = f'{doc_name} · 第 {hit.page} 页' if doc_name else f'第 {hit.page} 页'
+        block = f'[{n}]（{source}）\n{hit.text}'
         sep = 2 if context_parts else 0
 
         # 2. 预算检查（从第二块开始）

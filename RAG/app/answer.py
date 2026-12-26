@@ -142,6 +142,8 @@ def extract_citations(answer: str, used_hits: list) -> tuple[list[dict], list[in
             'index': n,
             'page': hit.page,
             'id': hit.id,
+            'doc_id': getattr(hit, 'doc_id', ''),
+            'doc_name': getattr(hit, 'doc_name', ''),
             'text': hit.text[:80],
         })
 

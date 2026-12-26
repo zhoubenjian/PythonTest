@@ -13,12 +13,74 @@
   - 扫描件能被 assert_text_layer 拦下
 """
 from collections import Counter
+import hashlib
 from pathlib import Path
 import re
 
 import pymupdf
 
-PDF_PATH = Path(__file__).resolve().parent.parent / 'pdf' / 'AlibabaJavaDevelopmentManual.pdf'
+PDF_DIR = Path(__file__).resolve().parent.parent / 'pdf'
+PDF_PATH = PDF_DIR / 'AlibabaJavaDevelopmentManual.pdf'
+
+# 兼容 v1.0：首份语料的 doc_id 保持 ali_java_manual，已有块 ID 和评测基线不变
+LEGACY_DOC_IDS = {PDF_PATH.name: 'ali_java_manual'}
+
+
+def iter_pdfs(pdf_dir=PDF_DIR):
+    """返回目录下所有 PDF（按文件名排序），不存在目录时明确报错。"""
+    pdf_dir = Path(pdf_dir)
+    if not pdf_dir.is_dir():
+        raise FileNotFoundError(f'PDF 目录不存在：{pdf_dir}')
+    return sorted(
+        p for p in pdf_dir.iterdir()
+        if p.is_file() and p.suffix.lower() == '.pdf'
+    )
+
+
+def make_doc_id(pdf_path):
+    """从文件名生成稳定的 doc_id；中文/特殊字符文件名用哈希兜底。"""
+    path = Path(pdf_path)
+    if path.name in LEGACY_DOC_IDS:
+        return LEGACY_DOC_IDS[path.name]
+    slug = re.sub(r'[^a-z0-9]+', '_', path.stem.lower()).strip('_')
+    if slug:
+        return slug
+    return 'doc_' + hashlib.sha1(path.stem.encode('utf-8')).hexdigest()[:8]
+
+
+def load_documents(pdf_dir=PDF_DIR):
+    """解析目录下所有 PDF，逐文档完成噪声清洗与文字层校验。
+
+    返回：
+        [{'doc_id', 'doc_name', 'path', 'pages': [{'page', 'text'}], 'page_count'}]
+    """
+    pdfs = iter_pdfs(pdf_dir)
+    if not pdfs:
+        raise FileNotFoundError(f'PDF 目录中没有 PDF：{pdf_dir}')
+
+    docs = []
+    seen = set()
+    for pdf_path in pdfs:
+        doc_id = make_doc_id(pdf_path)
+        if doc_id in seen:
+            suffix = 2
+            while f'{doc_id}_{suffix}' in seen:
+                suffix += 1
+            doc_id = f'{doc_id}_{suffix}'
+        seen.add(doc_id)
+
+        raw = load_pages(pdf_path)
+        noise = find_repeated_lines(raw)
+        pages = clean_pages(raw, noise)
+        assert_text_layer(pages)
+        docs.append({
+            'doc_id': doc_id,
+            'doc_name': pdf_path.name,
+            'path': str(pdf_path),
+            'pages': pages,
+            'page_count': len(pages),
+        })
+    return docs
 
 
 def _norm(line):

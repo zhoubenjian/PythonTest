@@ -105,6 +105,7 @@ def main(top_k: int = 5, candidate_n: int = 20) -> None:
             'avg_cost_ms': round(sum(r['cost_ms'] for r in subset) / len(subset), 1),
         }
 
+    doc_ids = [d['doc_id'] for d in index.get('documents', [])]
     report = {
         'meta': {
             'created': time.strftime('%Y-%m-%d %H:%M:%S'),
@@ -112,7 +113,7 @@ def main(top_k: int = 5, candidate_n: int = 20) -> None:
             'candidate_n': candidate_n,
             'rrf_k': RRF_K,
             'bm25': 'k1=1.5 b=0.75, tokenize=英文整词+中文单字',
-            'doc_id': index['doc_id'],
+            'doc_id': index.get('doc_id') or (doc_ids[0] if len(doc_ids) == 1 else doc_ids),
             'note': '命中判定为 page 级：Top-k 中任一块的 page 属于 source_pages 即算命中',
             'env': {
                 'python': sys.version.split()[0],

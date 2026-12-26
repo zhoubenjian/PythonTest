@@ -5,26 +5,42 @@
 """
 from __future__ import annotations
 
-from chunk import DOC_ID, build_chunks, clean_pages, find_repeated_lines, load_pages
+from chunk import build_chunks
 from embed import save_index, vectorize
-from parse import PDF_PATH
+from parse import load_documents
 
 VOCAB_CAP = 8000
 
 
 def build() -> None:
-    raw = load_pages(PDF_PATH)
-    noise = find_repeated_lines(raw)
-    pages = clean_pages(raw, noise)
-    chunks = build_chunks(pages)
+    docs = load_documents()
+    chunks = []
+    documents = []
+    for doc in docs:
+        doc_chunks = build_chunks(
+            doc['pages'],
+            doc_id=doc['doc_id'],
+            doc_name=doc['doc_name'],
+        )
+        chunks.extend(doc_chunks)
+        documents.append({
+            'doc_id': doc['doc_id'],
+            'doc_name': doc['doc_name'],
+            'page_count': doc['page_count'],
+            'chunk_count': len(doc_chunks),
+        })
+        print(f"  {doc['doc_name']}: doc_id={doc['doc_id']}，"
+              f"页数={doc['page_count']}，块数={len(doc_chunks)}")
+
     vectorizer, matrix = vectorize(chunks)
-    path = save_index(DOC_ID, vectorizer, matrix, chunks)
+    path = save_index(vectorizer, matrix, chunks, documents)
 
     vocab_size = len(vectorizer.vocabulary_)
     truncated = '已触顶，存在低频 n-gram 被截断' if vocab_size >= VOCAB_CAP else '未截断'
     print(f'索引已保存：{path}')
-    print(f'块数={len(chunks)}，词表={vocab_size}（上限 {VOCAB_CAP}，{truncated}），'
-          f'维度={matrix.shape[1]}，大小={path.stat().st_size // 1024}KB')
+    print(f'文档数={len(documents)}，块数={len(chunks)}，词表={vocab_size}'
+          f'（上限 {VOCAB_CAP}，{truncated}），维度={matrix.shape[1]}，'
+          f'大小={path.stat().st_size // 1024}KB')
 
 
 if __name__ == '__main__':

@@ -52,6 +52,8 @@ class Citation(BaseModel):
     page: int
     id: str
     text: str
+    doc_id: str = ''
+    doc_name: str = ''
 
 
 class AskResponse(BaseModel):

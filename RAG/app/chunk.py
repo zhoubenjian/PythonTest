@@ -180,9 +180,10 @@ def make_chunk_id(doc_id, page, order):
     return hashlib.sha1(f'{doc_id}:{page}:{order}'.encode()).hexdigest()[:12]
 
 
-def build_chunks(pages, doc_id=DOC_ID, max_chars=MAX_CHARS, overlap=OVERLAP):
+def build_chunks(pages, doc_id=DOC_ID, max_chars=MAX_CHARS, overlap=OVERLAP, doc_name=None):
     """把页列表转成块列表。max_chars/overlap 可覆盖，供切块长度对比实验使用。"""
     chunks = []
+    doc_name = doc_name or doc_id
     for page_info in pages:
         page_num = page_info['page']
         text = page_info['text']
@@ -193,6 +194,7 @@ def build_chunks(pages, doc_id=DOC_ID, max_chars=MAX_CHARS, overlap=OVERLAP):
             chunk = {
                 'id': make_chunk_id(doc_id, page_num, order),
                 'doc_id': doc_id,
+                'doc_name': doc_name,
                 'page': page_num,
                 'order': order,
                 'text': seg,

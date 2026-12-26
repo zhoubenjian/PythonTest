@@ -46,23 +46,30 @@ def vectorize(chunks: list[dict]) -> tuple[TfidfVectorizer, np.ndarray]:
     return vectorizer, matrix
 
 
-def save_index(doc_id: str, vectorizer: TfidfVectorizer, matrix: np.ndarray,
-               chunks: list[dict]) -> Path:
+def save_index(vectorizer: TfidfVectorizer, matrix: np.ndarray,
+               chunks: list[dict], documents: list[dict]) -> Path:
     """把索引写到 INDEX_PATH，返回文件路径。
 
-    重复构建的行为：同一文档、同一份代码，块集与向量矩阵都是确定的，
+    多文档索引结构：
+        documents：[{'doc_id', 'doc_name', 'page_count', 'chunk_count'}]
+        chunks：   每块带 doc_id / doc_name / page / order
+    为兼容旧调用方，单文档时仍保留顶层 doc_id 字段。
+
+    重复构建的行为：同一批文档、同一份代码，块集与向量矩阵都是确定的，
     因此重复运行不会产生重复块，也不会让索引漂移。
     但 `created` 是构建时间戳，每次都会变，文件字节并不相同——
     不要用文件哈希判断「索引是否需要重建」，要看构建参数和源文档是否变化。
     """
     INDEX_PATH.parent.mkdir(parents=True, exist_ok=True)
     data = {
-        'doc_id': doc_id,
+        'documents': documents,
         'vectorizer': vectorizer,
         'matrix': matrix,
         'chunks': chunks,
         'created': int(time.time()),
     }
+    if len(documents) == 1:
+        data['doc_id'] = documents[0]['doc_id']
     INDEX_PATH.write_bytes(pickle.dumps(data))
     return INDEX_PATH
 
@@ -73,4 +80,26 @@ def load_index() -> dict:
             f'索引文件不存在：{INDEX_PATH}\n'
             f'请先运行：python RAG/app/build_index.py'
         )
-    return pickle.loads(INDEX_PATH.read_bytes())
+    data = pickle.loads(INDEX_PATH.read_bytes())
+    # 兼容 v1.0 单文档索引：补齐 documents 与块上的 doc_name
+    if 'documents' not in data:
+        doc_ids = []
+        for c in data.get('chunks', []):
+            did = c.get('doc_id') or data.get('doc_id', '')
+            if did not in doc_ids:
+                doc_ids.append(did)
+        data['documents'] = [
+            {
+                'doc_id': did,
+                'doc_name': data.get('doc_id') if did == data.get('doc_id') else did,
+                'page_count': None,
+                'chunk_count': sum(
+                    1 for c in data.get('chunks', [])
+                    if (c.get('doc_id') or data.get('doc_id', '')) == did
+                ),
+            }
+            for did in doc_ids
+        ]
+    for c in data.get('chunks', []):
+        c.setdefault('doc_name', c.get('doc_id', ''))
+    return data

@@ -207,7 +207,7 @@ function renderLoading(turn) {
 function renderAnswer(turn, box, data) {
   const refs = (data.citations || []).map(c => `
     <div class="ref">
-      <span class="page">第 ${c.page} 页</span>
+      <span class="page">${c.doc_name ? esc(c.doc_name) + ' · ' : ''}第 ${c.page} 页</span>
       <p>${esc(c.text)}…</p>
     </div>`).join('');
 

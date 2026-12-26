@@ -15,7 +15,14 @@ client = TestClient(api.app)
 
 FAKE_OK = {
     'answer': '重写 equals 必须重写 hashCode。[1]',
-    'citations': [{'index': 1, 'page': 12, 'id': 'chunk-abc', 'text': '重写 equals 时…'}],
+    'citations': [{
+        'index': 1,
+        'page': 12,
+        'id': 'chunk-abc',
+        'doc_id': 'ali_java_manual',
+        'doc_name': 'AlibabaJavaDevelopmentManual.pdf',
+        'text': '重写 equals 时…',
+    }],
     'invalid': [],
     'refused': False,
     'latency_ms': 123,
@@ -47,6 +54,7 @@ def test_ask_ok():
     data = r.json()
     assert data['answer'] == FAKE_OK['answer']
     assert data['citations'][0]['page'] == 12
+    assert data['citations'][0]['doc_name'] == 'AlibabaJavaDevelopmentManual.pdf'
     assert data['refused'] is False
 
 
