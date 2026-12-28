@@ -1,0 +1,1692 @@
+{
+  "meta": {
+    "created": "2026-12-28 10:39:23",
+    "model": "local_models\\bge-small-zh-v1.5",
+    "pooling": "CLS + L2 norm",
+    "query_instruction": "为这个句子生成表示以用于检索相关文章：",
+    "top_k": 5,
+    "candidate_n": 20,
+    "rrf_k": 60,
+    "chunk_count": 113,
+    "dense_index_cost_ms": 11831.1,
+    "note": "page 级命中判定，与 compare_hybrid.json 同口径；cost_ms 为单题检索耗时（不含建索引）"
+  },
+  "summary": {
+    "dense_bge": {
+      "answerable_count": 39,
+      "recall@1": 0.6667,
+      "recall@5": 0.8718,
+      "mrr": 0.7564,
+      "avg_cost_ms": 22.6
+    },
+    "dense_bm25_rrf": {
+      "answerable_count": 39,
+      "recall@1": 0.8205,
+      "recall@5": 0.9744,
+      "mrr": 0.8855,
+      "avg_cost_ms": 23.5
+    }
+  },
+  "details": [
+    {
+      "retriever": "dense_bge",
+      "id": "q01",
+      "type": "single",
+      "question": "重写了 equals 之后还必须重写哪个方法？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        9,
+        12,
+        12,
+        9,
+        18
+      ],
+      "cost_ms": 24.5
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q01",
+      "type": "single",
+      "question": "重写了 equals 之后还必须重写哪个方法？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        12,
+        9,
+        9,
+        11
+      ],
+      "cost_ms": 25.5
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q02",
+      "type": "single",
+      "question": "ArrayList 的 subList 结果可以强转成 ArrayList 吗？会怎样？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        13,
+        13,
+        13,
+        30
+      ],
+      "cost_ms": 22.2
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q02",
+      "type": "single",
+      "question": "ArrayList 的 subList 结果可以强转成 ArrayList 吗？会怎样？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        13,
+        13,
+        31,
+        30
+      ],
+      "cost_ms": 23.2
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q03",
+      "type": "single",
+      "question": "手册允许用异常来做流程控制或条件控制吗？",
+      "expected_pages": [
+        21
+      ],
+      "hit_pages": [
+        3,
+        17,
+        22,
+        15,
+        26
+      ],
+      "cost_ms": 26.9
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q03",
+      "type": "single",
+      "question": "手册允许用异常来做流程控制或条件控制吗？",
+      "expected_pages": [
+        21
+      ],
+      "hit_pages": [
+        21,
+        21,
+        11,
+        23,
+        2
+      ],
+      "cost_ms": 27.9
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q04",
+      "type": "single",
+      "question": "可以在 finally 块里写 return 吗？为什么？",
+      "expected_pages": [
+        21
+      ],
+      "hit_pages": [
+        21,
+        18,
+        17,
+        15,
+        17
+      ],
+      "cost_ms": 24.3
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q04",
+      "type": "single",
+      "question": "可以在 finally 块里写 return 吗？为什么？",
+      "expected_pages": [
+        21
+      ],
+      "hit_pages": [
+        21,
+        18,
+        12,
+        17,
+        17
+      ],
+      "cost_ms": 25.1
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q05",
+      "type": "single",
+      "question": "数据库表名可以使用复数名词吗？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        27,
+        28,
+        27,
+        5,
+        27
+      ],
+      "cost_ms": 23.6
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q05",
+      "type": "single",
+      "question": "数据库表名可以使用复数名词吗？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        27,
+        28,
+        5,
+        27,
+        31
+      ],
+      "cost_ms": 24.7
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q06",
+      "type": "single",
+      "question": "表达「是否」概念的数据库字段应该怎么命名、用什么数据类型？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        27,
+        28,
+        4,
+        27,
+        5
+      ],
+      "cost_ms": 29.1
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q06",
+      "type": "single",
+      "question": "表达「是否」概念的数据库字段应该怎么命名、用什么数据类型？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        27,
+        28,
+        27,
+        5,
+        4
+      ],
+      "cost_ms": 31.2
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q07",
+      "type": "single",
+      "question": "存储小数应该用什么数据类型？为什么不能用 float 和 double？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        27,
+        31,
+        31,
+        10,
+        12
+      ],
+      "cost_ms": 29.9
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q07",
+      "type": "single",
+      "question": "存储小数应该用什么数据类型？为什么不能用 float 和 double？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        27,
+        12,
+        10,
+        20,
+        27
+      ],
+      "cost_ms": 32.0
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q08",
+      "type": "single",
+      "question": "主键索引、唯一索引、普通索引分别应该如何命名？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        30,
+        29,
+        29,
+        28,
+        29
+      ],
+      "cost_ms": 33.2
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q08",
+      "type": "single",
+      "question": "主键索引、唯一索引、普通索引分别应该如何命名？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        29,
+        29,
+        30,
+        29,
+        27
+      ],
+      "cost_ms": 34.5
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q09",
+      "type": "single",
+      "question": "如果类成员方法只供类内部调用，访问修饰符应该是什么？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        11,
+        12,
+        11,
+        10,
+        16
+      ],
+      "cost_ms": 39.1
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q09",
+      "type": "single",
+      "question": "如果类成员方法只供类内部调用，访问修饰符应该是什么？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        11,
+        10,
+        11,
+        9
+      ],
+      "cost_ms": 40.9
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q10",
+      "type": "multi",
+      "question": "关于 try-catch 的写法，手册有哪些强制要求？",
+      "expected_pages": [
+        21
+      ],
+      "hit_pages": [
+        21,
+        21,
+        28,
+        17,
+        13
+      ],
+      "cost_ms": 31.4
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q10",
+      "type": "multi",
+      "question": "关于 try-catch 的写法，手册有哪些强制要求？",
+      "expected_pages": [
+        21
+      ],
+      "hit_pages": [
+        21,
+        21,
+        18,
+        26,
+        4
+      ],
+      "cost_ms": 32.3
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q11",
+      "type": "multi",
+      "question": "MySQL 建表时对表名和字段名的命名有哪些强制要求？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        27,
+        27,
+        27,
+        28,
+        10
+      ],
+      "cost_ms": 59.9
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q11",
+      "type": "multi",
+      "question": "MySQL 建表时对表名和字段名的命名有哪些强制要求？",
+      "expected_pages": [
+        27
+      ],
+      "hit_pages": [
+        27,
+        27,
+        27,
+        31,
+        28
+      ],
+      "cost_ms": 61.5
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q12",
+      "type": "multi",
+      "question": "哪些情况下必须重写 hashCode 和 equals？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        9,
+        12,
+        12,
+        9,
+        15
+      ],
+      "cost_ms": 64.7
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q12",
+      "type": "multi",
+      "question": "哪些情况下必须重写 hashCode 和 equals？",
+      "expected_pages": [
+        12
+      ],
+      "hit_pages": [
+        12,
+        12,
+        9,
+        10,
+        20
+      ],
+      "cost_ms": 65.5
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q13",
+      "type": "multi",
+      "question": "应用分层中 Manager 层的主要职责是什么？",
+      "expected_pages": [
+        33
+      ],
+      "hit_pages": [
+        33,
+        18,
+        34,
+        33,
+        34
+      ],
+      "cost_ms": 35.2
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q13",
+      "type": "multi",
+      "question": "应用分层中 Manager 层的主要职责是什么？",
+      "expected_pages": [
+        33
+      ],
+      "hit_pages": [
+        33,
+        33,
+        34,
+        18,
+        24
+      ],
+      "cost_ms": 36.2
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q14",
+      "type": "multi",
+      "question": "分层架构中，DAO 层和 Service 层的异常与日志处理有什么区别？",
+      "expected_pages": [
+        33
+      ],
+      "hit_pages": [
+        33,
+        34,
+        18,
+        23,
+        22
+      ],
+      "cost_ms": 24.6
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q14",
+      "type": "multi",
+      "question": "分层架构中，DAO 层和 Service 层的异常与日志处理有什么区别？",
+      "expected_pages": [
+        33
+      ],
+      "hit_pages": [
+        33,
+        34,
+        33,
+        18,
+        21
+      ],
+      "cost_ms": 26.2
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q15",
+      "type": "unanswerable",
+      "question": "手册推荐使用哪个版本的 Java？",
+      "expected_pages": [],
+      "hit_pages": [
+        3,
+        34,
+        34,
+        38,
+        35
+      ],
+      "cost_ms": 21.0
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q15",
+      "type": "unanswerable",
+      "question": "手册推荐使用哪个版本的 Java？",
+      "expected_pages": [],
+      "hit_pages": [
+        3,
+        38,
+        35,
+        4,
+        2
+      ],
+      "cost_ms": 21.8
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q16",
+      "type": "unanswerable",
+      "question": "Redis 的缓存过期策略应该如何配置？",
+      "expected_pages": [],
+      "hit_pages": [
+        16,
+        20,
+        21,
+        16,
+        15
+      ],
+      "cost_ms": 20.1
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q16",
+      "type": "unanswerable",
+      "question": "Redis 的缓存过期策略应该如何配置？",
+      "expected_pages": [],
+      "hit_pages": [
+        20,
+        17,
+        17,
+        16,
+        16
+      ],
+      "cost_ms": 20.9
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q17",
+      "type": "unanswerable",
+      "question": "Spring Boot 自动装配的实现原理是什么？",
+      "expected_pages": [],
+      "hit_pages": [
+        15,
+        16,
+        12,
+        16,
+        17
+      ],
+      "cost_ms": 18.8
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q17",
+      "type": "unanswerable",
+      "question": "Spring Boot 自动装配的实现原理是什么？",
+      "expected_pages": [],
+      "hit_pages": [
+        17,
+        35,
+        20,
+        17,
+        9
+      ],
+      "cost_ms": 19.6
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q18",
+      "type": "unanswerable",
+      "question": "Kafka 消费积压应该怎么处理？",
+      "expected_pages": [],
+      "hit_pages": [
+        10,
+        30,
+        9,
+        12,
+        10
+      ],
+      "cost_ms": 18.6
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q18",
+      "type": "unanswerable",
+      "question": "Kafka 消费积压应该怎么处理？",
+      "expected_pages": [],
+      "hit_pages": [
+        30,
+        12,
+        15,
+        16,
+        15
+      ],
+      "cost_ms": 19.2
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q19",
+      "type": "single",
+      "question": "类名的命名应该使用什么风格？有哪些例外？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        4,
+        4,
+        5,
+        6,
+        11
+      ],
+      "cost_ms": 19.4
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q19",
+      "type": "single",
+      "question": "类名的命名应该使用什么风格？有哪些例外？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        4,
+        5,
+        22,
+        4,
+        10
+      ],
+      "cost_ms": 20.4
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q20",
+      "type": "single",
+      "question": "常量的命名规则是什么？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        6,
+        6,
+        4,
+        7,
+        14
+      ],
+      "cost_ms": 17.2
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q20",
+      "type": "single",
+      "question": "常量的命名规则是什么？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        6,
+        4,
+        3,
+        4,
+        5
+      ],
+      "cost_ms": 17.9
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q21",
+      "type": "single",
+      "question": "POJO 类中布尔类型的变量，命名时要不要加 is 前缀？为什么？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        31,
+        18,
+        4,
+        20,
+        9
+      ],
+      "cost_ms": 20.3
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q21",
+      "type": "single",
+      "question": "POJO 类中布尔类型的变量，命名时要不要加 is 前缀？为什么？",
+      "expected_pages": [
+        4
+      ],
+      "hit_pages": [
+        4,
+        31,
+        20,
+        18,
+        6
+      ],
+      "cost_ms": 21.5
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q22",
+      "type": "single",
+      "question": "long 或 Long 初始赋值时，应该用大写的 L 还是小写的 l？",
+      "expected_pages": [
+        6
+      ],
+      "hit_pages": [
+        18,
+        28,
+        15,
+        28,
+        17
+      ],
+      "cost_ms": 19.6
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q22",
+      "type": "single",
+      "question": "long 或 Long 初始赋值时，应该用大写的 L 还是小写的 l？",
+      "expected_pages": [
+        6
+      ],
+      "hit_pages": [
+        14,
+        9,
+        12,
+        27,
+        10
+      ],
+      "cost_ms": 20.6
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q23",
+      "type": "single",
+      "question": "代码缩进使用几个空格？可以使用 tab 吗？",
+      "expected_pages": [
+        7
+      ],
+      "hit_pages": [
+        7,
+        7,
+        7,
+        8,
+        8
+      ],
+      "cost_ms": 20.5
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q23",
+      "type": "single",
+      "question": "代码缩进使用几个空格？可以使用 tab 吗？",
+      "expected_pages": [
+        7
+      ],
+      "hit_pages": [
+        7,
+        7,
+        7,
+        8,
+        8
+      ],
+      "cost_ms": 21.5
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q24",
+      "type": "single",
+      "question": "单行代码的字符数上限是多少？",
+      "expected_pages": [
+        8
+      ],
+      "hit_pages": [
+        8,
+        28,
+        28,
+        7,
+        27
+      ],
+      "cost_ms": 18.0
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q24",
+      "type": "single",
+      "question": "单行代码的字符数上限是多少？",
+      "expected_pages": [
+        8
+      ],
+      "hit_pages": [
+        8,
+        28,
+        8,
+        9,
+        27
+      ],
+      "cost_ms": 18.8
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q25",
+      "type": "single",
+      "question": "线程池可以用 Executors 创建吗？应该怎么创建？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        15,
+        15,
+        15,
+        16,
+        17
+      ],
+      "cost_ms": 17.3
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q25",
+      "type": "single",
+      "question": "线程池可以用 Executors 创建吗？应该怎么创建？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        15,
+        15,
+        15,
+        11,
+        17
+      ],
+      "cost_ms": 18.1
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q26",
+      "type": "single",
+      "question": "SimpleDateFormat 可以定义为 static 变量吗？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        7,
+        12,
+        17,
+        7,
+        11
+      ],
+      "cost_ms": 18.1
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q26",
+      "type": "single",
+      "question": "SimpleDateFormat 可以定义为 static 变量吗？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        12,
+        7,
+        15,
+        17,
+        15
+      ],
+      "cost_ms": 18.7
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q27",
+      "type": "single",
+      "question": "对多个资源、数据库表或对象同时加锁时，需要注意什么？",
+      "expected_pages": [
+        16
+      ],
+      "hit_pages": [
+        16,
+        37,
+        16,
+        31,
+        17
+      ],
+      "cost_ms": 21.9
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q27",
+      "type": "single",
+      "question": "对多个资源、数据库表或对象同时加锁时，需要注意什么？",
+      "expected_pages": [
+        16
+      ],
+      "hit_pages": [
+        16,
+        17,
+        37,
+        9,
+        26
+      ],
+      "cost_ms": 23.1
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q28",
+      "type": "single",
+      "question": "if-else 嵌套的层数有什么限制？",
+      "expected_pages": [
+        17
+      ],
+      "hit_pages": [
+        17,
+        17,
+        17,
+        8,
+        28
+      ],
+      "cost_ms": 19.6
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q28",
+      "type": "single",
+      "question": "if-else 嵌套的层数有什么限制？",
+      "expected_pages": [
+        17
+      ],
+      "hit_pages": [
+        17,
+        17,
+        17,
+        8,
+        18
+      ],
+      "cost_ms": 20.3
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q29",
+      "type": "single",
+      "question": "类、类属性、类方法的注释必须使用什么格式？",
+      "expected_pages": [
+        19
+      ],
+      "hit_pages": [
+        19,
+        31,
+        10,
+        10,
+        4
+      ],
+      "cost_ms": 19.0
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q29",
+      "type": "single",
+      "question": "类、类属性、类方法的注释必须使用什么格式？",
+      "expected_pages": [
+        19
+      ],
+      "hit_pages": [
+        19,
+        31,
+        10,
+        5,
+        10
+      ],
+      "cost_ms": 20.1
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q30",
+      "type": "single",
+      "question": "应用中可以依赖具体日志实现（如 Logback）的 API 吗？",
+      "expected_pages": [
+        22
+      ],
+      "hit_pages": [
+        22,
+        23,
+        22,
+        33,
+        23
+      ],
+      "cost_ms": 17.9
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q30",
+      "type": "single",
+      "question": "应用中可以依赖具体日志实现（如 Logback）的 API 吗？",
+      "expected_pages": [
+        22
+      ],
+      "hit_pages": [
+        22,
+        22,
+        35,
+        23,
+        33
+      ],
+      "cost_ms": 18.9
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q31",
+      "type": "single",
+      "question": "日志文件至少要保存多少天？为什么？",
+      "expected_pages": [
+        22
+      ],
+      "hit_pages": [
+        22,
+        23,
+        23,
+        23,
+        33
+      ],
+      "cost_ms": 17.4
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q31",
+      "type": "single",
+      "question": "日志文件至少要保存多少天？为什么？",
+      "expected_pages": [
+        22
+      ],
+      "hit_pages": [
+        22,
+        23,
+        33,
+        23,
+        23
+      ],
+      "cost_ms": 18.1
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q32",
+      "type": "single",
+      "question": "单元测试的 AIR 原则指什么？",
+      "expected_pages": [
+        24
+      ],
+      "hit_pages": [
+        24,
+        25,
+        24,
+        25,
+        4
+      ],
+      "cost_ms": 18.2
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q32",
+      "type": "single",
+      "question": "单元测试的 AIR 原则指什么？",
+      "expected_pages": [
+        24
+      ],
+      "hit_pages": [
+        24,
+        25,
+        24,
+        25,
+        4
+      ],
+      "cost_ms": 18.9
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q33",
+      "type": "single",
+      "question": "单元测试代码必须写在哪个目录？",
+      "expected_pages": [
+        24
+      ],
+      "hit_pages": [
+        24,
+        25,
+        25,
+        24,
+        4
+      ],
+      "cost_ms": 18.9
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q33",
+      "type": "single",
+      "question": "单元测试代码必须写在哪个目录？",
+      "expected_pages": [
+        24
+      ],
+      "hit_pages": [
+        24,
+        25,
+        25,
+        24,
+        4
+      ],
+      "cost_ms": 19.7
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q34",
+      "type": "single",
+      "question": "用户手机号码在页面上可以直接展示吗？",
+      "expected_pages": [
+        26
+      ],
+      "hit_pages": [
+        34,
+        7,
+        26,
+        26,
+        29
+      ],
+      "cost_ms": 18.2
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q34",
+      "type": "single",
+      "question": "用户手机号码在页面上可以直接展示吗？",
+      "expected_pages": [
+        26
+      ],
+      "hit_pages": [
+        34,
+        26,
+        26,
+        29,
+        2
+      ],
+      "cost_ms": 19.1
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q35",
+      "type": "multi",
+      "question": "Service 和 DAO 层的方法命名，获取单个对象、获取多个对象、获取统计值分别用什么前缀？",
+      "expected_pages": [
+        6
+      ],
+      "hit_pages": [
+        6,
+        14,
+        12,
+        18,
+        12
+      ],
+      "cost_ms": 21.8
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q35",
+      "type": "multi",
+      "question": "Service 和 DAO 层的方法命名，获取单个对象、获取多个对象、获取统计值分别用什么前缀？",
+      "expected_pages": [
+        6
+      ],
+      "hit_pages": [
+        6,
+        5,
+        14,
+        34,
+        20
+      ],
+      "cost_ms": 23.4
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q36",
+      "type": "multi",
+      "question": "非空代码块的大括号使用有哪些强制要求？",
+      "expected_pages": [
+        7
+      ],
+      "hit_pages": [
+        7,
+        8,
+        7,
+        17,
+        37
+      ],
+      "cost_ms": 19.7
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q36",
+      "type": "multi",
+      "question": "非空代码块的大括号使用有哪些强制要求？",
+      "expected_pages": [
+        7
+      ],
+      "hit_pages": [
+        7,
+        8,
+        17,
+        7,
+        21
+      ],
+      "cost_ms": 20.7
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q37",
+      "type": "multi",
+      "question": "关于线程和线程池，手册有哪些强制要求？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        15,
+        15,
+        15,
+        4,
+        16
+      ],
+      "cost_ms": 17.5
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q37",
+      "type": "multi",
+      "question": "关于线程和线程池，手册有哪些强制要求？",
+      "expected_pages": [
+        15
+      ],
+      "hit_pages": [
+        15,
+        15,
+        15,
+        4,
+        2
+      ],
+      "cost_ms": 18.3
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q38",
+      "type": "multi",
+      "question": "switch 块内的 case 和 default 有什么强制要求？",
+      "expected_pages": [
+        17
+      ],
+      "hit_pages": [
+        17,
+        21,
+        17,
+        10,
+        37
+      ],
+      "cost_ms": 17.1
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q38",
+      "type": "multi",
+      "question": "switch 块内的 case 和 default 有什么强制要求？",
+      "expected_pages": [
+        17
+      ],
+      "hit_pages": [
+        17,
+        21,
+        16,
+        24,
+        12
+      ],
+      "cost_ms": 17.9
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q39",
+      "type": "multi",
+      "question": "哪些内容必须使用 Javadoc 注释？",
+      "expected_pages": [
+        19
+      ],
+      "hit_pages": [
+        19,
+        31,
+        20,
+        19,
+        20
+      ],
+      "cost_ms": 17.1
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q39",
+      "type": "multi",
+      "question": "哪些内容必须使用 Javadoc 注释？",
+      "expected_pages": [
+        19
+      ],
+      "hit_pages": [
+        19,
+        20,
+        8,
+        19,
+        31
+      ],
+      "cost_ms": 17.8
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q40",
+      "type": "multi",
+      "question": "容易产生 NPE 的场景有哪些？",
+      "expected_pages": [
+        21,
+        22
+      ],
+      "hit_pages": [
+        31,
+        18,
+        15,
+        16,
+        31
+      ],
+      "cost_ms": 15.5
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q40",
+      "type": "multi",
+      "question": "容易产生 NPE 的场景有哪些？",
+      "expected_pages": [
+        21,
+        22
+      ],
+      "hit_pages": [
+        31,
+        21,
+        36,
+        12,
+        31
+      ],
+      "cost_ms": 16.1
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q41",
+      "type": "multi",
+      "question": "生产环境的日志级别和输出方式有什么要求？",
+      "expected_pages": [
+        23
+      ],
+      "hit_pages": [
+        23,
+        23,
+        23,
+        22,
+        33
+      ],
+      "cost_ms": 18.2
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q41",
+      "type": "multi",
+      "question": "生产环境的日志级别和输出方式有什么要求？",
+      "expected_pages": [
+        23
+      ],
+      "hit_pages": [
+        23,
+        23,
+        23,
+        22,
+        33
+      ],
+      "cost_ms": 19.1
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q42",
+      "type": "multi",
+      "question": "单元测试的 BCDE 原则分别指什么？",
+      "expected_pages": [
+        25
+      ],
+      "hit_pages": [
+        24,
+        25,
+        24,
+        25,
+        4
+      ],
+      "cost_ms": 16.3
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q42",
+      "type": "multi",
+      "question": "单元测试的 BCDE 原则分别指什么？",
+      "expected_pages": [
+        25
+      ],
+      "hit_pages": [
+        25,
+        24,
+        24,
+        25,
+        4
+      ],
+      "cost_ms": 16.9
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q43",
+      "type": "multi",
+      "question": "MySQL 索引规约有哪些强制要求？",
+      "expected_pages": [
+        28,
+        29
+      ],
+      "hit_pages": [
+        30,
+        28,
+        26,
+        13,
+        4
+      ],
+      "cost_ms": 15.0
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q43",
+      "type": "multi",
+      "question": "MySQL 索引规约有哪些强制要求？",
+      "expected_pages": [
+        28,
+        29
+      ],
+      "hit_pages": [
+        30,
+        28,
+        28,
+        2,
+        29
+      ],
+      "cost_ms": 15.6
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q44",
+      "type": "unanswerable",
+      "question": "Docker 镜像分层（layer）的实现原理是什么？",
+      "expected_pages": [],
+      "hit_pages": [
+        18,
+        33,
+        34,
+        18,
+        33
+      ],
+      "cost_ms": 16.1
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q44",
+      "type": "unanswerable",
+      "question": "Docker 镜像分层（layer）的实现原理是什么？",
+      "expected_pages": [],
+      "hit_pages": [
+        33,
+        34,
+        2,
+        33,
+        18
+      ],
+      "cost_ms": 16.8
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q45",
+      "type": "unanswerable",
+      "question": "Kubernetes 的 Pod 调度策略应该如何配置？",
+      "expected_pages": [],
+      "hit_pages": [
+        18,
+        21,
+        16,
+        22,
+        37
+      ],
+      "cost_ms": 15.4
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q45",
+      "type": "unanswerable",
+      "question": "Kubernetes 的 Pod 调度策略应该如何配置？",
+      "expected_pages": [],
+      "hit_pages": [
+        18,
+        35,
+        10,
+        35,
+        20
+      ],
+      "cost_ms": 16.1
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q46",
+      "type": "unanswerable",
+      "question": "Vue3 的响应式原理是如何实现的？",
+      "expected_pages": [],
+      "hit_pages": [
+        16,
+        13,
+        22,
+        15,
+        5
+      ],
+      "cost_ms": 17.4
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q46",
+      "type": "unanswerable",
+      "question": "Vue3 的响应式原理是如何实现的？",
+      "expected_pages": [],
+      "hit_pages": [
+        5,
+        22,
+        35,
+        16,
+        5
+      ],
+      "cost_ms": 18.3
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q47",
+      "type": "unanswerable",
+      "question": "机器学习模型过拟合应该怎么处理？",
+      "expected_pages": [],
+      "hit_pages": [
+        15,
+        17,
+        12,
+        15,
+        16
+      ],
+      "cost_ms": 18.5
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q47",
+      "type": "unanswerable",
+      "question": "机器学习模型过拟合应该怎么处理？",
+      "expected_pages": [],
+      "hit_pages": [
+        9,
+        13,
+        12,
+        20,
+        15
+      ],
+      "cost_ms": 19.2
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q48",
+      "type": "unanswerable",
+      "question": "MySQL 主从复制的延迟应该如何排查？",
+      "expected_pages": [],
+      "hit_pages": [
+        16,
+        24,
+        13,
+        30,
+        37
+      ],
+      "cost_ms": 17.8
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q48",
+      "type": "unanswerable",
+      "question": "MySQL 主从复制的延迟应该如何排查？",
+      "expected_pages": [],
+      "hit_pages": [
+        16,
+        30,
+        10,
+        20,
+        21
+      ],
+      "cost_ms": 18.6
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q49",
+      "type": "unanswerable",
+      "question": "Redis 集群的分片方案应该怎么设计？",
+      "expected_pages": [],
+      "hit_pages": [
+        12,
+        31,
+        10,
+        12,
+        28
+      ],
+      "cost_ms": 18.4
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q49",
+      "type": "unanswerable",
+      "question": "Redis 集群的分片方案应该怎么设计？",
+      "expected_pages": [],
+      "hit_pages": [
+        2,
+        5,
+        5,
+        34,
+        38
+      ],
+      "cost_ms": 19.1
+    },
+    {
+      "retriever": "dense_bge",
+      "id": "q50",
+      "type": "unanswerable",
+      "question": "HTTPS 的 TLS 握手过程是怎样的？",
+      "expected_pages": [],
+      "hit_pages": [
+        20,
+        7,
+        9,
+        28,
+        15
+      ],
+      "cost_ms": 18.0
+    },
+    {
+      "retriever": "dense_bm25_rrf",
+      "id": "q50",
+      "type": "unanswerable",
+      "question": "HTTPS 的 TLS 握手过程是怎样的？",
+      "expected_pages": [],
+      "hit_pages": [
+        15,
+        17,
+        21,
+        20,
+        2
+      ],
+      "cost_ms": 18.7
+    }
+  ]
+}

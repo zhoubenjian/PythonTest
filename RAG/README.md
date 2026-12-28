@@ -41,8 +41,9 @@
 | 拒答 | 可答题被误拒 | 0%（0/39） |
 | 性能 | 平均 / 最大延迟 | 653ms / 1571ms |
 
-对比实验见 `eval/compare_chunk_size.json`、`eval/compare_hybrid.json` 与 `eval/baseline_answer_*.json`：
-块长 300/500/800 中 500 最优；top_k 3/5/10 中取 5；TF-IDF 单路 vs TF-IDF+BM25 融合中融合最优。
+对比实验见 `eval/compare_chunk_size.json`、`eval/compare_hybrid.json`、`eval/compare_dense.json` 与 `eval/baseline_answer_*.json`：
+块长 300/500/800 中 500 最优；top_k 3/5/10 中取 5；TF-IDF 单路 vs TF-IDF+BM25 融合中融合最优；
+本地 BGE-small dense（recall@1 0.667）与 dense+BM25（0.821）均低于稀疏混合（0.897），见 `eval/dense_experiment.md`。
 
 > 口径说明：上表基于 2026-12 版 50 题（tune 35 / holdout 15）复跑，tune 用于选型、holdout 用于验收：
 > holdout（12 道可答）引用命中 100%、误拒 0%；tune（27 道可答）引用命中 96.3%。
@@ -163,7 +164,7 @@ python RAG/eval/compare_chunk_size.py
 
 | 决策 | 理由 |
 |---|---|
-| TF-IDF + BM25 而非 dense embedding | DeepSeek 无 embedding 接口；词袋 + BM25 可解释、零依赖、可离线。双路融合比单路 TF-IDF 的 recall@1 高 5 个点。代价是不懂语义，见「已知局限」 |
+| TF-IDF + BM25 而非 dense embedding | 实测本地 BGE-small dense：recall@1 0.667、dense+BM25 融合 0.821，均低于 TF-IDF+BM25 的 0.897；且 2.7ms vs 23ms。词袋 + BM25 可解释、零依赖、可离线。代价是不懂语义，见「已知局限」；实验见 `eval/dense_experiment.md` |
 | 双路 RRF 融合而非分数加权 | TF-IDF 余弦与 BM25 分数纲量不同，不能直接相加；RRF 只看排名，`score = Σ 1/(60+名次)`，无需调权重 |
 | char 2-3 gram 而非分词 | 中文分词会把「HashCode」切碎，导致召回骤降。同一份切块与检索下，仅改分词方式，18 题基线的 recall@1 从 0.36 升到 0.93 |
 | 块长 500 + 重叠 80 | 对比实验显示 500 在 recall@1 与 MRR 上优于 300 和 800；重叠保证答案不被切在边界 |

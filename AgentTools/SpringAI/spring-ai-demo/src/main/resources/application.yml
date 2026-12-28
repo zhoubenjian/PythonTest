@@ -1,0 +1,22 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    # 自动加载仓库根目录的 .env（.env 不提交进仓库，兜底读环境变量）
+    # 覆盖三种可能的工作目录：仓库根 / AgentTools/SpringAI(IDEA 打开此目录) / spring-ai-demo 模块
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../../.env[.properties]
+      - optional:file:../../../.env[.properties]
+  ai:
+    deepseek:
+      # 从环境变量或 .env 读取，不把密钥写进配置文件
+      api-key: ${DEEPSEEK_API_KEY}
+      chat:
+        options:
+          model: deepseek-chat
+
+# Python RAG 服务地址（本地 uvicorn :8000）
+rag:
+  base-url: http://127.0.0.1:8000
