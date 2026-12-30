@@ -15,6 +15,7 @@
 from collections import Counter
 import hashlib
 from pathlib import Path
+from page import Page
 import re
 
 import pymupdf
@@ -95,7 +96,7 @@ def _norm(line):
     return s
 
 
-def load_pages(pdf_path):
+def load_pages(pdf_path) -> list[Page]:
     """解析 PDF，返回 [{'page': int, 'text': str}]，page 从 1 开始。"""
     with pymupdf.open(pdf_path) as pdf:
         pages = []
