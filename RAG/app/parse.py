@@ -16,6 +16,7 @@ from collections import Counter
 import hashlib
 from pathlib import Path
 from page import Page
+from document import Document
 import re
 
 import pymupdf
@@ -27,7 +28,7 @@ PDF_PATH = PDF_DIR / 'AlibabaJavaDevelopmentManual.pdf'
 LEGACY_DOC_IDS = {PDF_PATH.name: 'ali_java_manual'}
 
 
-def iter_pdfs(pdf_dir=PDF_DIR):
+def iter_pdfs(pdf_dir: str | Path = PDF_DIR) -> list[Path]:
     """返回目录下所有 PDF（按文件名排序），不存在目录时明确报错。"""
     pdf_dir = Path(pdf_dir)
     if not pdf_dir.is_dir():
@@ -38,7 +39,7 @@ def iter_pdfs(pdf_dir=PDF_DIR):
     )
 
 
-def make_doc_id(pdf_path):
+def make_doc_id(pdf_path: str | Path) -> str:
     """从文件名生成稳定的 doc_id；中文/特殊字符文件名用哈希兜底。"""
     path = Path(pdf_path)
     if path.name in LEGACY_DOC_IDS:
@@ -49,7 +50,7 @@ def make_doc_id(pdf_path):
     return 'doc_' + hashlib.sha1(path.stem.encode('utf-8')).hexdigest()[:8]
 
 
-def load_documents(pdf_dir=PDF_DIR):
+def load_documents(pdf_dir: str | Path = PDF_DIR) -> list[Document]:
     """解析目录下所有 PDF，逐文档完成噪声清洗与文字层校验。
 
     返回：
@@ -84,19 +85,21 @@ def load_documents(pdf_dir=PDF_DIR):
     return docs
 
 
-def _norm(line):
+def _norm(line: str) -> str:
     """比对用的归一化：去空白 + 去行尾页码。
 
     这份 PDF 每页开头是「——禁止用于商业用途，违者必究——   3 / 35」，
     页码随页变化，所以整行精确匹配永远只出现 1 次，频次法会漏检。
     归一化掉空白和尾部 n/m 页码后才能聚成同一个噪声指纹。
     """
+    # 去除字符串中所有的空白字符
     s = re.sub(r'\s+', '', line)
+    # 去除字符串结尾处的“数字/数字”格式内容
     s = re.sub(r'\d+/\d+$', '', s)
     return s
 
 
-def load_pages(pdf_path) -> list[Page]:
+def load_pages(pdf_path: str | Path) -> list[Page]:
     """解析 PDF，返回 [{'page': int, 'text': str}]，page 从 1 开始。"""
     with pymupdf.open(pdf_path) as pdf:
         pages = []
@@ -107,7 +110,10 @@ def load_pages(pdf_path) -> list[Page]:
         return pages
 
 
-def find_repeated_lines(pages, min_ratio=0.6):
+def find_repeated_lines(
+        pages: list[Page],
+        min_ratio: float = 0.6
+) -> set[str]:
     """找出在超过 min_ratio 比例的页面里都出现的短行，视为页眉页脚。"""
     counter = Counter()
     for p in pages:
@@ -118,7 +124,10 @@ def find_repeated_lines(pages, min_ratio=0.6):
     return {line for line, cnt in counter.items() if cnt >= threshold and len(line) <= 80}
 
 
-def clean_pages(pages, noise_lines):
+def clean_pages(
+        pages: list[Page],
+        noise_lines: set[str]
+) -> list[Page]:
     """把页眉页脚从每页文本里剔除，返回新的 pages。"""
     result = []
     for p in pages:
@@ -128,7 +137,10 @@ def clean_pages(pages, noise_lines):
     return result
 
 
-def assert_text_layer(pages, min_avg_chars=20):
+def assert_text_layer(
+        pages: list[Page],
+        min_avg_chars: int = 20
+) -> None:
     """确认 PDF 有文字层，否则抛 ValueError（用于识别扫描件）。"""
     total = sum(len(p['text']) for p in pages)
     avg = total / len(pages) if pages else 0
