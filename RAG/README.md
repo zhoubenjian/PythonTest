@@ -25,9 +25,9 @@
 |---|---|
 | 评测集 | 50 题：tune 35（选型）/ holdout 15（验收，选型阶段不看） |
 | holdout 验收 | 12 道可答题：引用命中 **100%**、误拒 **0%** |
-| 全量指标 | recall@1 0.897 / @5 1.0 / MRR 0.929；拒答 11/11；引用 97.4%；误拒 1/39（2.6%）；延迟随模型 API 波动（单次约 3.3s） |
-| 已知失败 | q20「常量命名规则」被误拒（gold 第 4 页），此前表现为引用第 6 页，见 `eval/error_analysis.md` |
-| 复现 | `python RAG/eval/run_hybrid_eval.py`、`run_answer_eval.py --top-k 5` |
+| 全量指标 | recall@1 0.897 / @5 1.0 / MRR 0.929；拒答 11/11；引用 97.4%；误拒 0/39（0%）；延迟随模型 API 波动（单次约 1.7s） |
+| 已知失败 | q20「常量命名规则」引用第 6 页（gold 第 4 页），此前一次表现为误拒，见 `eval/error_analysis.md` |
+| 复现 | `python RAG/eval/run_hybrid_eval.py`、`run_answer_eval.py --top-k 5`、`run_citation_check.py` |
 
 ## 效果指标
 
@@ -37,22 +37,25 @@
 |---|---|---|
 | 检索 | recall@1 / recall@5 / MRR | 0.897 / 1.0 / 0.929 |
 | 回答 | 引用指向正确页码 | 97.4%（38/39） |
+| 回答 | 引用块支撑答案（LLM-as-judge） | 100%（39/39，见 `eval/citation_check.json`） |
 | 拒答 | 不可答题正确拒答 | 100%（11/11） |
-| 拒答 | 可答题被误拒 | 2.6%（1/39，q20） |
-| 性能 | 平均 / 最大延迟 | 3277ms / 6220ms（DeepSeek API 波动；历史 653ms / 1571ms） |
+| 拒答 | 可答题被误拒 | 0%（0/39） |
+| 性能 | 平均 / 最大延迟 | 1749ms / 2896ms（DeepSeek API 波动；历史 653ms / 1571ms） |
 
 对比实验见 `eval/compare_chunk_size.json`、`eval/compare_hybrid.json`、`eval/compare_dense.json` 与 `eval/baseline_answer_*.json`：
 块长 300/500/800 中 500 最优；top_k 3/5/10 中取 5；TF-IDF 单路 vs TF-IDF+BM25 融合中融合最优；
 本地 BGE-small dense（recall@1 0.667）与 dense+BM25（0.821）均低于稀疏混合（0.897），见 `eval/dense_experiment.md`。
 
 > 口径说明：上表基于 2026-12 版 50 题（tune 35 / holdout 15）复跑，tune 用于选型、holdout 用于验收：
-> holdout（12 道可答）引用命中 100%、误拒 0%；tune（27 道可答）引用命中 96.3%、误拒 1 题（q20）。
+> holdout（12 道可答）引用命中 100%、误拒 0%；tune（27 道可答）引用命中 96.3%、误拒 0（q20 引用错页）。
 > 块数为 113（代码主导块二次切分后由 101 增加），page 级 recall@5 到 1.0 有一部分是块变多
 > 带来的（同一页更容易被覆盖），不能全算算法提升；可比的硬证据是误拒题 q24 从「检索不到」
-> 变为第 4 名、引用命中率 94.9% → 97.4%。误拒 1/39（q20）为本次多文档版复跑结果，拒答判定依赖
-> 模型输出，跨运行会在 0～2.6% 波动（此前一次为 0/39），不要把单次数值当成稳定保证。错误分析见
+> 变为第 4 名、引用命中率 94.9% → 97.4%。q20 的失败形式受模型输出影响，三次复跑分别是引用错页 /
+> 误拒 / 引用错页，误拒率在 0%～2.6% 波动，不要把单次数值当成稳定保证。错误分析见
 > `eval/error_analysis.md`。多文档版重建索引后，hybrid recall@1/@5 不变、MRR 0.930 → 0.929
 > （TF-IDF 单路受 8000 词表上限截断影响 0.872 → 0.846），融合结论不变。
+> 引用支撑率 100% 为 LLM-as-judge 自评（裁判与生成同为 DeepSeek，可能偏宽松），只说明「引用块内容
+> 能支撑答案」，不等于「引用了 gold 页」，仍需人工抽检；脚本见 `eval/run_citation_check.py`。
 
 ## 数据流
 

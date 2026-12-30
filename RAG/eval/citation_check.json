@@ -1,0 +1,464 @@
+{
+  "meta": {
+    "created": "2026-12-30T09:53:59",
+    "source": "baseline_answer_hybrid_top5.json",
+    "method": "LLM-as-judge（DeepSeek），逐题判断引用块是否支撑答案",
+    "note": "supported 才算通过；partial 单独列出，避免宽松放水。"
+  },
+  "summary": {
+    "judged": 39,
+    "supported": 39,
+    "partial": 0,
+    "unsupported": 0,
+    "invalid": 0,
+    "support_rate": 1.0,
+    "supported_plus_partial_rate": 1.0
+  },
+  "skipped": [
+    {
+      "id": "q15",
+      "reason": "不可答"
+    },
+    {
+      "id": "q16",
+      "reason": "不可答"
+    },
+    {
+      "id": "q17",
+      "reason": "不可答"
+    },
+    {
+      "id": "q18",
+      "reason": "不可答"
+    },
+    {
+      "id": "q44",
+      "reason": "不可答"
+    },
+    {
+      "id": "q45",
+      "reason": "不可答"
+    },
+    {
+      "id": "q46",
+      "reason": "不可答"
+    },
+    {
+      "id": "q47",
+      "reason": "不可答"
+    },
+    {
+      "id": "q48",
+      "reason": "不可答"
+    },
+    {
+      "id": "q49",
+      "reason": "不可答"
+    },
+    {
+      "id": "q50",
+      "reason": "不可答"
+    }
+  ],
+  "details": [
+    {
+      "id": "q01",
+      "question": "重写了 equals 之后还必须重写哪个方法？",
+      "answer": "重写了 equals 之后必须重写 hashCode [1]。",
+      "citations": [
+        12
+      ],
+      "verdict": "supported",
+      "reason": "资料明确写到：只要重写equals，就必须重写hashCode。"
+    },
+    {
+      "id": "q02",
+      "question": "ArrayList 的 subList 结果可以强转成 ArrayList 吗？会怎样？",
+      "answer": "不可以强转。ArrayList 的 subList 结果强转成 ArrayList 会抛出 ClassCastException 异常，即 java.util.RandomAccessSubList cannot be cast to java.util.ArrayList [1]。",
+      "citations": [
+        12
+      ],
+      "verdict": "supported",
+      "reason": "答案结论与资料第12页第2条完全一致，含异常类型与类名"
+    },
+    {
+      "id": "q03",
+      "question": "手册允许用异常来做流程控制或条件控制吗？",
+      "answer": "不允许。手册规定异常不要用来做流程控制、条件控制，因为异常的处理效率比条件分支低 [1]。",
+      "citations": [
+        21
+      ],
+      "verdict": "supported",
+      "reason": "资料明确写明异常不要用于流程控制、条件控制，因处理效率比条件分支低，与答案一致。"
+    },
+    {
+      "id": "q04",
+      "question": "可以在 finally 块里写 return 吗？为什么？",
+      "answer": "不可以。[1]\n\n原因是：finally 块中的 return 返回后方法会结束执行，不会再执行 try 块中的 return 语句。[1]",
+      "citations": [
+        21
+      ],
+      "verdict": "supported",
+      "reason": "资料第7条明确禁止finally用return并给出原因，答案逐句对应"
+    },
+    {
+      "id": "q05",
+      "question": "数据库表名可以使用复数名词吗？",
+      "answer": "不可以。资料规定“表名不使用复数名词”，表名应仅表示表里面的实体内容，不应表示实体数量 [1]。",
+      "citations": [
+        27
+      ],
+      "verdict": "supported",
+      "reason": "资料明确规定表名不使用复数名词，并说明表名仅表示实体内容而非数量，结论与依据完全对应。"
+    },
+    {
+      "id": "q06",
+      "question": "表达「是否」概念的数据库字段应该怎么命名、用什么数据类型？",
+      "answer": "表达「是否」概念的数据库字段必须使用 `is_xxx` 的方式命名，数据类型为 `unsigned tinyint`（1 表示是，0 表示否）[1]。资料还提到，数据库字段必须加 `is_`，而 POJO 类的布尔属性不能加 `is`，需在 resultMap 中进行字段与属性之间的映射 [2]。此外，2017 版规约更新中明确「数据库表示删除概念的字段名为 is_deleted」[5]。",
+      "citations": [
+        27,
+        31,
+        37
+      ],
+      "verdict": "supported",
+      "reason": "命名、数据类型、POJO映射及is_deleted均可在资料中找到对应表述"
+    },
+    {
+      "id": "q07",
+      "question": "存储小数应该用什么数据类型？为什么不能用 float 和 double？",
+      "answer": "存储小数应使用 decimal 类型，禁止使用 float 和 double [1]。原因是 float 和 double 在存储时存在精度损失问题，很可能在比较值时得到不正确的结果 [1]。",
+      "citations": [
+        27
+      ],
+      "verdict": "supported",
+      "reason": "答案结论与资料第6条完全对应，含decimal、禁用float/double及精度损失原因"
+    },
+    {
+      "id": "q08",
+      "question": "主键索引、唯一索引、普通索引分别应该如何命名？",
+      "answer": "主键索引名为 pk_字段名；唯一索引名为 uk_字段名；普通索引名为 idx_字段名。[3]",
+      "citations": [
+        27
+      ],
+      "verdict": "supported",
+      "reason": "资料第5条明确给出主键、唯一、普通索引的命名规则，与答案逐字一致。"
+    },
+    {
+      "id": "q09",
+      "question": "如果类成员方法只供类内部调用，访问修饰符应该是什么？",
+      "answer": "类成员方法只供类内部调用，必须是private。[1]",
+      "citations": [
+        12
+      ],
+      "verdict": "supported",
+      "reason": "答案与资料第7条原文一致，直接对应"
+    },
+    {
+      "id": "q10",
+      "question": "关于 try-catch 的写法，手册有哪些强制要求？",
+      "answer": "资料中关于 try-catch 写法的强制要求如下：\n\n1. 可以通过预先检查规避的 RuntimeException（如 IndexOutOfBoundsException、NullPointerException）不应通过 catch 来处理 [1]。\n2. 异常不要用来做流程控制、条件控制 [1]。\n3. 不要对大段代码进行 try-catch，catch 时需区分稳定代码和非稳定代码，对非稳定代码尽可能区分异常类型再做对应处理 [1]。\n4. 捕获异常是为了处理它，不要捕获后什么都不处理就抛弃；如果不想处理，应将该异常抛给调用者 [1]。\n5. try 块放在事务代码中时，catch 异常后如需回滚事务，一定要注意手动回滚事务 [2]。\n6. finally 块必须对资源对象、流对象进行关闭，有异常也要做 try-catch（JDK7 及以上可使用 try-with-resources）[2]。\n7. 不能在 finally 块中使用 return [2]。\n8. 捕获异常与抛异常必须完全匹配，或捕获异常是抛异常的父类 [2]。\n\n此外，资料中还有一条相关推荐（非强制）：循环体中的不必要的 try-catch 操作应尽量移至循环体外处理 [3]。",
+      "citations": [
+        18,
+        21
+      ],
+      "verdict": "supported",
+      "reason": "8条强制要求及推荐均能在资料中找到对应原文，内容一致"
+    },
+    {
+      "id": "q11",
+      "question": "MySQL 建表时对表名和字段名的命名有哪些强制要求？",
+      "answer": "MySQL 建表时对表名和字段名的强制命名要求如下：\n\n1. 表达是与否概念的字段，必须使用 is_xxx 的方式命名，数据类型是 unsigned tinyint（1 表示是，0 表示否）[1]。\n2. 表名、字段名必须使用小写字母或数字，禁止出现数字开头，禁止两个下划线中间只出现数字；数据库名、表名、字段名都不允许出现任何大写字母 [1]。\n3. 表名不使用复数名词 [1][2]。\n4. 禁用保留字，如 desc、range、match、delayed 等，需参考 MySQL 官方保留字 [2]。\n5. 主键索引名为 pk_字段名；唯一索引名为 uk_字段名；普通索引名为 idx_字段名 [2]。\n6. 表必备三字段：id、gmt_create、gmt_modified，其中 id 必为主键，类型为 unsigned bigint、单表时自增、步长为 1 [2][5]。",
+      "citations": [
+        27
+      ],
+      "verdict": "supported",
+      "reason": "六条结论均可在引用资料第27页对应找到依据"
+    },
+    {
+      "id": "q12",
+      "question": "哪些情况下必须重写 hashCode 和 equals？",
+      "answer": "根据资料，以下情况必须重写 hashCode 和 equals：\n\n1. 只要重写 equals，就必须重写 hashCode [1]。\n2. 因为 Set 存储的是不重复的对象，依据 hashCode 和 equals 进行判断，所以 Set 存储的对象必须重写这两个方法 [1]。\n3. 如果自定义对象做为 Map 的键，那么必须重写 hashCode 和 equals [1]。",
+      "citations": [
+        12
+      ],
+      "verdict": "supported",
+      "reason": "三条结论均与资料中集合处理规则第1）2）3）条一一对应。"
+    },
+    {
+      "id": "q13",
+      "question": "应用分层中 Manager 层的主要职责是什么？",
+      "answer": "Manager 层是通用业务处理层，其特征包括：1）对第三方平台封装的层，预处理返回结果及转化异常信息；2）对Service 层通用能力的下沉，如缓存方案、中间件通用处理；3）与DAO 层交互，对多个DAO 的组合复用 [2]。",
+      "citations": [
+        33
+      ],
+      "verdict": "supported",
+      "reason": "答案三点均与资料第33页Manager层特征原文一致"
+    },
+    {
+      "id": "q14",
+      "question": "分层架构中，DAO 层和 Service 层的异常与日志处理有什么区别？",
+      "answer": "分层架构中，DAO 层和 Service 层的异常与日志处理区别如下：\n\n1. **DAO 层**：产生的异常类型很多，无法用细粒度异常进行 catch，应使用 `catch(Exception e)` 方式并 `throw new DAOException(e)`；**不需要打印日志**，因为日志在 Manager/Service 层一定会被捕获并写入日志文件，若同台服务器再打日志会浪费性能和存储 [1]。\n\n2. **Service 层**：出现异常时，**必须记录出错日志到磁盘**，尽可能带上参数信息，相当于保护案发现场 [1]。\n\n补充：如果 Manager 层与 Service 同机部署，日志方式与 DAO 层处理一致；若单独部署，则采用与 Service 一致的处理方式 [1]。",
+      "citations": [
+        33
+      ],
+      "verdict": "supported",
+      "reason": "答案各条结论均与第33页分层异常处理规约原文对应，属同义改写"
+    },
+    {
+      "id": "q19",
+      "question": "类名的命名应该使用什么风格？有哪些例外？",
+      "answer": "类名应使用 UpperCamelCase 风格，必须遵从驼峰形式 [3]。例外情形为 DO、BO、DTO、VO、AO [3]。",
+      "citations": [
+        4
+      ],
+      "verdict": "supported",
+      "reason": "资料明确类名用UpperCamelCase，并列举DO/BO/DTO/VO/AO为例外，答案与之对应。"
+    },
+    {
+      "id": "q20",
+      "question": "常量的命名规则是什么？",
+      "answer": "常量的命名规则如下：\n\n- 根据资料[1]“(二) 常量定义”部分，仅提到一条强制规则：不允许任何魔法值（即未经定义的常量）直接出现在代码中 [1]。\n- 资料中还提到接口中如必须定义变量，应是“整个应用的基础常量”，但未给出具体的常量命名格式规则 [3]。\n\n关于常量的具体命名格式（如全大写、下划线分隔等）要求，资料中未找到。",
+      "citations": [
+        5,
+        6
+      ],
+      "verdict": "supported",
+      "reason": "答案各结论均对应资料：魔法值、接口基础常量及未给出命名格式的说法均属实。"
+    },
+    {
+      "id": "q21",
+      "question": "POJO 类中布尔类型的变量，命名时要不要加 is 前缀？为什么？",
+      "answer": "POJO 类中布尔类型的变量不要加 is 前缀 [1][3]。原因是：部分框架在解析时会引起序列化错误 [1]；另外，数据库字段必须加 is_\\n，需要通过 resultMap 在字段与属性之间进行映射 [3]。",
+      "citations": [
+        4,
+        31
+      ],
+      "verdict": "supported",
+      "reason": "答案中不加is前缀、序列化错误、数据库字段加is_及resultMap映射均在资料中有对应原文"
+    },
+    {
+      "id": "q22",
+      "question": "long 或 Long 初始赋值时，应该用大写的 L 还是小写的 l？",
+      "answer": "应该使用大写的 L，不能使用小写的 l，因为小写容易跟数字 1 混淆，造成误解 [1]。",
+      "citations": [
+        6
+      ],
+      "verdict": "supported",
+      "reason": "资料明确指出 long/Long 初始赋值用大写 L，不用小写 l，因易与数字1混淆"
+    },
+    {
+      "id": "q23",
+      "question": "代码缩进使用几个空格？可以使用 tab 吗？",
+      "answer": "代码缩进采用 4 个空格，禁止使用 tab 字符 [1]。",
+      "citations": [
+        7
+      ],
+      "verdict": "supported",
+      "reason": "资料明确“采用4个空格缩进，禁止使用tab字符”，答案完全对应"
+    },
+    {
+      "id": "q24",
+      "question": "单行代码的字符数上限是多少？",
+      "answer": "单行代码的字符数上限不超过120 个 [5]。",
+      "citations": [
+        8
+      ],
+      "verdict": "supported",
+      "reason": "资料明确规定单行字符数限制不超过120个，与答案一致"
+    },
+    {
+      "id": "q25",
+      "question": "线程池可以用 Executors 创建吗？应该怎么创建？",
+      "answer": "线程池不允许使用 Executors 去创建，而是通过 ThreadPoolExecutor 的方式创建 [1]。这样处理可以让编写的同学更加明确线程池的运行规则，规避资源耗尽的风险 [1]。\n\n资料说明 Executors 返回的线程池对象存在弊端：FixedThreadPool 和 SingleThreadPool 允许的请求队列长度为 Integer.MAX_VALUE，可能会堆积大量请求从而导致 OOM；CachedThreadPool 和 ScheduledThreadPool 允许创建的线程数量为 Integer.MAX_VALUE，可能会创建大量线程从而导致 OOM [1]。\n\n此外，创建线程或线程池时应指定有意义的线程名称，方便出错时回溯 [3]。",
+      "citations": [
+        15
+      ],
+      "verdict": "supported",
+      "reason": "答案各结论均可在第15页资料中逐句对应，含Executors弊端及线程名称建议。"
+    },
+    {
+      "id": "q26",
+      "question": "SimpleDateFormat 可以定义为 static 变量吗？",
+      "answer": "根据资料，SimpleDateFormat 是线程不安全的类，一般不要定义为 static 变量；如果定义为 static，必须加锁，或者使用 DateUtils 工具类 [1]。",
+      "citations": [
+        15
+      ],
+      "verdict": "supported",
+      "reason": "资料明确写明该类线程不安全、不宜static、需加锁或用DateUtils，答案完全对应"
+    },
+    {
+      "id": "q27",
+      "question": "对多个资源、数据库表或对象同时加锁时，需要注意什么？",
+      "answer": "对多个资源、数据库表、对象同时加锁时，需要保持一致的加锁顺序，否则可能会造成死锁 [1]。",
+      "citations": [
+        16
+      ],
+      "verdict": "supported",
+      "reason": "答案与资料第7条表述一致，结论直接有依据"
+    },
+    {
+      "id": "q28",
+      "question": "if-else 嵌套的层数有什么限制？",
+      "answer": "根据资料，对于 if-else 嵌套层数有以下要求：\n\n- 【强制】避免后续代码维护困难，如果非得使用 if()...else if()...else... 方式表达逻辑，请勿超过 3 层 [1]。\n- 超过 3 层的 if-else 逻辑判断代码，可以使用卫语句、策略模式、状态模式等来实现 [2]。",
+      "citations": [
+        17
+      ],
+      "verdict": "supported",
+      "reason": "两条结论均能在资料第17页找到对应原文，属同义改写。"
+    },
+    {
+      "id": "q29",
+      "question": "类、类属性、类方法的注释必须使用什么格式？",
+      "answer": "类、类属性、类方法的注释必须使用 Javadoc 规范，使用 `/**内容*/` 格式，不得使用 `// xxx` 方式 [1]。",
+      "citations": [
+        19
+      ],
+      "verdict": "supported",
+      "reason": "答案与资料第1条完全对应，格式和禁令均一致"
+    },
+    {
+      "id": "q30",
+      "question": "应用中可以依赖具体日志实现（如 Logback）的 API 吗？",
+      "answer": "不可以。规程要求应用中不可直接使用日志系统（Log4j、Logback）中的API，而应依赖使用日志框架SLF4J 中的API，采用门面模式，以利于维护和各 类日志处理方式的统一 [2][1]。",
+      "citations": [
+        22
+      ],
+      "verdict": "supported",
+      "reason": "资料明确写明应用不可直接用Log4j、Logback的API，应依赖SLF4J的门面模式"
+    },
+    {
+      "id": "q31",
+      "question": "日志文件至少要保存多少天？为什么？",
+      "answer": "日志文件推荐至少保存 15 天 [1]。原因是有些异常具备以“周”为频次发生的特点 [1]。",
+      "citations": [
+        22
+      ],
+      "verdict": "supported",
+      "reason": "资料明确写日志推荐至少保存15天，因异常有以周为频次发生特点。"
+    },
+    {
+      "id": "q32",
+      "question": "单元测试的 AIR 原则指什么？",
+      "answer": "单元测试的 AIR 原则指：A：Automatic（自动化）、I：Independent（独立性）、R：Repeatable（可重复）[1]。好的单元测试宏观上具有自动化、独立性、可重复执行的特点，且好的单元测试在线上运行时感觉像空气（AIR）一样并不存在，但在测试质量保障上非常关键[1]。",
+      "citations": [
+        24
+      ],
+      "verdict": "supported",
+      "reason": "答案的A/I/R含义及“像空气一样”的比喻均直接见于资料第24页原文"
+    },
+    {
+      "id": "q33",
+      "question": "单元测试代码必须写在哪个目录？",
+      "answer": "单元测试代码必须写在 `src/test/java` 目录，不允许写在业务代码目录下 [2]。",
+      "citations": [
+        24
+      ],
+      "verdict": "supported",
+      "reason": "资料第7条明确要求单元测试代码必须写在src/test/java，不允许写在业务代码目录下"
+    },
+    {
+      "id": "q34",
+      "question": "用户手机号码在页面上可以直接展示吗？",
+      "answer": "用户手机号码在页面上不可以直接展示，必须对展示数据进行脱敏。资料中的说明示例为查看个人手机号码会显示成 158****9119，隐藏中间 4 位，以防止隐私泄露。[1]",
+      "citations": [
+        26
+      ],
+      "verdict": "supported",
+      "reason": "资料明确规定敏感数据禁止直接展示，须脱敏，并附手机号示例158****9119"
+    },
+    {
+      "id": "q35",
+      "question": "Service 和 DAO 层的方法命名，获取单个对象、获取多个对象、获取统计值分别用什么前缀？",
+      "answer": "根据资料，Service/DAO 层方法命名规约中：\n\n- 获取单个对象的方法用 get 做前缀 [1]；\n- 获取多个对象的方法用 list 做前缀 [1]；\n- 获取统计值的方法用 count 做前缀 [1]。",
+      "citations": [
+        6
+      ],
+      "verdict": "supported",
+      "reason": "资料原文明确列出get、list、count三个前缀，与答案逐条一致"
+    },
+    {
+      "id": "q36",
+      "question": "非空代码块的大括号使用有哪些强制要求？",
+      "answer": "非空代码块的大括号使用有以下强制要求：\n\n1. 左大括号前不换行 [1][2]；\n2. 左大括号后换行 [1][2]；\n3. 右大括号前换行 [3][2]；\n4. 右大括号后还有 else 等代码则不换行 [3][2]；表示终止的右大括号后必须换行 [3][2]。\n\n此外，大括号内为空时，简洁地写成{}即可，不需要换行 [1]。",
+      "citations": [
+        7,
+        8
+      ],
+      "verdict": "supported",
+      "reason": "五条强制要求及空代码块写法均可在资料中找到对应表述。"
+    },
+    {
+      "id": "q37",
+      "question": "关于线程和线程池，手册有哪些强制要求？",
+      "answer": "根据资料，手册中关于线程和线程池的强制要求有：\n\n1. 线程资源必须通过线程池提供，不允许在应用中自行显式创建线程；说明中指出不使用线程池可能因创建大量同类线程而导致消耗完内存或\"过度切换\"问题 [1]。\n\n2. 线程池不允许使用 Executors 去创建，而是通过 ThreadPoolExecutor 的方式创建，以明确线程池运行规则、规避资源耗尽风险；说明中列举了 FixedThreadPool 和 SingleThreadPool 请求队列长度为 Integer.MAX_VALUE 可能堆积大量请求导致 OOM，CachedThreadPool 和 ScheduledThreadPool 允许创建线程数量为 Integer.MAX_VALUE 可能创建大量线程导致 OOM [2]。\n\n3. SimpleDateFormat 是线程不安全的类，一般不要定义为 static 变量，如果定义为 static，必须加锁，或者使用 DateUtils 工具类 [2]。\n\n4. 获取单例对象需要保证线程安全，其中的方法也要保证线程安全；资源驱动类、工具类、单例工厂类都需要注意 [3]。\n\n5. 创建线程或线程池时请指定有意义的线程名称，方便出错时回溯 [3]。",
+      "citations": [
+        15
+      ],
+      "verdict": "supported",
+      "reason": "5条结论均能在资料中找到对应强制条款及说明，无超出内容的推断。"
+    },
+    {
+      "id": "q38",
+      "question": "switch 块内的 case 和 default 有什么强制要求？",
+      "answer": "根据资料 [1]：\n\n- 在一个 switch 块内，每个 case 要么通过 break/return 等来终止，要么注释说明程序将继续执行到哪一个 case 为止 [1]。\n- 在一个 switch 块内，都必须包含一个 default 语句并且放在最后，即使它什么代码也没有 [1]。",
+      "citations": [
+        17
+      ],
+      "verdict": "supported",
+      "reason": "答案两条均与资料中switch块强制要求原文一致，无额外推断。"
+    },
+    {
+      "id": "q39",
+      "question": "哪些内容必须使用 Javadoc 注释？",
+      "answer": "根据资料，必须使用 Javadoc 注释的内容包括：\n\n1. 类、类属性、类方法必须使用 Javadoc 规范，使用 `/**内容*/` 格式，不得使用 `// xxx` 方式 [1]。\n2. 所有的抽象方法（包括接口中的方法）必须要用 Javadoc 注释，除返回值、参数、异常说明外，还必须指出该方法做什么事情、实现什么功能 [1]。\n3. 接口类中的方法和属性不要加任何修饰符号，并加上有效的 Javadoc 注释 [3]。",
+      "citations": [
+        5,
+        19
+      ],
+      "verdict": "supported",
+      "reason": "三条均能在引用资料第19页第1、2条及第5页第13条找到对应原文，未超出资料范围。"
+    },
+    {
+      "id": "q40",
+      "question": "容易产生 NPE 的场景有哪些？",
+      "answer": "根据资料，容易产生 NPE 的场景包括：\n\n1. 返回类型为基本数据类型，return 包装数据类型的对象时，自动拆箱有可能产生 NPE（例如 `public int f() { return Integer 对象 }`，如果为 null，自动拆箱抛 NPE）[1]。\n2. 数据库的查询结果可能为 null [2]。\n3. 集合里的元素即使 isNotEmpty，取出的数据元素也可能为 null [2]。\n4. 远程调用返回对象时，一律要求进行空指针判断，防止 NPE [2]。\n5. 对于 Session 中获取的数据，建议做 NPE 检查，避免空指针 [2]。\n6. 级联调用 `obj.getA().getB().getC()`，一连串调用易产生 NPE [2]。\n\n资料还提到，调用方需要对方法返回值进行 null 判断防止 NPE，因为被调用方法即使返回空集合或空对象，也要考虑远程调用失败、序列化失败、运行时异常等场景返回 null 的情况 [3]。正例是使用 JDK8 的 Optional 类来防止 NPE 问题 [2]。",
+      "citations": [
+        21,
+        22
+      ],
+      "verdict": "supported",
+      "reason": "答案六类场景及Optional、调用方判空均能在资料第21-22页找到对应表述"
+    },
+    {
+      "id": "q41",
+      "question": "生产环境的日志级别和输出方式有什么要求？",
+      "answer": "根据资料，生产环境日志级别和输出方式的要求如下：\n\n1. 生产环境禁止输出 debug 日志 [1]。\n2. 有选择地输出 info 日志 [1]。\n3. 如果使用 warn 记录刚上线时的业务行为信息，要注意日志输出量，避免撑爆服务器磁盘，并及时删除这些观察日志 [1]。\n4. 对 trace/debug/info 级别的日志输出，必须使用条件输出形式或者使用占位符的方式 [4]。\n5. error 级别只记录系统逻辑出错、异常等重要的错误信息；如非必要，不要在用户输入参数错误等场景打出 error 级别 [2]。",
+      "citations": [
+        23
+      ],
+      "verdict": "supported",
+      "reason": "五条结论均可在引用资料逐句对应，无超出推断。"
+    },
+    {
+      "id": "q42",
+      "question": "单元测试的 BCDE 原则分别指什么？",
+      "answer": "单元测试的 BCDE 原则指：[2]\n\n- **B：Border**，边界值测试，包括循环边界、特殊取值、特殊时间点、数据顺序等 [2]\n- **C：Correct**，正确的输入，并得到预期的结果 [2]\n- **D：Design**，与设计文档相结合，来编写单元测试 [2]\n- **E：Error**，强制错误信息输入（如：非法数据、异常流程、非业务允许输入等），并得到预期的结果 [2]",
+      "citations": [
+        25
+      ],
+      "verdict": "supported",
+      "reason": "答案逐条对应资料第9条BCDE原则的内容，无超出"
+    },
+    {
+      "id": "q43",
+      "question": "MySQL 索引规约有哪些强制要求？",
+      "answer": "根据资料，MySQL 索引规约中的强制要求包括：\n\n1. 业务上具有唯一特性的字段，即使是多个字段的组合，也必须建成唯一索引 [2]。\n2. 超过三个表禁止 join；需要 join 的字段，数据类型必须绝对一致；多表关联查询时，保证被关联的字段需要有索引 [2]。\n3. 在 varchar 字段上建立索引时，必须指定索引长度，没必要对全字段建立索引，根据实际文本区分度决定索引长度即可 [2]。\n4. 页面搜索严禁左模糊或者全模糊，如果需要请走搜索引擎来解决 [4]。\n\n资料中未找到索引规约的其他强制要求。",
+      "citations": [
+        28,
+        29
+      ],
+      "verdict": "supported",
+      "reason": "四条强制要求均逐条对应资料第28-29页索引规约1-4条，无超出内容。"
+    }
+  ]
+}
