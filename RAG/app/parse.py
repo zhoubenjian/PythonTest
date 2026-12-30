@@ -97,14 +97,13 @@ def _norm(line):
 
 def load_pages(pdf_path):
     """解析 PDF，返回 [{'page': int, 'text': str}]，page 从 1 开始。"""
-    doc = pymupdf.open(pdf_path)
-    pages = []
-    for i in range(doc.page_count):
-        page = doc.load_page(i)
-        text = page.get_text('text')
-        pages.append({'page': i + 1, 'text': text})
-    doc.close()
-    return pages
+    with pymupdf.open(pdf_path) as pdf:
+        pages = []
+        for i in range(pdf.page_count):
+            page = pdf.load_page(i)
+            text = page.get_text('text')
+            pages.append({'page': i + 1, 'text': text})
+        return pages
 
 
 def find_repeated_lines(pages, min_ratio=0.6):

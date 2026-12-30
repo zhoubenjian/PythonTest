@@ -19,8 +19,8 @@ os.environ["HF_HUB_DISABLE_XET"] = "1"
 from huggingface_hub import snapshot_download
 
 
-repo_id = "BAAI/bge-small-zh-v1.5"    # "sentence-transformers/all-MiniLM-L6-v2"
-local_model_dir = r"../local_models/bge-small-zh-v1.5"    # r"../local_models/all-MiniLM-L6-v2"
+repo_id = "BAAI/bge-reranker-base"    # "sentence-transformers/all-MiniLM-L6-v2"    "BAAI/bge-small-zh-v1.5"
+local_model_dir = r"../local_models/bge-reranker-base"    # r"../local_models/all-MiniLM-L6-v2"
 
 snapshot_download(
     repo_id = repo_id,
