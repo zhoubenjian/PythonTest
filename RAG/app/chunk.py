@@ -20,6 +20,8 @@
 """
 import hashlib
 import re
+from page import Page
+from typing import TypedDict
 
 from parse import PDF_PATH, assert_text_layer, clean_pages, find_repeated_lines, load_pages
 
@@ -28,7 +30,19 @@ MAX_CHARS = 500
 OVERLAP = 80
 
 
-def _split_by_punct(para, max_chars):
+class Chunk(TypedDict):
+    id: str
+    doc_id: str
+    doc_name: str
+    page: int
+    order: int
+    text: str
+
+
+def _split_by_punct(
+        para: str,
+        max_chars: int
+) -> list[str]:
     """把一个超长段落按句号/分号/问号/感叹号切成不超过 max_chars 的句子。"""
     sentences = re.split(r'(?<=[。！？；;])\s*', para)
     sentences = [s.strip() for s in sentences if s.strip()]
@@ -61,12 +75,12 @@ RULE_RE = re.compile(r'\d+\s*[\.、]\s*【(?:强制|推荐|参考)】')
 CODE_MARKERS = ('//', '{', '}')
 
 
-def _is_code_heavy(block):
+def _is_code_heavy(block: str) -> bool:
     """用代码特征符号的密度判断这个块是否被示例代码主导。"""
     return sum(block.count(m) for m in CODE_MARKERS) >= 3
 
 
-def _split_code_heavy(block):
+def _split_code_heavy(block: str) -> list[str]:
     """代码占比高的块，在最后一条规约处二次切开。
 
     动机来自 badcase q24（「单行代码的字符数上限」）：规则句
@@ -89,7 +103,11 @@ def _split_code_heavy(block):
     return [head, tail]
 
 
-def split_text(text, max_chars=MAX_CHARS, overlap=OVERLAP):
+def split_text(
+        text: str,
+        max_chars: int = MAX_CHARS,
+        overlap: int = OVERLAP,
+) -> list[str]:
     """把一页文本切成若干段。
 
     实测事实（必看，照原提示「按空行切」写只会得到整页一块）：
@@ -167,7 +185,11 @@ def split_text(text, max_chars=MAX_CHARS, overlap=OVERLAP):
     return overlapped
 
 
-def make_chunk_id(doc_id, page, order):
+def make_chunk_id(
+        doc_id: str,
+        page: int,
+        order: int,
+) -> str:
     """生成稳定 ID。
 
     关键设计：只依赖 (doc_id, page, 页内序号)，不依赖正文。
@@ -180,7 +202,13 @@ def make_chunk_id(doc_id, page, order):
     return hashlib.sha1(f'{doc_id}:{page}:{order}'.encode()).hexdigest()[:12]
 
 
-def build_chunks(pages, doc_id=DOC_ID, max_chars=MAX_CHARS, overlap=OVERLAP, doc_name=None):
+def build_chunks(
+        pages: list[Page],
+        doc_id: str = DOC_ID,
+        max_chars: int = MAX_CHARS,
+        overlap: int = OVERLAP,
+        doc_name: str | None = None,
+) -> list[Chunk]:
     """把页列表转成块列表。max_chars/overlap 可覆盖，供切块长度对比实验使用。"""
     chunks = []
     doc_name = doc_name or doc_id
